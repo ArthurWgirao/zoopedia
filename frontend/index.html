@@ -1,0 +1,111 @@
+<!DOCTYPE html>                
+<html lang="pt-BR">            
+<head>
+  <meta charset="UTF-8">       
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Zoopédia</title>      
+  <link rel="stylesheet" href="css/style.css">  
+  <script src="js/main.js" defer></script>      
+</head>
+<body>
+
+    <header class="topo">
+    <h1><a href="index.html" class="logo">Zoopédia</a></h1>
+
+    <nav class="biomas" aria-label="Filtrar por bioma">
+      <ul>
+        <li><button type="button" data-bioma="tundra">Tundra</button></li>
+        <li><button type="button" data-bioma="taiga">Taiga</button></li>
+        <li><button type="button" data-bioma="floresta-tropical">Floresta tropical</button></li>
+        <li><button type="button" data-bioma="savana">Savana</button></li>
+        <li><button type="button" data-bioma="deserto">Deserto</button></li>
+        <li><button type="button" data-bioma="oceano-aberto">Oceano aberto</button></li>
+        <li><button type="button" data-bioma="recifes-de-coral">Recifes de coral</button></li>
+        <li><button type="button" data-bioma="agua-doce">Água doce</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside class="lateral">
+    <label for="busca">Buscar animal</label>
+    <input type="search" id="busca" placeholder="Nome comum ou científico">
+
+    <nav aria-label="Filtrar por grupo">
+      <ul>
+        <li><button type="button" data-grupo="mamiferos">Mamíferos</button></li>
+        <li><button type="button" data-grupo="aves">Aves</button></li>
+        <li><button type="button" data-grupo="peixes">Peixes</button></li>
+        <li><button type="button" data-grupo="repteis">Répteis</button></li>
+        <li><button type="button" data-grupo="anfibios">Anfíbios</button></li>
+        <li><button type="button" data-grupo="invertebrados">Invertebrados</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+    <section class="grade" aria-label="Animais">
+
+      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
+        <figure class="card-foto">
+          <!-- Foto real só entra com espécie confirmada e licença aceita.
+               Formato futuro:
+               <img src="img/arquivo.jpg" alt="Descrição da foto"> -->
+          <div class="foto-pendente">Foto pendente</div>
+          <figcaption class="credito">Crédito: autor · licença</figcaption>
+        </figure>
+
+        <div class="card-info">
+          <h2 class="nome">Nome do animal</h2>
+          <p class="nome-cientifico">Gênero espécie</p>
+          <p class="grupo">Grupo</p>
+          <p class="bioma">Bioma</p>
+        </div>
+      </article>
+
+      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
+        <figure class="card-foto">
+          <div class="foto-pendente">Foto pendente</div>
+          <figcaption class="credito">Crédito: autor · licença</figcaption>
+        </figure>
+
+        <div class="card-info">
+          <h2 class="nome">Nome do animal</h2>
+          <p class="nome-cientifico">Gênero espécie</p>
+          <p class="grupo">Grupo</p>
+          <p class="bioma">Bioma</p>
+        </div>
+      </article>
+
+      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
+        <figure class="card-foto">
+          <div class="foto-pendente">Foto pendente</div>
+          <figcaption class="credito">Crédito: autor · licença</figcaption>
+        </figure>
+
+        <div class="card-info">
+          <h2 class="nome">Nome do animal</h2>
+          <p class="nome-cientifico">Gênero espécie</p>
+          <p class="grupo">Grupo</p>
+          <p class="bioma">Bioma</p>
+        </div>
+      </article>
+
+      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
+        <figure class="card-foto">
+          <div class="foto-pendente">Foto pendente</div>
+          <figcaption class="credito">Crédito: autor · licença</figcaption>
+        </figure>
+
+        <div class="card-info">
+          <h2 class="nome">Nome do animal</h2>
+          <p class="nome-cientifico">Gênero espécie</p>
+          <p class="grupo">Grupo</p>
+          <p class="bioma">Bioma</p>
+        </div>
+      </article>
+
+    </section>
+  </main>  
+
+</body>
+</html>

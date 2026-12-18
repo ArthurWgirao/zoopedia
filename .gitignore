@@ -1,0 +1,15 @@
+# Python: cache gerado automaticamente
+__pycache__/
+*.pyc
+
+# Ambiente virtual do Python (cada um cria o seu)
+venv/
+.venv/
+
+# Segredos: chaves das APIs (IUCN etc.) NUNCA vão para o GitHub
+.env
+
+# Arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+.vscode/
