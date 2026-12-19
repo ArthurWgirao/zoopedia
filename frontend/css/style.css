@@ -18,6 +18,13 @@ body {
   color: var(--off-white);
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "topo    topo"
+    "lateral conteudo";
 }
 
 ul {
@@ -27,9 +34,55 @@ ul {
 }
 
 .topo {
+  grid-area: topo;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
   padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(214, 192, 154, 0.25);
 }
 
+.topo h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.biomas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lateral {
+  grid-area: lateral;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid rgba(214, 192, 154, 0.25);
+}
+
+.lateral label {
+  font-size: 0.85rem;
+  color: var(--areia);
+}
+
+.lateral input {
+  font: inherit;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 1rem;
+  color: var(--off-white);
+  background-color: var(--musgo-claro);
+  border: 1px solid var(--areia);
+  border-radius: var(--raio);
+}
+
+.lateral input::placeholder {
+  color: var(--off-white);
+  opacity: 0.5;
+}
 .logo {
   color: var(--areia);
   text-decoration: none;
@@ -51,6 +104,16 @@ button:hover {
   color: var(--musgo);
 }
 
+button.ativo {
+  background-color: var(--areia);
+  color: var(--musgo);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--areia);
+  outline-offset: 2px;
+}
 .grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -122,4 +185,43 @@ button:hover {
 .bioma {
   font-size: 0.8rem;
   opacity: 0.85;
+}
+
+.lateral ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lateral button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  border-radius: var(--raio);
+}
+
+.icone {
+  font-size: 1.2rem;
+}
+
+.conteudo {
+  grid-area: conteudo;
+}
+
+@media (max-width: 700px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "topo"
+      "lateral"
+      "conteudo";
+  }
+
+  .lateral {
+    border-right: none;
+    border-bottom: 1px solid rgba(214, 192, 154, 0.25);
+  }
 }
