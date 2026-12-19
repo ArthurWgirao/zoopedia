@@ -121,6 +121,11 @@ input:focus-visible {
   padding: 2rem;
 }
 
+.vazio {
+  padding: 0 2rem;
+  color: var(--areia);
+}
+
 .card {
   position: relative;
   aspect-ratio: 3 / 4;

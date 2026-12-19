@@ -43,4 +43,69 @@ function mostrarCards(lista) {
   }
 }
 
-mostrarCards(ANIMAIS_EXEMPLO);
+const filtros = {
+  bioma: null,
+  grupo: null,
+  busca: "",
+};
+
+function normalizar(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function animalPassa(animal) {
+  if (filtros.bioma && animal.bioma !== filtros.bioma) return false;
+  if (filtros.grupo && animal.grupo !== filtros.grupo) return false;
+
+  const termo = normalizar(filtros.busca);
+  if (termo) {
+    const texto = normalizar(animal.nome + " " + animal.nomeCientifico);
+    if (!texto.includes(termo)) return false;
+  }
+
+  return true;
+}
+
+const mensagemVazia = document.querySelector(".vazio");
+
+function atualizar() {
+  const resultado = ANIMAIS_EXEMPLO.filter(animalPassa);
+  mostrarCards(resultado);
+  mensagemVazia.hidden = resultado.length > 0;
+}
+
+function configurarBotoes(seletor, chave) {
+  const botoes = document.querySelectorAll(seletor);
+
+  for (const botao of botoes) {
+    botao.addEventListener("click", () => {
+      const valor = botao.dataset[chave];
+
+      filtros[chave] = filtros[chave] === valor ? null : valor;
+
+      for (const b of botoes) {
+        const ativo = b.dataset[chave] === filtros[chave];
+        b.classList.toggle("ativo", ativo);
+        b.setAttribute("aria-pressed", ativo);
+      }
+
+      atualizar();
+    });
+  }
+}
+
+configurarBotoes(".biomas button", "bioma");
+configurarBotoes(".lateral button", "grupo");
+
+const campoBusca = document.querySelector("#busca");
+
+campoBusca.addEventListener("input", () => {
+  filtros.busca = campoBusca.value;
+  atualizar();
+});
+
+atualizar();
