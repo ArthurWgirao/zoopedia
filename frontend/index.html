@@ -4,7 +4,9 @@
   <meta charset="UTF-8">       
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
   <title>Zoopédia</title>      
-  <link rel="stylesheet" href="css/style.css">  
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/main.js" defer></script>  
   <script src="js/main.js" defer></script>      
 </head>
 <body>
@@ -45,66 +47,21 @@
   <main class="conteudo">
     <section class="grade" aria-label="Animais">
 
-      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
-        <figure class="card-foto">
-          <!-- Foto real só entra com espécie confirmada e licença aceita.
-               Formato futuro:
-               <img src="img/arquivo.jpg" alt="Descrição da foto"> -->
-          <div class="foto-pendente">Foto pendente</div>
-          <figcaption class="credito">Crédito: autor · licença</figcaption>
-        </figure>
-
-        <div class="card-info">
-          <h2 class="nome">Nome do animal</h2>
-          <p class="nome-cientifico">Gênero espécie</p>
-          <p class="grupo">Grupo</p>
-          <p class="bioma">Bioma</p>
-        </div>
-      </article>
-
-      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
-        <figure class="card-foto">
-          <div class="foto-pendente">Foto pendente</div>
-          <figcaption class="credito">Crédito: autor · licença</figcaption>
-        </figure>
-
-        <div class="card-info">
-          <h2 class="nome">Nome do animal</h2>
-          <p class="nome-cientifico">Gênero espécie</p>
-          <p class="grupo">Grupo</p>
-          <p class="bioma">Bioma</p>
-        </div>
-      </article>
-
-      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
-        <figure class="card-foto">
-          <div class="foto-pendente">Foto pendente</div>
-          <figcaption class="credito">Crédito: autor · licença</figcaption>
-        </figure>
-
-        <div class="card-info">
-          <h2 class="nome">Nome do animal</h2>
-          <p class="nome-cientifico">Gênero espécie</p>
-          <p class="grupo">Grupo</p>
-          <p class="bioma">Bioma</p>
-        </div>
-      </article>
-
-      <article class="card" data-grupo="exemplo" data-bioma="exemplo">
-        <figure class="card-foto">
-          <div class="foto-pendente">Foto pendente</div>
-          <figcaption class="credito">Crédito: autor · licença</figcaption>
-        </figure>
-
-        <div class="card-info">
-          <h2 class="nome">Nome do animal</h2>
-          <p class="nome-cientifico">Gênero espécie</p>
-          <p class="grupo">Grupo</p>
-          <p class="bioma">Bioma</p>
-        </div>
-      </article>
-
     </section>
+    <template id="modelo-card">
+      <article class="card">
+        <figure class="card-foto">
+          <div class="foto-pendente">Foto pendente</div>
+          <figcaption class="credito"></figcaption>
+        </figure>
+        <div class="card-info">
+          <h2 class="nome"></h2>
+          <p class="nome-cientifico"></p>
+          <p class="grupo"></p>
+          <p class="bioma"></p>
+        </div>
+      </article>
+    </template>
   </main>  
 
 </body>
