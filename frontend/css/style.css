@@ -6,6 +6,24 @@
   --raio: 12px;
 }
 
+@property --fundo-topo {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #26331f;
+}
+
+@property --fundo-base {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1a2415;
+}
+
+@property --fundo-brilho {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4a5e3a;
+}
+
 *,
 *::before,
 *::after {
@@ -18,7 +36,15 @@
 
 body {
   margin: 0;
-  background-color: var(--musgo);
+  background-color: var(--fundo-base);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--fundo-brilho) 40%, transparent), transparent 60%),
+    linear-gradient(var(--fundo-topo), var(--fundo-base));
+  background-attachment: fixed;
+  transition:
+    --fundo-topo 1.2s ease,
+    --fundo-base 1.2s ease,
+    --fundo-brilho 1.2s ease;
   color: var(--off-white);
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
@@ -29,6 +55,54 @@ body {
   grid-template-areas:
     "topo    topo"
     "lateral conteudo";
+}
+
+body[data-bioma="tundra"] {
+  --fundo-topo: #3a4a55;
+  --fundo-base: #1c252b;
+  --fundo-brilho: #8fb8c9;
+}
+
+body[data-bioma="taiga"] {
+  --fundo-topo: #24372e;
+  --fundo-base: #121c16;
+  --fundo-brilho: #6b8f70;
+}
+
+body[data-bioma="floresta-tropical"] {
+  --fundo-topo: #1d4a2a;
+  --fundo-base: #0d2414;
+  --fundo-brilho: #5aa865;
+}
+
+body[data-bioma="savana"] {
+  --fundo-topo: #56482a;
+  --fundo-base: #2c2512;
+  --fundo-brilho: #e0aa45;
+}
+
+body[data-bioma="deserto"] {
+  --fundo-topo: #62412a;
+  --fundo-base: #372314;
+  --fundo-brilho: #e8a663;
+}
+
+body[data-bioma="oceano-aberto"] {
+  --fundo-topo: #1d4d6e;
+  --fundo-base: #081c2e;
+  --fundo-brilho: #4a9acb;
+}
+
+body[data-bioma="recifes-de-coral"] {
+  --fundo-topo: #175259;
+  --fundo-base: #0c2d37;
+  --fundo-brilho: #e8806a;
+}
+
+body[data-bioma="agua-doce"] {
+  --fundo-topo: #2a5046;
+  --fundo-base: #122925;
+  --fundo-brilho: #74b9a5;
 }
 
 ul {

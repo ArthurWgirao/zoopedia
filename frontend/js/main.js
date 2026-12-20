@@ -75,6 +75,13 @@ const mensagemVazia = document.querySelector(".vazio");
 
 function atualizar() {
   fecharDestaque();
+
+  if (filtros.bioma) {
+    document.body.dataset.bioma = filtros.bioma;
+  } else {
+    delete document.body.dataset.bioma;
+  }
+
   const resultado = ANIMAIS_EXEMPLO.filter(animalPassa);
   mostrarCards(resultado);
   mensagemVazia.hidden = resultado.length > 0;
