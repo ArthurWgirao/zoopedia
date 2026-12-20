@@ -24,6 +24,7 @@ const modeloCard = document.querySelector("#modelo-card");
 function criarCard(animal) {
   const card = modeloCard.content.firstElementChild.cloneNode(true);
 
+  card.dataset.id = animal.id;
   card.dataset.grupo = animal.grupo;
   card.dataset.bioma = animal.bioma;
 
@@ -116,6 +117,19 @@ function destacarCard(card) {
   cardDestacado = card;
   card.classList.add("em-destaque");
   grade.classList.add("com-destaque");
+
+  const animal = ANIMAIS_EXEMPLO.find((a) => a.id === Number(card.dataset.id));
+
+  if (reduzirMovimento.matches) {
+    abrirFicha(animal);
+    return;
+  }
+
+  card.addEventListener("transitionend", function aoTerminarGiro(evento) {
+    if (evento.target !== card || evento.propertyName !== "transform") return;
+    card.removeEventListener("transitionend", aoTerminarGiro);
+    if (cardDestacado === card) abrirFicha(animal);
+  });
 }
 
 function fecharDestaque() {
@@ -147,6 +161,120 @@ grade.addEventListener("keydown", (evento) => {
 
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape") fecharDestaque();
+});
+
+const LICENCAS_ACEITAS = ["CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA"];
+const CAMPOS_FICHA = ["alimentacao", "tamanho", "peso", "ondeVive", "habitos", "conservacao", "curiosidade"];
+
+const ficha = document.querySelector(".ficha");
+const fichaVideo = ficha.querySelector("video");
+const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function urlSegura(url) {
+  return typeof url === "string" && (url.startsWith("https://") || url.startsWith("http://"));
+}
+
+function criarReferencia(fonte) {
+  if (!urlSegura(fonte.url)) return document.createTextNode(fonte.nome);
+
+  const link = document.createElement("a");
+  link.href = fonte.url;
+  link.textContent = fonte.nome;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function textoOndeVive(local) {
+  return [
+    `Continente: ${(local.continentes ?? []).join(", ")}`,
+    `Região: ${local.regiao ?? ""}`,
+    `Países: ${(local.paises ?? []).join(", ")}`,
+  ].join("\n");
+}
+
+function preencherCampo(chave, campo) {
+  const bloco = ficha.querySelector(`[data-campo="${chave}"]`);
+  const valido = Boolean(campo && campo.texto && campo.fonte);
+
+  bloco.hidden = !valido;
+  if (!valido) return false;
+
+  bloco.querySelector(".valor").textContent = campo.texto;
+  bloco.querySelector(".fonte").replaceChildren("Fonte: ", criarReferencia(campo.fonte));
+  return true;
+}
+
+function mostrarVideo(video) {
+  const pendente = ficha.querySelector(".video-pendente");
+  const credito = ficha.querySelector(".ficha-video figcaption");
+  const valido = Boolean(
+    video &&
+    urlSegura(video.url) &&
+    video.autor &&
+    video.fonte &&
+    LICENCAS_ACEITAS.includes(video.licenca)
+  );
+
+  fichaVideo.hidden = !valido;
+  pendente.hidden = valido;
+
+  if (!valido) {
+    fichaVideo.removeAttribute("src");
+    credito.replaceChildren();
+    return;
+  }
+
+  fichaVideo.src = video.url;
+  credito.replaceChildren(`Vídeo: ${video.autor} · ${video.licenca} · `, criarReferencia(video.fonte));
+  if (!reduzirMovimento.matches) fichaVideo.play().catch(() => {});
+}
+
+function formatarData(iso) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR");
+}
+
+function abrirFicha(animal) {
+  const dados = animal.ficha ?? {};
+
+  ficha.querySelector(".ficha-aviso").hidden = !animal.exemplo;
+  ficha.querySelector("#ficha-nome").textContent = animal.nome;
+  ficha.querySelector(".ficha-cientifico").textContent = animal.nomeCientifico;
+  ficha.querySelector(".ficha-classificacao").textContent =
+    `${NOMES_GRUPOS[animal.grupo]} · ${NOMES_BIOMAS[animal.bioma]}`;
+
+  mostrarVideo(dados.video);
+
+  const campos = {
+    ...dados,
+    ondeVive: dados.ondeVive && {
+      texto: textoOndeVive(dados.ondeVive),
+      fonte: dados.ondeVive.fonte,
+    },
+  };
+
+  let preenchidos = 0;
+  for (const chave of CAMPOS_FICHA) {
+    if (preencherCampo(chave, campos[chave])) preenchidos++;
+  }
+  ficha.querySelector(".ficha-em-preparo").hidden = preenchidos > 0;
+
+  ficha.querySelector(".ficha-conferida").textContent = dados.conferidaEm
+    ? `Ficha conferida em ${formatarData(dados.conferidaEm)}`
+    : "Ficha ainda não conferida";
+
+  ficha.showModal();
+}
+
+ficha.querySelector(".ficha-fechar").addEventListener("click", () => ficha.close());
+
+ficha.addEventListener("click", (evento) => {
+  if (evento.target === ficha) ficha.close();
+});
+
+ficha.addEventListener("close", () => {
+  fichaVideo.pause();
+  fecharDestaque();
 });
 
 atualizar();

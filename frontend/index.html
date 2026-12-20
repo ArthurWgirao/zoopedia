@@ -62,7 +62,62 @@
         </div>
       </article>
     </template>
-  </main>  
+  </main>
+
+  <dialog class="ficha" aria-labelledby="ficha-nome">
+    <div class="ficha-conteudo">
+      <button type="button" class="ficha-fechar" aria-label="Fechar ficha">×</button>
+
+      <p class="ficha-aviso" hidden>Ficha de exemplo: dados fictícios, só para testar a interface.</p>
+
+      <header class="ficha-cabecalho">
+        <h2 id="ficha-nome"></h2>
+        <p class="ficha-cientifico"></p>
+        <p class="ficha-classificacao"></p>
+      </header>
+
+      <figure class="ficha-video">
+        <video muted loop playsinline controls hidden></video>
+        <div class="video-pendente">Vídeo pendente</div>
+        <figcaption></figcaption>
+      </figure>
+
+      <p class="ficha-em-preparo" hidden>Ficha em preparação. As informações aparecem aqui depois de conferidas.</p>
+
+      <dl class="ficha-campos">
+        <div data-campo="alimentacao">
+          <dt>Alimentação</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+        <div data-campo="tamanho">
+          <dt>Tamanho</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+        <div data-campo="peso">
+          <dt>Peso</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+        <div data-campo="ondeVive">
+          <dt>Onde vive</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+        <div data-campo="habitos">
+          <dt>Hábitos</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+        <div data-campo="conservacao">
+          <dt>Status de conservação</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+        <div data-campo="curiosidade">
+          <dt>Curiosidade</dt>
+          <dd><p class="valor"></p><p class="fonte"></p></dd>
+        </div>
+      </dl>
+
+      <p class="ficha-conferida"></p>
+    </div>
+  </dialog>
 
 </body>
 </html>
