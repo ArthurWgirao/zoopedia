@@ -12,6 +12,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background-color: var(--musgo);
@@ -233,6 +237,149 @@ input:focus-visible {
   grid-area: conteudo;
 }
 
+.ficha {
+  width: min(720px, 92vw);
+  padding: 0;
+  overflow: hidden;
+  color: var(--off-white);
+  background-color: var(--musgo-claro);
+  border: 1px solid var(--areia);
+  border-radius: var(--raio);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.ficha[open] {
+  animation: surgir 0.4s ease-out;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.ficha::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.ficha-conteudo {
+  position: relative;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.ficha-fechar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.ficha-aviso {
+  margin: 0 3rem 1rem 0;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--areia);
+  border: 1px dashed var(--areia);
+  border-radius: var(--raio);
+}
+
+.ficha-cabecalho h2 {
+  margin: 0;
+  padding-right: 3rem;
+  font-size: 1.8rem;
+}
+
+.ficha-cientifico {
+  margin: 0;
+  font-style: italic;
+  color: var(--areia);
+}
+
+.ficha-classificacao {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.ficha-video {
+  margin: 1.5rem 0;
+}
+
+.ficha-video video,
+.video-pendente {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--musgo);
+  border-radius: var(--raio);
+}
+
+.video-pendente {
+  display: grid;
+  place-items: center;
+  color: var(--areia);
+  opacity: 0.6;
+}
+
+.ficha-video figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.ficha-em-preparo {
+  color: var(--areia);
+}
+
+.ficha-campos {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.ficha-campos div {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(214, 192, 154, 0.25);
+}
+
+.ficha-campos dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--areia);
+}
+
+.ficha-campos dd {
+  margin: 0.2rem 0 0;
+}
+
+.valor {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.fonte {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.fonte a,
+.ficha-video figcaption a {
+  color: var(--areia);
+}
+
+.ficha-conferida {
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
 @media (max-width: 700px) {
   body {
     grid-template-columns: 1fr;
@@ -256,5 +403,9 @@ input:focus-visible {
 
   .card.em-destaque {
     transform: scale(1.05);
+  }
+
+  .ficha[open] {
+    animation: none;
   }
 }
