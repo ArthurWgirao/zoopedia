@@ -1,0 +1,25 @@
+nome_cientifico,nome_comum,grupo,bioma,autoridade
+Vulpes lagopus,Raposa-do-ártico,mamiferos,tundra,col
+Bubo scandiacus,Coruja-das-neves,aves,tundra,col
+Alces alces,Alce,mamiferos,taiga,col
+Boreorana sylvatica,Rã-da-floresta,anfibios,taiga,col
+Panthera onca,Onça-pintada,mamiferos,floresta-tropical,col
+Harpia harpyja,Harpia,aves,floresta-tropical,col
+Agalychnis callidryas,Perereca-de-olhos-vermelhos,anfibios,floresta-tropical,col
+Micrurus corallinus,Cobra-coral-verdadeira,repteis,floresta-tropical,col
+Panthera tigris,Tigre,mamiferos,floresta-tropical,col
+Loxodonta africana,Elefante-africano-da-savana,mamiferos,savana,col
+Struthio camelus,Avestruz,aves,savana,col
+Chrysocyon brachyurus,Lobo-guará,mamiferos,savana,col
+Vulpes zerda,Feneco,mamiferos,deserto,col
+Heloderma suspectum,Monstro-de-gila,repteis,deserto,col
+Onymacris unguicularis,Besouro-da-névoa,invertebrados,deserto,gbif
+Balaenoptera musculus,Baleia-azul,mamiferos,oceano-aberto,col
+Orcinus orca,Orca,mamiferos,oceano-aberto,col
+Carcharodon carcharias,Tubarão-branco,peixes,oceano-aberto,col
+Eretmochelys imbricata,Tartaruga-de-pente,repteis,recifes-de-coral,col
+Amphiprion ocellaris,Peixe-palhaço,peixes,recifes-de-coral,col
+Acropora cervicornis,Coral-chifre-de-veado,invertebrados,recifes-de-coral,col
+Inia geoffrensis,Boto-cor-de-rosa,mamiferos,agua-doce,col
+Arapaima gigas,Pirarucu,peixes,agua-doce,col
+Ambystoma mexicanum,Axolote,anfibios,agua-doce,col
