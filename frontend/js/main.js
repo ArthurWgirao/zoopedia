@@ -73,6 +73,7 @@ function animalPassa(animal) {
 const mensagemVazia = document.querySelector(".vazio");
 
 function atualizar() {
+  fecharDestaque();
   const resultado = ANIMAIS_EXEMPLO.filter(animalPassa);
   mostrarCards(resultado);
   mensagemVazia.hidden = resultado.length > 0;
@@ -106,6 +107,46 @@ const campoBusca = document.querySelector("#busca");
 campoBusca.addEventListener("input", () => {
   filtros.busca = campoBusca.value;
   atualizar();
+});
+
+let cardDestacado = null;
+
+function destacarCard(card) {
+  fecharDestaque();
+  cardDestacado = card;
+  card.classList.add("em-destaque");
+  grade.classList.add("com-destaque");
+}
+
+function fecharDestaque() {
+  if (!cardDestacado) return;
+  cardDestacado.classList.remove("em-destaque");
+  grade.classList.remove("com-destaque");
+  cardDestacado = null;
+}
+
+grade.addEventListener("click", (evento) => {
+  const card = evento.target.closest(".card");
+  if (!card) return;
+
+  if (card === cardDestacado) {
+    fecharDestaque();
+  } else {
+    destacarCard(card);
+  }
+});
+
+grade.addEventListener("keydown", (evento) => {
+  if (evento.key !== "Enter" && evento.key !== " ") return;
+  const card = evento.target.closest(".card");
+  if (!card) return;
+
+  evento.preventDefault();
+  card.click();
+});
+
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape") fecharDestaque();
 });
 
 atualizar();
