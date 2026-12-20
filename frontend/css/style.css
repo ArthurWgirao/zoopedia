@@ -119,6 +119,7 @@ input:focus-visible {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.5rem;
   padding: 2rem;
+  perspective: 1200px;
 }
 
 .vazio {
@@ -133,6 +134,23 @@ input:focus-visible {
   overflow: hidden;
   background-color: var(--musgo-claro);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 1.5s ease-in-out, filter 0.6s, opacity 0.6s;
+}
+
+.card.em-destaque {
+  transform: rotateY(360deg) scale(1.15);
+  z-index: 10;
+}
+
+.grade.com-destaque .card:not(.em-destaque) {
+  filter: blur(4px);
+  opacity: 0.5;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--areia);
+  outline-offset: 4px;
 }
 
 .card-foto {
@@ -228,5 +246,15 @@ input:focus-visible {
   .lateral {
     border-right: none;
     border-bottom: 1px solid rgba(214, 192, 154, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: filter 0.3s, opacity 0.3s;
+  }
+
+  .card.em-destaque {
+    transform: scale(1.05);
   }
 }
