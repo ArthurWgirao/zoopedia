@@ -162,9 +162,22 @@ ul {
   opacity: 0.5;
 }
 .logo {
+  display: block;
   color: var(--areia);
   text-decoration: none;
   letter-spacing: 0.03em;
+}
+
+.logo img {
+  display: block;
+  height: 2.5rem;
+  width: auto;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--areia);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 button {
@@ -467,6 +480,10 @@ input:focus-visible {
   .lateral {
     border-right: none;
     border-bottom: 1px solid rgba(214, 192, 154, 0.25);
+  }
+
+  .logo img {
+    height: 2rem;
   }
 }
 
