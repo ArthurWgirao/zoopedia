@@ -4,9 +4,10 @@ Catálogo de animais sem fins lucrativos, para consulta e estudo. Responda sempr
 
 ## Divisão de trabalho
 
-- **Python: só o usuário digita.** O Claude explica o que fazer e o porquê, mostra o trecho e confere depois, mas não edita arquivos `.py`. Os agentes também não.
-- Se uma tarefa exigir mexer em Python, pare e guie o usuário para ele digitar.
-- Todo o resto (HTML, CSS, JavaScript, SQL, configuração, Git): o Claude escreve e edita direto nos arquivos, e depois resume em poucas linhas o que mudou e em qual arquivo.
+- **O Claude escreve e edita todo o código, inclusive Python.** O usuário não digita mais.
+- Na conversa, o Claude mostra o que está sendo escrito (os trechos principais) e explica o que cada parte faz, para o usuário continuar aprendendo pela leitura.
+- Depois de cada edição, resumir em poucas linhas o que mudou e em qual arquivo.
+- Cada etapa termina com como testar e a mensagem de commit.
 - Sem comentários dentro dos arquivos de CSS e JS; as explicações ficam na conversa.
 - Nunca descartar mudanças do usuário. Nada vai para o GitHub sem o usuário pedir.
 - Nunca ler o conteúdo do `.env`.
@@ -22,11 +23,13 @@ Catálogo de animais sem fins lucrativos, para consulta e estudo. Responda sempr
 
 ## Agentes (`.claude/agents/`)
 
-Nenhum agente edita arquivos: todos entregam um relatório. Correções em HTML, CSS, JS, SQL e configuração são feitas pelo Claude principal depois do ok do usuário; correções em Python, pelo usuário.
+Nenhum agente edita arquivos: todos entregam um relatório. As correções são feitas pelo Claude principal, depois do ok do usuário.
+
+**Rodada de agentes:** sempre que uma etapa do projeto avança.
 
 | Agente | Quando usar |
 |---|---|
 | `arquiteto` | Antes de cada etapa nova ou mudança de estrutura. A decisão aprovada vai para `docs/decisoes.md`. |
-| `revisor-python` | Logo depois que o usuário digitar ou alterar um arquivo `.py`. |
-| `qa` | Depois de mudar o front ou a API, e antes de juntar a `dev_tutu` na `main`. |
+| `revisor-python` | No fim de cada etapa que criou ou alterou arquivos `.py`. |
+| `qa` | No fim de cada etapa que mexeu no front ou na API, e antes de juntar a `dev_tutu` na `main`. |
 | `verificador-dados` | Antes de uma ficha passar de "rascunho" para "conferido". Só o usuário aprova a mudança de status. |
