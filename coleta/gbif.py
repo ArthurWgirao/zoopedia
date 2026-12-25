@@ -16,3 +16,16 @@ def conferir(nome):
         "nome_aceito": dados.get("species", dados["canonicalName"]),
         "gbif_id": dados.get("speciesKey", dados["usageKey"]),
     }
+
+URL_BACKBONE = "https://api.gbif.org/v1/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"
+
+
+def versao_backbone():
+    resposta = cliente.get(URL_BACKBONE)
+    resposta.raise_for_status()
+    dados = resposta.json()
+
+    return {
+        "nome": f"{dados['title']} ({dados['pubDate'][:10]})",
+        "url": f"https://doi.org/{dados['doi']}",
+    }

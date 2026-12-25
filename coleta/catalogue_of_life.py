@@ -41,3 +41,16 @@ def conferir(nome):
         "col_id": aceito["id"],
         "grupo": grupo_pela_classificacao(classificacao),
     }
+
+
+URL_DATASET = "https://api.checklistbank.org/dataset/3LR"
+
+def versao_atual():
+    resposta = cliente.get(URL_DATASET)
+    resposta.raise_for_status()
+    dados = resposta.json()
+
+    return {
+        "nome": f"{dados['title']} ({dados['version']})",
+        "url": f"https://doi.org/{dados['doi']}",
+    }
