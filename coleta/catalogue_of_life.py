@@ -45,6 +45,7 @@ def conferir(nome):
 
 URL_DATASET = "https://api.checklistbank.org/dataset/3LR"
 
+
 def versao_atual():
     resposta = cliente.get(URL_DATASET)
     resposta.raise_for_status()
@@ -54,3 +55,20 @@ def versao_atual():
         "nome": f"{dados['title']} ({dados['version']})",
         "url": f"https://doi.org/{dados['doi']}",
     }
+
+
+URL_SINONIMOS = "https://api.checklistbank.org/dataset/3LR/taxon/{col_id}/synonyms"
+
+
+def sinonimos_de_especie(col_id):
+    resposta = cliente.get(URL_SINONIMOS.format(col_id=col_id))
+    resposta.raise_for_status()
+    dados = resposta.json()
+
+    nomes = []
+    for tipo in ("homotypic", "heterotypic"):
+        for sinonimo in dados.get(tipo, []):
+            nome = sinonimo["name"]
+            if nome["rank"] == "species" and nome["scientificName"] not in nomes:
+                nomes.append(nome["scientificName"])
+    return nomes
