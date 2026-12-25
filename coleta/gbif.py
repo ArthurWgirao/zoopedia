@@ -2,6 +2,8 @@ from coleta.catalogue_of_life import grupo_pela_classificacao
 from coleta.cliente_http import cliente
 
 URL_MATCH = "https://api.gbif.org/v1/species/match"
+URL_BACKBONE = ("https://api.gbif.org/v1/dataset/"
+                "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c")
 
 
 def conferir(nome):
@@ -17,13 +19,11 @@ def conferir(nome):
         "nome_aceito": dados.get("species", dados["canonicalName"]),
         "gbif_id": dados.get("speciesKey", dados["usageKey"]),
         "grupo": grupo_pela_classificacao([
+            {"rank": "kingdom", "name": dados.get("kingdom")},
             {"rank": "phylum", "name": dados.get("phylum")},
             {"rank": "class", "name": dados.get("class")},
         ]),
     }
-
-
-URL_BACKBONE = "https://api.gbif.org/v1/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"
 
 
 def versao_backbone():

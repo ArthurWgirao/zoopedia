@@ -1,11 +1,17 @@
 from coleta.cliente_http import cliente
 
-URL_MATCH = "https://api.checklistbank.org/dataset/3LR/match/nameusage"
+URL_DATASET = "https://api.checklistbank.org/dataset/3LR"
+URL_MATCH = f"{URL_DATASET}/match/nameusage"
+URL_SINONIMOS = f"{URL_DATASET}/taxon/{{col_id}}/synonyms"
 
 CLASSES_PARA_GRUPO = {
     "Mammalia": "mamiferos",
     "Aves": "aves",
     "Reptilia": "repteis",
+    "Squamata": "repteis",
+    "Testudines": "repteis",
+    "Crocodylia": "repteis",
+    "Sphenodontia": "repteis",
     "Amphibia": "anfibios",
     "Elasmobranchii": "peixes",
     "Holocephali": "peixes",
@@ -15,8 +21,10 @@ CLASSES_PARA_GRUPO = {
 
 
 def grupo_pela_classificacao(classificacao):
-    niveis = {item["rank"]: item["name"] for item in classificacao}
-    if niveis.get("phylum") != "Chordata":
+    niveis = {item.get("rank"): item.get("name") for item in classificacao}
+    if niveis.get("kingdom") != "Animalia" or not niveis.get("phylum"):
+        return None
+    if niveis["phylum"] != "Chordata":
         return "invertebrados"
     return CLASSES_PARA_GRUPO.get(niveis.get("class"))
 
@@ -43,9 +51,6 @@ def conferir(nome):
     }
 
 
-URL_DATASET = "https://api.checklistbank.org/dataset/3LR"
-
-
 def versao_atual():
     resposta = cliente.get(URL_DATASET)
     resposta.raise_for_status()
@@ -57,9 +62,6 @@ def versao_atual():
     }
 
 
-URL_SINONIMOS = "https://api.checklistbank.org/dataset/3LR/taxon/{col_id}/synonyms"
-
-
 def sinonimos_de_especie(col_id):
     resposta = cliente.get(URL_SINONIMOS.format(col_id=col_id))
     resposta.raise_for_status()
@@ -69,6 +71,7 @@ def sinonimos_de_especie(col_id):
     for tipo in ("homotypic", "heterotypic"):
         for sinonimo in dados.get(tipo, []):
             nome = sinonimo["name"]
-            if nome["rank"] == "species" and nome["scientificName"] not in nomes:
-                nomes.append(nome["scientificName"])
+            cientifico = nome["scientificName"]
+            if nome.get("rank") == "species" and cientifico not in nomes:
+                nomes.append(cientifico)
     return nomes
