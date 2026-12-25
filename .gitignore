@@ -13,3 +13,6 @@ venv/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Configuração local do Claude Code (permissões pessoais)
+.claude/settings.local.json
