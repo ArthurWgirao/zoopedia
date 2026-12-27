@@ -11,3 +11,23 @@ Registro das decisões de estrutura, da mais antiga para a mais nova. Cada uma d
 **Motivo:** Reaproveita o código existente, pode ser rodado de novo sem duplicar e não grava dado sem fonte. Os sinônimos vêm da mesma autoridade (Catalogue of Life), então a ligação com o GBIF continua baseada em fonte, não em escolha manual.
 
 **Consequências:** Ganha-se a tabela `especies` confiável e repetível, e a rã fica ligada às ocorrências do GBIF. Perde-se, por ora, o nome comum e o bioma nos cards. O código ganha um passo a mais (a busca por sinônimo), que só é usado quando o nome aceito falha no GBIF.
+
+## 2026-12-27 — Dados dos filtros novos
+
+**Contexto:** O design aprovado pede filtros por conservação, alimentação e onde vive. O banco já tinha `conservacao` e `locais`, mas faltavam o tipo de alimentação e uma lista fixa de continentes.
+
+**Decisão:** A migração `003_filtros.sql` cria `tipo_alimentacao` em `especies`, com fonte obrigatória e um só valor por espécie, e limita `locais.continente` a oito valores. "Ocorre no Brasil" vem de `pais_codigo = 'BR'`. No site, cada animal passa a ter `conservacao`, `tipoAlimentacao` e `locais`, sempre com fonte. A API e os campos de foto (corte e ponto focal) ficam para outra etapa.
+
+**Motivo:** É a menor mudança que mantém a regra de não ter dado sem fonte.
+
+**Consequências:** Os filtros funcionam, mas ficam apagados até a coleta dos dados. Falta de dado não vira "Não avaliado", que é uma categoria da IUCN. Quem marcar "Carnívoro" não verá insetívoros nem filtradores.
+
+## 2026-12-27 — Fundos dos biomas e animais de exemplo
+
+**Contexto:** Os fundos desfocados do design não têm crédito nem licença, e o repositório é público. Os animais fictícios entrariam nas contagens dos filtros.
+
+**Decisão:** Os fundos ficam em `frontend/img/biomas/`, fora do Git, até serem trocados por imagens com licença. Os animais de exemplo só aparecem abrindo o site com `?exemplos` no fim do endereço.
+
+**Motivo:** Nada sem licença vai para o repositório, e a página normal mostra só animais reais.
+
+**Consequências:** Em outro computador, os biomas mudam só de cor até os fundos terem licença. A ficha completa pode ser testada antes de haver dados conferidos.
