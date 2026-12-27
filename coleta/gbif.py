@@ -50,13 +50,19 @@ def versao_dataset(chave):
 
 
 def categoria_iucn(gbif_id, nome):
-    """Devolve o código da Lista Vermelha (LC, EN...) ou None."""
+    """Devolve o código da Lista Vermelha (LC, EN...) ou None.
+
+    Sem registro na IUCN, o GBIF responde NE por padrão. Isso é falta de
+    dado, não uma avaliação, e por isso vira None.
+    """
     resposta = cliente.get(f"{URL_API}/species/{gbif_id}/iucnRedListCategory")
     if resposta.status_code in (204, 404):
         return None
     resposta.raise_for_status()
     dados = resposta.json()
 
+    if not dados.get("iucnTaxonID"):
+        return None
     if not dados["scientificName"].startswith(f"{nome} "):
         raise ValueError(f"{nome}: a IUCN devolveu {dados['scientificName']}")
     return dados["code"]

@@ -45,6 +45,15 @@ REGIOES_COL = {
     "Southern Asia": ["asia"],
 }
 
+# Origem e status no GBIF. None quer dizer que o registro não conta.
+ORIGENS = {None: "atual", "NATIVE": "atual", "UNCERTAIN": "incerta",
+           "INTRODUCED": None, "NATURALISED": None, "INVASIVE": None,
+           "MANAGED": None}
+STATUS = {None: "atual", "PRESENT": "atual", "DETECTED": "atual",
+          "COMMON": "atual", "RARE": "atual", "IRREGULAR": "incerta",
+          "DOUBTFUL": "incerta", "ABSENT": None, "NOT_DETECTED": None,
+          "EXCLUDED": None}
+
 SQL_ESPECIE = """
     SELECT e.id, e.gbif_id, e.grupo, f.status
     FROM especies e LEFT JOIN fichas f ON f.especie_id = e.id
@@ -63,13 +72,20 @@ SQL_ALIMENTACAO = """
     SET tipo_alimentacao = %s, percentual_animal = %s, fonte_alimentacao_id = %s
     WHERE id = %s
 """
+# Regiões escritas à mão não são tocadas pela coleta.
+SQL_APAGAR_LOCAIS = """
+    DELETE FROM locais WHERE especie_id = %s AND regiao IS NULL
+    RETURNING coalesce(continente, pais_codigo)
+"""
 SQL_LOCAL = """
     INSERT INTO locais (especie_id, continente, pais_codigo, presenca, fonte_id)
     VALUES (%s, %s, %s, %s, %s)
 """
 
 
-def tipo_de_alimentacao(percentual_animal):
+def tipo_de_alimentacao(percentual_animal, invertebrados, marinho):
+    if invertebrados >= 90 and not marinho:
+        return "insetivoro"
     if percentual_animal >= 90:
         return "carnivoro"
     if percentual_animal <= 10:
@@ -83,10 +99,12 @@ def alimentacao(animal, dietas, fonte_elton):
     if nome in FILTRADORES:
         return "filtrador", None, FILTRADORES[nome]
 
-    percentual = dietas.get(animal["nome_eltontraits"])
-    if percentual is None:
+    dieta = dietas.get(animal["nome_eltontraits"])
+    if dieta is None:
         return None, None, None
-    return tipo_de_alimentacao(percentual), percentual, fonte_elton
+    tipo = tipo_de_alimentacao(
+        dieta["animal"], dieta["invertebrados"], animal["marinho"] == "sim")
+    return tipo, dieta["animal"], fonte_elton
 
 
 def paises_por_presenca(distribuicao, codigos):
@@ -148,24 +166,50 @@ def locais_do_mamifero(animal, distribuicoes, codigos, fonte_mdd):
     )
 
 
-def nativa_e_atual(registro):
-    return (registro.get("establishmentMeans") in (None, "NATIVE")
-            and registro.get("status") in (None, "PRESENT", "COMMON"))
+def presenca_do_registro(registro):
+    """'atual', 'incerta' ou None (introduzida ou ausente)."""
+    origem = registro.get("establishmentMeans")
+    status = registro.get("status")
+
+    if origem not in ORIGENS or status not in STATUS:
+        raise ValueError(f"registro do GBIF não previsto: {origem}, {status}")
+    if None in (ORIGENS[origem], STATUS[status]):
+        return None
+    if "incerta" in (ORIGENS[origem], STATUS[status]):
+        return "incerta"
+    return "atual"
 
 
-def locais_da_ave(gbif_id, fonte_col, fonte_brasil):
+def juntar_presenca(presencas, chave, presenca):
+    if presenca and presencas.get(chave) != "atual":
+        presencas[chave] = presenca
+
+
+def locais_da_ave(nome, gbif_id, fonte_col, fonte_brasil):
     """Aves: continentes pelo Catalogue of Life e só o Brasil como país."""
-    continentes = set()
+    continentes = {}
     for registro in gbif.distribuicao(gbif_id, "Catalogue of Life"):
-        if nativa_e_atual(registro):
-            continentes.update(REGIOES_COL[registro["locality"]])
-    linhas = [(c, None, "atual", fonte_col) for c in sorted(continentes)]
+        if registro["locality"] not in REGIOES_COL:
+            raise ValueError(f"{nome}: região desconhecida: "
+                             f"{registro['locality']}")
+        for continente in REGIOES_COL[registro["locality"]]:
+            juntar_presenca(continentes, continente,
+                            presenca_do_registro(registro))
+    if not continentes:
+        return []
 
-    fauna = gbif.distribuicao(
-        gbif_id, "Catálogo Taxonômico da Fauna do Brasil")
-    if any(r.get("country") == "BR" and nativa_e_atual(r) for r in fauna):
-        linhas.append((None, "BR", "atual", fonte_brasil))
-    return linhas
+    brasil = {}
+    for registro in gbif.distribuicao(
+            gbif_id, "Catálogo Taxonômico da Fauna do Brasil"):
+        if registro.get("country") == "BR":
+            juntar_presenca(brasil, "BR", presenca_do_registro(registro))
+
+    return (
+        [(c, None, presenca, fonte_col)
+         for c, presenca in sorted(continentes.items())]
+        + [(None, pais, presenca, fonte_brasil)
+           for pais, presenca in brasil.items()]
+    )
 
 
 def coletar(animal, especie, bases):
@@ -177,7 +221,7 @@ def coletar(animal, especie, bases):
         locais = locais_do_mamifero(
             animal, bases["distribuicoes"], bases["codigos"], bases["mdd"])
     elif grupo == "aves":
-        locais = locais_da_ave(gbif_id, bases["col"], bases["fauna_do_brasil"])
+        locais = locais_da_ave(nome, gbif_id, bases["col"], bases["fauna_do_brasil"])
     else:
         locais = []
 
@@ -210,8 +254,13 @@ def gravar(conexao, especie_id, dados, fonte_iucn):
         avisos.append("alimentação: a fonte não trouxe dado; nada mudou")
 
     if dados["locais"]:
-        conexao.execute("DELETE FROM locais WHERE especie_id = %s",
-                        (especie_id,))
+        novos = {continente or pais for continente, pais, _, _
+                 in dados["locais"]}
+        apagados = conexao.execute(SQL_APAGAR_LOCAIS, (especie_id,))
+        sairam = {linha[0] for linha in apagados} - novos
+        if sairam:
+            avisos.append("onde vive: a fonte não traz mais "
+                          f"{', '.join(sorted(sairam))}; confira")
         for continente, pais, presenca, fonte in dados["locais"]:
             conexao.execute(SQL_LOCAL, (
                 especie_id, continente, pais, presenca, id_da_fonte(fonte)))

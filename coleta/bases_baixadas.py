@@ -61,7 +61,7 @@ def baixado_em(arquivo):
 
 
 def dietas():
-    """Nome científico -> percentual da dieta que vem de animais."""
+    """Nome científico -> percentuais de animais e de invertebrados."""
     resultado = {}
     for arquivo in (ARQUIVO_ELTON_MAMIFEROS, ARQUIVO_ELTON_AVES):
         with open(baixar(*arquivo), encoding="latin-1", newline="") as f:
@@ -71,7 +71,10 @@ def dietas():
                 animal = sum(int(linha[c]) for c in COLUNAS_ANIMAIS)
                 vegetal = sum(int(linha[c]) for c in COLUNAS_VEGETAIS)
                 if animal + vegetal == 100:
-                    resultado[linha["Scientific"]] = animal
+                    resultado[linha["Scientific"]] = {
+                        "animal": animal,
+                        "invertebrados": int(linha["Diet-Inv"]),
+                    }
     return resultado
 
 

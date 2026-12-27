@@ -7,7 +7,7 @@ from coleta.banco import conectar
 ARQUIVO_SITE = (Path(__file__).parent.parent / "frontend" / "js"
                 / "dados-coletados.js")
 
-SQL_FICHAS = """
+SQL_CAMPOS_FICHA = """
     SELECT e.id, e.nome_cientifico, f.conferida_em,
            c.categoria, c.ano_avaliacao, fc.nome, fc.url,
            e.tipo_alimentacao, e.percentual_animal, fa.nome, fa.url
@@ -16,6 +16,9 @@ SQL_FICHAS = """
     LEFT JOIN conservacao c ON c.especie_id = e.id
     LEFT JOIN fontes fc ON fc.id = c.fonte_id
     LEFT JOIN fontes fa ON fa.id = e.fonte_alimentacao_id
+"""
+SQL_FICHAS = f"""
+    {SQL_CAMPOS_FICHA}
     WHERE f.status = 'publicado'
     ORDER BY e.nome_cientifico
 """
@@ -32,7 +35,7 @@ def montar_ficha(conexao, linha):
      tipo, percentual, dieta_nome, dieta_url) = linha
 
     return {
-        "conferidaEm": conferida_em.isoformat(),
+        "conferidaEm": conferida_em and conferida_em.isoformat(),
         "conservacao": categoria and {
             "categoria": categoria,
             "ano": ano,

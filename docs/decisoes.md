@@ -41,3 +41,13 @@ Registro das decisões de estrutura, da mais antiga para a mais nova. Cada uma d
 **Motivo:** O banco continua sendo a origem dos dados, e nada aparece no site sem a aprovação do usuário.
 
 **Consequências:** É preciso gerar o arquivo de novo a cada publicação, até existir a API. A lista de países fica fora até ser conferida com a IUCN, porque a base usada inclui países onde a espécie já não vive (tigre no Laos, lobo nos Emirados). Por ora, só o Brasil é gravado. Falta confirmar se a harpia ocorre no México.
+
+## 2026-12-27 — Insetívoros, dados duvidosos e aprovação das fichas
+
+**Contexto:** A regra de 90% classificaria um tamanduá como carnívoro. O GBIF responde "NE" (não avaliado) quando a IUCN não tem registro da espécie. A aprovação publicava as fichas pelo nome, sem mostrar os valores.
+
+**Decisão:** Animal não marinho com 90% ou mais de invertebrados na dieta é insetívoro. "NE" sem registro da IUCN é tratado como falta de dado. Nas aves, registro duvidoso entra como "incerta", e introduzido ou ausente não entra. Se a fonte principal vier vazia, os locais antigos ficam; se algum sumir, a coleta avisa. `aprovar_fichas.py` mostra cada valor com a fonte e só publica depois de a pessoa digitar "sim".
+
+**Motivo:** Nenhum dado deve mudar, sumir ou ser publicado sem alguém ver.
+
+**Consequências:** "Insetívoro" inclui quem come outros invertebrados, como minhocas, porque a fonte não separa insetos. Uma categoria "não avaliado" verdadeira precisará de outra fonte.
