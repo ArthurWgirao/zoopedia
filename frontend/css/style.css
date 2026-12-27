@@ -248,6 +248,96 @@ summary:focus-visible {
   color: var(--tinta);
 }
 
+:root[data-bioma="tundra"] {
+  --claro: #e3eef4;
+  --escuro: #0f1d26;
+  --faixa: #2f5468;
+}
+
+:root[data-bioma="taiga"] {
+  --claro: #e2eae2;
+  --escuro: #0f1a15;
+  --faixa: #2c4a3a;
+}
+
+:root[data-bioma="floresta-tropical"] {
+  --claro: #d8ecdc;
+  --escuro: #0b1f14;
+  --faixa: #1d5234;
+}
+
+:root[data-bioma="savana"] {
+  --claro: #f9e2b4;
+  --escuro: #241a0b;
+  --faixa: #8a5a1c;
+}
+
+:root[data-bioma="deserto"] {
+  --claro: #f8d3a8;
+  --escuro: #28170b;
+  --faixa: #a2582a;
+}
+
+:root[data-bioma="oceano-aberto"] {
+  --claro: #d2e4f4;
+  --escuro: #071a2c;
+  --faixa: #0d3a63;
+}
+
+:root[data-bioma="recifes-de-coral"] {
+  --claro: #cfeff0;
+  --escuro: #072429;
+  --faixa: #0e6c7a;
+}
+
+:root[data-bioma="agua-doce"] {
+  --claro: #d7e9e0;
+  --escuro: #0c1f1c;
+  --faixa: #285a4e;
+}
+
+:root[data-bioma] {
+  --fundo: light-dark(var(--claro), var(--escuro));
+  --tinta: light-dark(#142024, #e9efec);
+  --suave: light-dark(#55646a, #9fb0ad);
+  --realce: light-dark(color-mix(in srgb, var(--faixa) 14%, var(--claro)), color-mix(in srgb, var(--faixa) 35%, var(--escuro)));
+  --linha: light-dark(color-mix(in srgb, var(--faixa) 25%, var(--claro)), color-mix(in srgb, var(--faixa) 40%, var(--escuro)));
+}
+
+.cenario {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cenario img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+.cenario img.visivel {
+  opacity: 1;
+}
+
+:root[data-bioma] .lateral {
+  padding: 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fundo) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+:root[data-bioma] .rodape {
+  border-radius: 16px 16px 0 0;
+  background: color-mix(in srgb, var(--fundo) 85%, transparent);
+  backdrop-filter: blur(10px);
+}
+
 :root {
   --musgo: #26331f;
   --musgo-claro: #34452b;

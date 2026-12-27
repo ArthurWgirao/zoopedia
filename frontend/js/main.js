@@ -115,16 +115,34 @@ function animalPassa(animal) {
   return true;
 }
 
+const camadas = [...document.querySelectorAll(".cenario img")];
+
+function pintarBioma(bioma) {
+  const raiz = document.documentElement;
+  if ((raiz.dataset.bioma ?? null) === bioma) return;
+
+  const [atual, proxima] = camadas;
+  atual.classList.remove("visivel");
+
+  if (!bioma) {
+    delete raiz.dataset.bioma;
+    return;
+  }
+
+  raiz.dataset.bioma = bioma;
+  proxima.onload = () => {
+    if (raiz.dataset.bioma === bioma) proxima.classList.add("visivel");
+  };
+  proxima.src = `img/biomas/${bioma}.jpg`;
+  camadas.reverse();
+}
+
 const mensagemVazia = document.querySelector(".vazio");
 
 function atualizar() {
   fecharDestaque();
 
-  if (filtros.bioma) {
-    document.body.dataset.bioma = filtros.bioma;
-  } else {
-    delete document.body.dataset.bioma;
-  }
+  pintarBioma(filtros.bioma);
 
   const resultado = ANIMAIS.filter(animalPassa);
   mostrarCards(resultado);
