@@ -327,8 +327,8 @@ if (window.matchMedia("(max-width: 820px)").matches) {
 }
 
 const CAMPOS_TEXTO = {
-  habitos: "hábitos",
   curiosidade: "curiosidade",
+  habitos: "hábitos",
   alimentacao: "alimentação",
   tamanho: "tamanho",
   peso: "peso",
@@ -412,7 +412,7 @@ function preencherDados(animal) {
   const camposLocal = [
     preencherCampo("continente", juntarNomes.format(continentes)),
     preencherCampo("regiao", regioes.join("; ")),
-    preencherCampo("brasil", mostrarBrasil && "Ocorre no país"),
+    preencherCampo("brasil", mostrarBrasil && "Faz parte da fauna brasileira"),
     preencherCampo("paises", paises.map((pais) => criarElemento("span", "", nomesPaises.of(pais)))),
   ];
   ficha.querySelector(".ficha-local").hidden = !camposLocal.includes(true);
