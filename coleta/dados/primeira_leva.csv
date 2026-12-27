@@ -1,7 +1,9 @@
 nome_cientifico,nome_comum,grupo,bioma,autoridade
 Vulpes lagopus,Raposa-do-ártico,mamiferos,tundra,col
 Bubo scandiacus,Coruja-das-neves,aves,tundra,col
+Ursus maritimus,Urso polar,mamiferos,tundra,col
 Alces alces,Alce,mamiferos,taiga,col
+Canis lupus,Lobo cinzento,mamiferos,taiga,col
 Boreorana sylvatica,Rã-da-floresta,anfibios,taiga,col
 Panthera onca,Onça-pintada,mamiferos,floresta-tropical,col
 Harpia harpyja,Harpia,aves,floresta-tropical,col
