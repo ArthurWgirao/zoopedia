@@ -251,6 +251,7 @@ input:focus-visible {
 }
 
 .card-foto img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -266,22 +267,37 @@ input:focus-visible {
 
 .credito {
   position: absolute;
-  top: 0.5rem;
-  right: 0.6rem;
-  font-size: 0.7rem;
-  opacity: 0.8;
+  z-index: 1;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.6rem;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  opacity: 0.85;
 }
 
+.card-titulo,
 .card-info {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  padding: 2.5rem 1rem 1rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
-.card-info h2,
+.card-titulo {
+  top: 0;
+  padding: 0.8rem 1rem 2rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), transparent);
+}
+
+.card-info {
+  bottom: 0;
+  padding: 2rem 1rem 2.3rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+
+.card-titulo h2,
+.card-titulo p,
 .card-info p {
   margin: 0;
 }
@@ -458,6 +474,16 @@ input:focus-visible {
 
 .fonte a,
 .ficha-video figcaption a {
+  color: var(--areia);
+}
+
+.ficha-foto {
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.ficha-foto a {
   color: var(--areia);
 }
 

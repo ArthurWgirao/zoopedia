@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
   <title>Zoopédia</title>      
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/dados-animais.js" defer></script>
   <script src="js/dados-exemplo.js" defer></script>
   <script src="js/main.js" defer></script>      
 </head>
@@ -54,11 +55,12 @@
           <div class="foto-pendente">Foto pendente</div>
           <figcaption class="credito"></figcaption>
         </figure>
-        <div class="card-info">
+        <div class="card-titulo">
           <h2 class="nome"></h2>
           <p class="nome-cientifico"></p>
-          <p class="grupo"></p>
-          <p class="bioma"></p>
+        </div>
+        <div class="card-info">
+          <p><span class="grupo"></span> · <span class="bioma"></span></p>
         </div>
       </article>
     </template>
@@ -115,6 +117,7 @@
         </div>
       </dl>
 
+      <p class="ficha-foto" hidden></p>
       <p class="ficha-conferida"></p>
     </div>
   </dialog>

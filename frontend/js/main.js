@@ -18,8 +18,41 @@ const NOMES_BIOMAS = {
   "agua-doce": "Água doce",
 };
 
+const ANIMAIS = [...ANIMAIS_REAIS, ...ANIMAIS_EXEMPLO];
+
 const grade = document.querySelector(".grade");
 const modeloCard = document.querySelector("#modelo-card");
+
+const LICENCAS_ACEITAS = ["CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA"];
+
+function fotoValida(foto) {
+  return Boolean(
+    foto &&
+    foto.url &&
+    foto.autor &&
+    urlSegura(foto.licencaUrl) &&
+    urlSegura(foto.paginaUrl) &&
+    LICENCAS_ACEITAS.includes(foto.licenca.replace(/ \d\.\d$/, ""))
+  );
+}
+
+function mostrarFoto(card, animal) {
+  const credito = card.querySelector(".credito");
+
+  if (!fotoValida(animal.foto)) {
+    credito.textContent = "Crédito: pendente";
+    return;
+  }
+
+  const { url, posicao, autor, licenca, cortada } = animal.foto;
+  const imagem = document.createElement("img");
+  imagem.src = url;
+  imagem.alt = animal.nome;
+  imagem.style.objectPosition = posicao;
+
+  card.querySelector(".foto-pendente").replaceWith(imagem);
+  credito.textContent = `Foto: ${autor} · ${licenca}${cortada ? " · cortada" : ""}`;
+}
 
 function criarCard(animal) {
   const card = modeloCard.content.firstElementChild.cloneNode(true);
@@ -32,7 +65,7 @@ function criarCard(animal) {
   card.querySelector(".nome-cientifico").textContent = animal.nomeCientifico;
   card.querySelector(".grupo").textContent = NOMES_GRUPOS[animal.grupo];
   card.querySelector(".bioma").textContent = NOMES_BIOMAS[animal.bioma];
-  card.querySelector(".credito").textContent = animal.credito ?? "Crédito: pendente";
+  mostrarFoto(card, animal);
 
   return card;
 }
@@ -82,7 +115,7 @@ function atualizar() {
     delete document.body.dataset.bioma;
   }
 
-  const resultado = ANIMAIS_EXEMPLO.filter(animalPassa);
+  const resultado = ANIMAIS.filter(animalPassa);
   mostrarCards(resultado);
   mensagemVazia.hidden = resultado.length > 0;
 }
@@ -125,7 +158,7 @@ function destacarCard(card) {
   card.classList.add("em-destaque");
   grade.classList.add("com-destaque");
 
-  const animal = ANIMAIS_EXEMPLO.find((a) => a.id === Number(card.dataset.id));
+  const animal = ANIMAIS.find((a) => a.id === Number(card.dataset.id));
 
   if (reduzirMovimento.matches) {
     abrirFicha(animal);
@@ -170,7 +203,6 @@ document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape") fecharDestaque();
 });
 
-const LICENCAS_ACEITAS = ["CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA"];
 const CAMPOS_FICHA = ["alimentacao", "tamanho", "peso", "ondeVive", "habitos", "conservacao", "curiosidade"];
 
 const ficha = document.querySelector(".ficha");
@@ -237,6 +269,25 @@ function mostrarVideo(video) {
   if (!reduzirMovimento.matches) fichaVideo.play().catch(() => {});
 }
 
+function mostrarCreditoFoto(foto) {
+  const credito = ficha.querySelector(".ficha-foto");
+  const valida = fotoValida(foto);
+
+  credito.hidden = !valida;
+  if (!valida) {
+    credito.replaceChildren();
+    return;
+  }
+
+  credito.replaceChildren(
+    "Foto do card: ",
+    criarReferencia({ nome: foto.autor, url: foto.paginaUrl }),
+    " · ",
+    criarReferencia({ nome: foto.licenca, url: foto.licencaUrl }),
+    foto.cortada ? " · foto cortada e redimensionada" : ""
+  );
+}
+
 function formatarData(iso) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR");
 }
@@ -251,6 +302,7 @@ function abrirFicha(animal) {
     `${NOMES_GRUPOS[animal.grupo]} · ${NOMES_BIOMAS[animal.bioma]}`;
 
   mostrarVideo(dados.video);
+  mostrarCreditoFoto(animal.foto);
 
   const campos = {
     ...dados,
