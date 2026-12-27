@@ -22,6 +22,9 @@
   --destaque: #d2b26a;
   --realce: rgba(255, 255, 255, 0.08);
   --margem: 16px;
+  --faixa-suave: #b9c2ad;
+  --faixa-botao: #d5e8e6;
+  --faixa-campo: rgba(255, 255, 255, 0.08);
 }
 
 *,
@@ -97,7 +100,7 @@ summary:focus-visible {
 
 .topo-marca p {
   margin: 0;
-  color: #b9c2ad;
+  color: var(--faixa-suave);
   font-size: 14px;
 }
 
@@ -131,6 +134,7 @@ summary:focus-visible {
   flex: 0 1 auto;
   overflow-x: auto;
   scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
   padding: 2px 0;
 }
 
@@ -152,7 +156,7 @@ summary:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
   background: transparent;
-  color: #d5e8e6;
+  color: var(--faixa-botao);
   font-size: 15px;
   white-space: nowrap;
 }
@@ -187,7 +191,7 @@ summary:focus-visible {
 
 .busca {
   position: relative;
-  flex: 1 1 220px;
+  flex: 1 0 200px;
   max-width: 360px;
   margin-left: auto;
 }
@@ -200,7 +204,7 @@ summary:focus-visible {
   height: 18px;
   transform: translateY(-50%);
   fill: none;
-  stroke: #b9c2ad;
+  stroke: var(--faixa-suave);
   stroke-width: 2;
   stroke-linecap: round;
   pointer-events: none;
@@ -212,13 +216,13 @@ summary:focus-visible {
   font: inherit;
   line-height: 18px;
   color: #eef0e8;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--faixa-campo);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
 }
 
 .busca input::placeholder {
-  color: #b9c2ad;
+  color: var(--faixa-suave);
   opacity: 1;
 }
 
@@ -294,9 +298,12 @@ summary:focus-visible {
 }
 
 :root[data-bioma] {
+  --faixa-suave: #fff;
+  --faixa-botao: #fff;
+  --faixa-campo: rgba(0, 0, 0, 0.18);
   --fundo: light-dark(var(--claro), var(--escuro));
   --tinta: light-dark(#142024, #e9efec);
-  --suave: light-dark(#55646a, #9fb0ad);
+  --suave: light-dark(#36454b, #b4c3c0);
   --realce: light-dark(color-mix(in srgb, var(--faixa) 14%, var(--claro)), color-mix(in srgb, var(--faixa) 35%, var(--escuro)));
   --linha: light-dark(color-mix(in srgb, var(--faixa) 25%, var(--claro)), color-mix(in srgb, var(--faixa) 40%, var(--escuro)));
 }
@@ -329,6 +336,13 @@ summary:focus-visible {
   backdrop-filter: blur(10px);
 }
 
+:root[data-bioma] .vazio {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fundo) 85%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--tinta);
+}
+
 :root[data-bioma] .rodape {
   border-radius: 16px 16px 0 0;
   background: color-mix(in srgb, var(--fundo) 85%, transparent);
@@ -342,6 +356,7 @@ summary:focus-visible {
   max-height: calc(100vh - 150px);
   overflow: auto;
   scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--tinta) 40%, transparent) transparent;
 }
 
 .lateral h2 {
@@ -381,6 +396,7 @@ summary:focus-visible {
 
 .lateral button:focus-visible,
 .lateral summary:focus-visible {
+  outline-color: currentColor;
   outline-offset: -3px;
 }
 
@@ -689,10 +705,11 @@ summary:focus-visible {
 }
 
 .ficha-fechar {
-  position: absolute;
+  display: block;
+  position: sticky;
   top: 10px;
-  right: 10px;
   z-index: 2;
+  margin: 10px 10px -54px auto;
   width: 44px;
   height: 44px;
   padding: 0;

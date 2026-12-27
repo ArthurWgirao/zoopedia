@@ -431,7 +431,15 @@ function mostrarCredito(seletor, tipo, midia) {
   );
 }
 
+function descarregarVideo() {
+  fichaVideo.onerror = null;
+  fichaVideo.pause();
+  fichaVideo.removeAttribute("src");
+  fichaVideo.load();
+}
+
 function mostrarMidia(animal) {
+  descarregarVideo();
   const video = animal.ficha?.video;
   const temVideo = midiaValida(video) && urlSegura(video.url);
 
@@ -447,13 +455,10 @@ function mostrarMidia(animal) {
   );
 
   fichaProgresso.style.width = "0";
-  if (!temVideo) {
-    fichaVideo.removeAttribute("src");
-    return;
-  }
+  if (!temVideo) return;
 
+  fichaVideo.onerror = () => mostrarMidia({ ...animal, ficha: { ...animal.ficha, video: null } });
   fichaVideo.src = video.url;
-  fichaVideo.onerror = () => mostrarMidia({ ...animal, ficha: null });
   if (!reduzirMovimento.matches) fichaVideo.play().catch(() => {});
 }
 
@@ -551,7 +556,7 @@ ficha.addEventListener("cancel", (evento) => {
 ficha.addEventListener("close", () => {
   for (const animacao of ficha.getAnimations()) animacao.cancel();
   ficha.classList.remove("em-foco");
-  fichaVideo.pause();
+  descarregarVideo();
   emMovimento = false;
 
   const card = cardAberto;
