@@ -28,6 +28,14 @@ SQL_LOCAIS = """
     WHERE l.especie_id = %s
     ORDER BY l.continente NULLS LAST, l.regiao, l.pais_codigo
 """
+SQL_TEXTOS = """
+    SELECT i.campo, i.texto, f.nome, f.url
+    FROM informacoes i
+    JOIN fichas fi ON fi.id = i.ficha_id
+    JOIN fontes f ON f.id = i.fonte_id
+    WHERE fi.especie_id = %s
+    ORDER BY i.campo
+"""
 
 
 def montar_ficha(conexao, linha):
@@ -57,6 +65,11 @@ def montar_ficha(conexao, linha):
             for continente, regiao, pais, presenca, nome, url
             in conexao.execute(SQL_LOCAIS, (especie_id,))
         ],
+        "textos": {
+            campo: {"texto": texto, "fonte": {"nome": nome, "url": url}}
+            for campo, texto, nome, url
+            in conexao.execute(SQL_TEXTOS, (especie_id,))
+        },
     }
 
 

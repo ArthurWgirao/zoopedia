@@ -40,6 +40,8 @@ def descrever(ficha):
             if local[parte])
         incerta = " (incerta)" if local["presenca"] == "incerta" else ""
         yield "onde vive", lugar + incerta, local["fonte"]
+    for campo, conteudo in ficha["textos"].items():
+        yield campo, conteudo["texto"], conteudo["fonte"]
 
 
 def main():
@@ -63,7 +65,8 @@ def main():
             print(f"\n{nome}")
             for assunto, valor, fonte in descrever(
                     montar_ficha(conexao, linha)):
-                print(f"  {assunto}: {valor}  [{fonte['nome']}]")
+                print(f"  {assunto}: {valor}")
+                print(f"    fonte: {fonte['nome']}, {fonte['url']}")
 
         resposta = input(f"\nPublicar {len(ids)} ficha(s)? Digite sim: ")
         if resposta.strip().lower() != "sim":

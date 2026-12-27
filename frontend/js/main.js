@@ -28,8 +28,8 @@ function juntarColeta(animal) {
   const coleta = DADOS_COLETADOS[animal.nomeCientifico];
   if (!coleta) return animal;
 
-  const { conferidaEm, ...dados } = coleta;
-  return { ...animal, ...dados, ficha: { ...animal.ficha, conferidaEm } };
+  const { conferidaEm, textos, ...dados } = coleta;
+  return { ...animal, ...dados, ficha: { ...animal.ficha, ...textos, conferidaEm } };
 }
 
 const grade = document.querySelector(".grade");
