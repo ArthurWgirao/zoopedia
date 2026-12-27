@@ -32,6 +32,7 @@ function fotoValida(foto) {
     foto.autor &&
     urlSegura(foto.licencaUrl) &&
     urlSegura(foto.paginaUrl) &&
+    typeof foto.licenca === "string" &&
     LICENCAS_ACEITAS.includes(foto.licenca.replace(/ \d\.\d$/, ""))
   );
 }
@@ -50,7 +51,13 @@ function mostrarFoto(card, animal) {
   imagem.alt = animal.nome;
   imagem.style.objectPosition = posicao;
 
-  card.querySelector(".foto-pendente").replaceWith(imagem);
+  const pendente = card.querySelector(".foto-pendente");
+  imagem.addEventListener("error", () => {
+    imagem.replaceWith(pendente);
+    credito.textContent = "Crédito: pendente";
+  });
+
+  pendente.replaceWith(imagem);
   credito.textContent = `Foto: ${autor} · ${licenca}${cortada ? " · cortada" : ""}`;
 }
 
@@ -65,6 +72,7 @@ function criarCard(animal) {
   card.querySelector(".nome-cientifico").textContent = animal.nomeCientifico;
   card.querySelector(".grupo").textContent = NOMES_GRUPOS[animal.grupo];
   card.querySelector(".bioma").textContent = NOMES_BIOMAS[animal.bioma];
+  card.querySelector(".card-abrir").setAttribute("aria-label", `Abrir ficha de ${animal.nome}`);
   mostrarFoto(card, animal);
 
   return card;
@@ -87,6 +95,7 @@ function normalizar(texto) {
   return texto
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/-/g, " ")
     .toLowerCase()
     .trim();
 }
@@ -188,15 +197,6 @@ grade.addEventListener("click", (evento) => {
   } else {
     destacarCard(card);
   }
-});
-
-grade.addEventListener("keydown", (evento) => {
-  if (evento.key !== "Enter" && evento.key !== " ") return;
-  const card = evento.target.closest(".card");
-  if (!card) return;
-
-  evento.preventDefault();
-  card.click();
 });
 
 document.addEventListener("keydown", (evento) => {

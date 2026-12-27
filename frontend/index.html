@@ -16,14 +16,14 @@
 
     <nav class="biomas" aria-label="Filtrar por bioma">
       <ul>
-        <li><button type="button" data-bioma="tundra">Tundra</button></li>
-        <li><button type="button" data-bioma="taiga">Taiga</button></li>
-        <li><button type="button" data-bioma="floresta-tropical">Floresta tropical</button></li>
-        <li><button type="button" data-bioma="savana">Savana</button></li>
-        <li><button type="button" data-bioma="deserto">Deserto</button></li>
-        <li><button type="button" data-bioma="oceano-aberto">Oceano aberto</button></li>
-        <li><button type="button" data-bioma="recifes-de-coral">Recifes de coral</button></li>
-        <li><button type="button" data-bioma="agua-doce">Água doce</button></li>
+        <li><button type="button" data-bioma="tundra" aria-pressed="false">Tundra</button></li>
+        <li><button type="button" data-bioma="taiga" aria-pressed="false">Taiga</button></li>
+        <li><button type="button" data-bioma="floresta-tropical" aria-pressed="false">Floresta tropical</button></li>
+        <li><button type="button" data-bioma="savana" aria-pressed="false">Savana</button></li>
+        <li><button type="button" data-bioma="deserto" aria-pressed="false">Deserto</button></li>
+        <li><button type="button" data-bioma="oceano-aberto" aria-pressed="false">Oceano aberto</button></li>
+        <li><button type="button" data-bioma="recifes-de-coral" aria-pressed="false">Recifes de coral</button></li>
+        <li><button type="button" data-bioma="agua-doce" aria-pressed="false">Água doce</button></li>
       </ul>
     </nav>
   </header>
@@ -34,12 +34,12 @@
 
     <nav aria-label="Filtrar por grupo">
       <ul>
-        <li><button type="button" data-grupo="mamiferos"><span class="icone" aria-hidden="true">🦊</span>Mamíferos</button></li>
-        <li><button type="button" data-grupo="aves"><span class="icone" aria-hidden="true">🐦</span>Aves</button></li>
-        <li><button type="button" data-grupo="peixes"><span class="icone" aria-hidden="true">🐟</span>Peixes</button></li>
-        <li><button type="button" data-grupo="repteis"><span class="icone" aria-hidden="true">🦎</span>Répteis</button></li>
-        <li><button type="button" data-grupo="anfibios"><span class="icone" aria-hidden="true">🐸</span>Anfíbios</button></li>
-        <li><button type="button" data-grupo="invertebrados"><span class="icone" aria-hidden="true">🦋</span>Invertebrados</button></li>
+        <li><button type="button" data-grupo="mamiferos" aria-pressed="false"><span class="icone" aria-hidden="true">🦊</span>Mamíferos</button></li>
+        <li><button type="button" data-grupo="aves" aria-pressed="false"><span class="icone" aria-hidden="true">🐦</span>Aves</button></li>
+        <li><button type="button" data-grupo="peixes" aria-pressed="false"><span class="icone" aria-hidden="true">🐟</span>Peixes</button></li>
+        <li><button type="button" data-grupo="repteis" aria-pressed="false"><span class="icone" aria-hidden="true">🦎</span>Répteis</button></li>
+        <li><button type="button" data-grupo="anfibios" aria-pressed="false"><span class="icone" aria-hidden="true">🐸</span>Anfíbios</button></li>
+        <li><button type="button" data-grupo="invertebrados" aria-pressed="false"><span class="icone" aria-hidden="true">🦋</span>Invertebrados</button></li>
       </ul>
     </nav>
   </aside>
@@ -50,7 +50,7 @@
     </section>
     <p class="vazio" hidden>Nenhum animal encontrado com esses filtros.</p>
     <template id="modelo-card">
-      <article class="card" tabindex="0">
+      <article class="card">
         <figure class="card-foto">
           <div class="foto-pendente">Foto pendente</div>
           <figcaption class="credito"></figcaption>
@@ -62,6 +62,7 @@
         <div class="card-info">
           <p><span class="grupo"></span> · <span class="bioma"></span></p>
         </div>
+        <button type="button" class="card-abrir"></button>
       </article>
     </template>
   </main>
