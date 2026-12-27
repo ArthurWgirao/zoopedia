@@ -52,7 +52,9 @@ function mostrarFoto(card, animal) {
   imagem.style.objectPosition = posicao;
 
   const pendente = card.querySelector(".foto-pendente");
+  animal.fotoFalhou = false;
   imagem.addEventListener("error", () => {
+    animal.fotoFalhou = true;
     imagem.replaceWith(pendente);
     credito.textContent = "Crédito: pendente";
   });
@@ -302,7 +304,7 @@ function abrirFicha(animal) {
     `${NOMES_GRUPOS[animal.grupo]} · ${NOMES_BIOMAS[animal.bioma]}`;
 
   mostrarVideo(dados.video);
-  mostrarCreditoFoto(animal.foto);
+  mostrarCreditoFoto(animal.fotoFalhou ? null : animal.foto);
 
   const campos = {
     ...dados,
