@@ -317,7 +317,7 @@ const DADOS_COLETADOS = {
         }
       },
       "habitos": {
-        "texto": "As fêmeas vivem com os filhotes em manadas de 6 a 70 animais, lideradas por uma matriarca. Os machos deixam o grupo quando crescem. Passa a maior parte do dia ativo, em busca de comida, e se cobre de água ou lama com a tromba.",
+        "texto": "As fêmeas vivem com os filhotes em manadas de 6 a 70 animais, lideradas por uma matriarca. Os machos deixam o grupo quando crescem. O elefante passa a maior parte do dia ativo, em busca de comida, e se cobre de água ou lama com a tromba.",
         "fonte": {
           "nome": "Animal Diversity Web: Loxodonta africana",
           "url": "https://animaldiversity.org/accounts/Loxodonta_africana/"
