@@ -111,7 +111,7 @@ const OPCOES = {
     ["filtrador", "Filtrador"],
   ],
   local: [
-    ["brasil", "Ocorre no Brasil"],
+    ["brasil", "Vive no Brasil"],
     ["africa", "África"],
     ["america-do-norte", "América do Norte"],
     ["america-central", "América Central"],
@@ -334,6 +334,8 @@ const CAMPOS_TEXTO = {
   peso: "peso",
 };
 
+const ORDEM_FONTES = ["curiosidade", "hábitos", "onde vive", "alimentação", "tamanho", "peso", "conservação"];
+
 const ESCALA_IUCN = ["LC", "NT", "VU", "EN", "CR"];
 
 const ficha = document.querySelector(".ficha");
@@ -436,8 +438,11 @@ function preencherDados(animal) {
 function mostrarFontes(fontes, conferidaEm) {
   const linha = ficha.querySelector(".ficha-conferida");
   const porFonte = new Map();
+  const emOrdem = fontes.toSorted(
+    ([a], [b]) => ORDEM_FONTES.indexOf(a) - ORDEM_FONTES.indexOf(b)
+  );
 
-  for (const [assunto, fonte] of fontes) {
+  for (const [assunto, fonte] of emOrdem) {
     const chave = `${fonte.nome}|${fonte.url}`;
     if (!porFonte.has(chave)) porFonte.set(chave, { fonte, assuntos: new Set() });
     porFonte.get(chave).assuntos.add(assunto);
