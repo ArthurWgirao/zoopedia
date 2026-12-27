@@ -171,10 +171,10 @@ const ANIMAIS_REAIS = [
   },
   {
     id: 111,
-    nome: "Tigre siberiano",
+    nome: "Tigre",
     nomeCientifico: "Panthera tigris",
     grupo: "mamiferos",
-    bioma: "taiga",
+    bioma: "floresta-tropical",
     foto: {
       url: "img/animais/tigre-siberiano.jpg",
       posicao: "45% 50%",
