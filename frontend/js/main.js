@@ -19,7 +19,18 @@ const NOMES_BIOMAS = {
 };
 
 const COM_EXEMPLOS = new URLSearchParams(window.location.search).has("exemplos");
-const ANIMAIS = COM_EXEMPLOS ? [...ANIMAIS_REAIS, ...ANIMAIS_EXEMPLO] : ANIMAIS_REAIS;
+const ANIMAIS = [
+  ...ANIMAIS_REAIS.map(juntarColeta),
+  ...(COM_EXEMPLOS ? ANIMAIS_EXEMPLO : []),
+];
+
+function juntarColeta(animal) {
+  const coleta = DADOS_COLETADOS[animal.nomeCientifico];
+  if (!coleta) return animal;
+
+  const { conferidaEm, ...dados } = coleta;
+  return { ...animal, ...dados, ficha: { ...animal.ficha, conferidaEm } };
+}
 
 const grade = document.querySelector(".grade");
 const modeloCard = document.querySelector("#modelo-card");
@@ -128,7 +139,7 @@ function temFonte(dado) {
 }
 
 function locaisComFonte(animal) {
-  return (animal.locais ?? []).filter(temFonte);
+  return (animal.locais ?? []).filter((local) => temFonte(local) && local.presenca !== "incerta");
 }
 
 function valoresDoAnimal(animal, filtro) {
@@ -358,6 +369,17 @@ function preencherCampo(chave, conteudo) {
   return partes.length > 0;
 }
 
+function descreverDieta(dieta) {
+  const nome = nomeDaOpcao("alimentacao", dieta.valor);
+  const animal = dieta.percentualAnimal;
+  if (animal == null || animal === 0 || animal === 100) return nome;
+
+  const vegetal = 100 - animal;
+  if (dieta.valor === "carnivoro") return `${nome}, com cerca de ${vegetal}% de origem vegetal`;
+  if (dieta.valor === "herbivoro") return `${nome}, com cerca de ${animal}% de origem animal`;
+  return `${nome}: cerca de ${animal}% de origem animal e ${vegetal}% vegetal`;
+}
+
 function preencherDados(animal) {
   const conferida = Boolean(animal.ficha?.conferidaEm);
   const dados = conferida ? animal.ficha : {};
@@ -370,12 +392,24 @@ function preencherDados(animal) {
     if (preencherCampo(chave, campo?.texto)) fontes.push([assunto, campo.fonte]);
   }
 
+  if (conferida && temFonte(animal.tipoAlimentacao)) {
+    preencherCampo("alimentacao", [
+      criarElemento("span", "dieta", descreverDieta(animal.tipoAlimentacao)),
+      temFonte(dados.alimentacao) && dados.alimentacao.texto,
+    ]);
+    fontes.push(["alimentação", animal.tipoAlimentacao.fonte]);
+  }
+
   const continentes = semRepetir(locais.map((local) => nomeDaOpcao("local", local.continente)));
   const regioes = semRepetir(locais.map((local) => local.regiao));
-  const paises = semRepetir(locais.map((local) => local.pais));
+  const paises = animal.paisesCompletos ? semRepetir(locais.map((local) => local.pais)) : [];
+  const mostrarBrasil = !animal.paisesCompletos && locais.some((local) => local.pais === "BR");
+  ficha.querySelector('[data-campo="continente"] dt').textContent =
+    continentes.join() === "Oceanos" ? "Ambiente" : "Continente";
   const camposLocal = [
     preencherCampo("continente", juntarNomes.format(continentes)),
     preencherCampo("regiao", regioes.join("; ")),
+    preencherCampo("brasil", mostrarBrasil && "Ocorre no país"),
     preencherCampo("paises", paises.map((pais) => criarElemento("span", "", nomesPaises.of(pais)))),
   ];
   ficha.querySelector(".ficha-local").hidden = !camposLocal.includes(true);

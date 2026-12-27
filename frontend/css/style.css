@@ -885,6 +885,10 @@ summary:focus-visible {
   font-weight: 500;
 }
 
+.dieta {
+  display: block;
+}
+
 .ficha-campos .paises {
   display: flex;
   flex-wrap: wrap;

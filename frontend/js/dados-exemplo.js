@@ -10,7 +10,8 @@ const ANIMAIS_EXEMPLO = [
     grupo: "mamiferos",
     bioma: "savana",
     conservacao: { categoria: "NT", ano: null, fonte: FONTE_EXEMPLO },
-    tipoAlimentacao: { valor: "carnivoro", fonte: FONTE_EXEMPLO },
+    tipoAlimentacao: { valor: "carnivoro", percentualAnimal: 90, fonte: FONTE_EXEMPLO },
+    paisesCompletos: true,
     locais: [
       { continente: "america-do-sul", regiao: "Região de exemplo", pais: "BR", fonte: FONTE_EXEMPLO },
       { continente: "america-central", regiao: null, pais: "MX", fonte: FONTE_EXEMPLO },
@@ -33,7 +34,8 @@ const ANIMAIS_EXEMPLO = [
     grupo: "aves",
     bioma: "floresta-tropical",
     conservacao: { categoria: "EN", ano: null, fonte: FONTE_EXEMPLO },
-    tipoAlimentacao: { valor: "herbivoro", fonte: FONTE_EXEMPLO },
+    tipoAlimentacao: { valor: "herbivoro", percentualAnimal: 5, fonte: FONTE_EXEMPLO },
+    paisesCompletos: true,
     locais: [
       { continente: "africa", regiao: "Região de exemplo", pais: "KE", fonte: FONTE_EXEMPLO },
     ],
