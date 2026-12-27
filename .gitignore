@@ -14,11 +14,9 @@ venv/
 Thumbs.db
 .vscode/
 
-# Configuração local do Claude Code (permissões pessoais)
-.claude/settings.local.json
-
-# Instruções de trabalho, só no computador
+# Instruções e configuração de trabalho, só no computador
 CLAUDE.md
+.claude/
 
 # Fundos provisórios dos biomas (sem crédito nem licença)
 frontend/img/biomas/
