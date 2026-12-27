@@ -4,10 +4,15 @@ import argparse
 from coleta.banco import conectar
 from coleta.gerar_dados_site import montar_ficha, SQL_CAMPOS_FICHA
 
-SQL_RASCUNHO = f"""
-    {SQL_CAMPOS_FICHA}
+SQL_TRAVAR = """
+    SELECT f.especie_id
+    FROM fichas f JOIN especies e ON e.id = f.especie_id
     WHERE f.status = 'rascunho' AND e.nome_cientifico = %s
     FOR UPDATE OF f
+"""
+SQL_FICHA = f"""
+    {SQL_CAMPOS_FICHA}
+    WHERE f.especie_id = %s
 """
 SQL_APROVAR = """
     UPDATE fichas
@@ -22,13 +27,17 @@ def descrever(ficha):
     dieta = ficha["tipoAlimentacao"]
 
     if conservacao:
-        yield "conservação", conservacao["categoria"], conservacao["fonte"]
+        ano = conservacao["ano"] or "sem ano"
+        yield ("conservação", f"{conservacao['categoria']} ({ano})",
+               conservacao["fonte"])
     if dieta:
         percentual = dieta["percentualAnimal"]
         detalhe = "" if percentual is None else f" ({percentual}% animal)"
         yield "alimentação", dieta["valor"] + detalhe, dieta["fonte"]
     for local in ficha["locais"]:
-        lugar = local["continente"] or local["regiao"] or local["pais"]
+        lugar = ", ".join(
+            local[parte] for parte in ("continente", "regiao", "pais")
+            if local[parte])
         incerta = " (incerta)" if local["presenca"] == "incerta" else ""
         yield "onde vive", lugar + incerta, local["fonte"]
 
@@ -39,16 +48,17 @@ def main():
     argumentos.add_argument("nomes", nargs="+", help="nomes científicos")
     opcoes = argumentos.parse_args()
 
-    # As fichas ficam travadas até a resposta: o que aparece na tela é
-    # exatamente o que será publicado.
+    # As fichas ficam travadas até a resposta, e os dados são lidos só
+    # depois da trava: o que aparece na tela é o que será publicado.
     with conectar() as conexao:
         ids = []
         for nome in opcoes.nomes:
-            linha = conexao.execute(SQL_RASCUNHO, (nome,)).fetchone()
-            if linha is None:
+            travada = conexao.execute(SQL_TRAVAR, (nome,)).fetchone()
+            if travada is None:
                 raise SystemExit(
                     f"{nome}: não há ficha em rascunho. Nenhuma foi publicada.")
-            ids.append(linha[0])
+            ids.append(travada[0])
+            linha = conexao.execute(SQL_FICHA, travada).fetchone()
 
             print(f"\n{nome}")
             for assunto, valor, fonte in descrever(

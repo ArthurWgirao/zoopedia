@@ -3,6 +3,8 @@ import csv
 from datetime import date
 from pathlib import Path
 
+import httpx
+
 from coleta import bases_baixadas, gbif
 from coleta.banco import conectar
 from coleta.fontes import garantir_fonte
@@ -73,9 +75,9 @@ SQL_ALIMENTACAO = """
     WHERE id = %s
 """
 # Regiões escritas à mão não são tocadas pela coleta.
-SQL_APAGAR_LOCAIS = """
-    DELETE FROM locais WHERE especie_id = %s AND regiao IS NULL
-    RETURNING coalesce(continente, pais_codigo)
+SQL_LOCAIS_ANTIGOS = """
+    SELECT id, continente, pais_codigo, presenca
+    FROM locais WHERE especie_id = %s AND regiao IS NULL
 """
 SQL_LOCAL = """
     INSERT INTO locais (especie_id, continente, pais_codigo, presenca, fonte_id)
@@ -145,11 +147,15 @@ def continentes_do_mamifero(nome, distribuicao, paises):
 
 
 def locais_do_mamifero(animal, distribuicoes, codigos, fonte_mdd):
-    """Linhas (continente, país, presença, fonte)."""
+    """Devolve (linhas, sem_resposta).
+
+    Cada linha é (continente, país, presença, fonte). sem_resposta diz que
+    partes a fonte não informou: o que já está no banco fica como está.
+    """
     nome = animal["nome_cientifico"]
     distribuicao = distribuicoes.get(nome)
     if distribuicao is None:
-        return []
+        return [], {"continentes", "paises"}
 
     paises = paises_por_presenca(distribuicao, codigos)
     if animal["marinho"] == "sim":
@@ -163,7 +169,7 @@ def locais_do_mamifero(animal, distribuicoes, codigos, fonte_mdd):
         + [(None, codigo, presenca, fonte_mdd)
            for codigo, presenca in sorted(paises.items())
            if codigo in PAISES_CONFERIDOS]
-    )
+    ), set()
 
 
 def presenca_do_registro(registro):
@@ -186,21 +192,31 @@ def juntar_presenca(presencas, chave, presenca):
 
 
 def locais_da_ave(nome, gbif_id, fonte_col, fonte_brasil):
-    """Aves: continentes pelo Catalogue of Life e só o Brasil como país."""
+    """Aves: continentes pelo Catalogue of Life e só o Brasil como país.
+
+    Devolve o mesmo que locais_do_mamifero.
+    """
+    registros_col = gbif.distribuicao(gbif_id, "Catalogue of Life")
+    registros_brasil = gbif.distribuicao(
+        gbif_id, "Catálogo Taxonômico da Fauna do Brasil")
+
+    sem_resposta = set()
+    if not registros_col:
+        sem_resposta.add("continentes")
+    if not registros_brasil:
+        sem_resposta.add("paises")
+
     continentes = {}
-    for registro in gbif.distribuicao(gbif_id, "Catalogue of Life"):
+    for registro in registros_col:
         if registro["locality"] not in REGIOES_COL:
             raise ValueError(f"{nome}: região desconhecida: "
                              f"{registro['locality']}")
         for continente in REGIOES_COL[registro["locality"]]:
             juntar_presenca(continentes, continente,
                             presenca_do_registro(registro))
-    if not continentes:
-        return []
 
     brasil = {}
-    for registro in gbif.distribuicao(
-            gbif_id, "Catálogo Taxonômico da Fauna do Brasil"):
+    for registro in registros_brasil:
         if registro.get("country") == "BR":
             juntar_presenca(brasil, "BR", presenca_do_registro(registro))
 
@@ -209,7 +225,7 @@ def locais_da_ave(nome, gbif_id, fonte_col, fonte_brasil):
          for c, presenca in sorted(continentes.items())]
         + [(None, pais, presenca, fonte_brasil)
            for pais, presenca in brasil.items()]
-    )
+    ), sem_resposta
 
 
 def coletar(animal, especie, bases):
@@ -218,18 +234,51 @@ def coletar(animal, especie, bases):
     nome = animal["nome_cientifico"]
 
     if grupo == "mamiferos":
-        locais = locais_do_mamifero(
+        locais, sem_resposta = locais_do_mamifero(
             animal, bases["distribuicoes"], bases["codigos"], bases["mdd"])
     elif grupo == "aves":
-        locais = locais_da_ave(nome, gbif_id, bases["col"], bases["fauna_do_brasil"])
+        locais, sem_resposta = locais_da_ave(
+            nome, gbif_id, bases["col"], bases["fauna_do_brasil"])
     else:
-        locais = []
+        locais, sem_resposta = [], {"continentes", "paises"}
 
     return {
         "categoria": gbif.categoria_iucn(gbif_id, nome),
         "dieta": alimentacao(animal, bases["dietas"], bases["elton"]),
         "locais": locais,
+        "sem_resposta": sem_resposta,
     }
+
+
+def trocar_locais(conexao, especie_id, dados, id_da_fonte):
+    """Troca os locais e devolve um aviso para cada diferença."""
+    novos = {continente or pais: presenca
+             for continente, pais, presenca, _ in dados["locais"]}
+    avisos = []
+
+    antigos = conexao.execute(SQL_LOCAIS_ANTIGOS, (especie_id,)).fetchall()
+    for local_id, continente, pais, presenca in antigos:
+        lugar = continente or pais
+        parte = "continentes" if continente else "paises"
+        if parte in dados["sem_resposta"]:
+            avisos.append(f"onde vive: a fonte não trouxe dado; {lugar} "
+                          "foi mantido")
+            continue
+
+        conexao.execute("DELETE FROM locais WHERE id = %s", (local_id,))
+        if lugar not in novos:
+            avisos.append(f"onde vive: {lugar} saiu, a fonte não confirma mais")
+        elif novos[lugar] != presenca:
+            avisos.append(f"onde vive: {lugar} mudou de {presenca} para "
+                          f"{novos[lugar]}")
+
+    for continente, pais, presenca, fonte in dados["locais"]:
+        conexao.execute(SQL_LOCAL, (
+            especie_id, continente, pais, presenca, id_da_fonte(fonte)))
+
+    if not antigos and not novos:
+        avisos.append("onde vive: a fonte não trouxe dado")
+    return avisos
 
 
 def gravar(conexao, especie_id, dados, fonte_iucn):
@@ -253,19 +302,7 @@ def gravar(conexao, especie_id, dados, fonte_iucn):
     else:
         avisos.append("alimentação: a fonte não trouxe dado; nada mudou")
 
-    if dados["locais"]:
-        novos = {continente or pais for continente, pais, _, _
-                 in dados["locais"]}
-        apagados = conexao.execute(SQL_APAGAR_LOCAIS, (especie_id,))
-        sairam = {linha[0] for linha in apagados} - novos
-        if sairam:
-            avisos.append("onde vive: a fonte não traz mais "
-                          f"{', '.join(sorted(sairam))}; confira")
-        for continente, pais, presenca, fonte in dados["locais"]:
-            conexao.execute(SQL_LOCAL, (
-                especie_id, continente, pais, presenca, id_da_fonte(fonte)))
-    else:
-        avisos.append("onde vive: a fonte não trouxe dado; nada mudou")
+    avisos += trocar_locais(conexao, especie_id, dados, id_da_fonte)
     return avisos
 
 
@@ -308,6 +345,7 @@ def main():
         lista = list(csv.DictReader(arquivo))
 
     bases = carregar_bases()
+    falhas = []
 
     for animal in lista:
         nome = animal["nome_cientifico"]
@@ -325,7 +363,12 @@ def main():
             print(f"[pulada] {nome}: ficha já está como {status}")
             continue
 
-        dados = coletar(animal, especie, bases)
+        try:
+            dados = coletar(animal, especie, bases)
+        except (ValueError, httpx.HTTPError) as erro:
+            falhas.append(nome)
+            print(f"[erro] {nome}: {erro}; nada mudou")
+            continue
 
         with conectar() as conexao:
             conexao.execute(
@@ -343,6 +386,9 @@ def main():
         print(f"[rascunho] {nome}")
         for linha in descrever(dados) + avisos:
             print("     -", linha)
+
+    if falhas:
+        raise SystemExit(f"\nCom erro, a coletar de novo: {', '.join(falhas)}")
 
 
 if __name__ == "__main__":
