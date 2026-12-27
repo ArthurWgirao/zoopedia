@@ -8,6 +8,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/baleia-azul.jpg",
       posicao: "84% 50%",
+      posicaoFicha: "50% 96%",
       autor: "Don Ramey Logan",
       licenca: "CC BY-SA 3.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/3.0",
@@ -28,6 +29,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/urso-polar.jpg",
       posicao: "43% 50%",
+      posicaoFicha: "50% 9%",
       autor: "Alexander Leisser",
       licenca: "CC BY-SA 4.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
@@ -48,6 +50,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/lobo-cinzento.jpg",
       posicao: "50% 50%",
+      posicaoFicha: "50% 60%",
       autor: "Clément Bardot",
       licenca: "CC BY-SA 4.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
@@ -68,6 +71,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/onca-pintada.jpg",
       posicao: "68% 50%",
+      posicaoFicha: "50% 16%",
       autor: "Charles J. Sharp",
       licenca: "CC BY-SA 4.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
@@ -88,6 +92,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/elefante-africano.jpg",
       posicao: "50% 50%",
+      posicaoFicha: "50% 39%",
       autor: "Diego Delso",
       licenca: "CC BY-SA 4.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
@@ -108,6 +113,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/feneco.jpg",
       posicao: "5% 50%",
+      posicaoFicha: "50% 34%",
       autor: "Drew Avery",
       licenca: "CC BY 2.0",
       licencaUrl: "https://creativecommons.org/licenses/by/2.0",
@@ -128,6 +134,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/coruja-das-neves.jpg",
       posicao: "18% 50%",
+      posicaoFicha: "50% 0%",
       autor: "Frank Vassen",
       licenca: "CC BY 2.0",
       licencaUrl: "https://creativecommons.org/licenses/by/2.0",
@@ -148,6 +155,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/raposa-do-artico.jpg",
       posicao: "20% 50%",
+      posicaoFicha: "50% 58%",
       autor: "Marc Steensma",
       licenca: "CC BY-SA 3.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/3.0",
@@ -168,6 +176,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/alce.jpg",
       posicao: "55% 50%",
+      posicaoFicha: "50% 27%",
       autor: "Larry Lamsa",
       licenca: "CC BY 2.0",
       licencaUrl: "https://creativecommons.org/licenses/by/2.0",
@@ -188,6 +197,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/harpia.jpg",
       posicao: "50% 50%",
+      posicaoFicha: "50% 38%",
       autor: "Jamile Cesar",
       licenca: "CC BY-SA 4.0",
       licencaUrl: "https://creativecommons.org/licenses/by-sa/4.0",
@@ -208,6 +218,7 @@ const ANIMAIS_REAIS = [
     foto: {
       url: "img/animais/tigre-siberiano.jpg",
       posicao: "45% 50%",
+      posicaoFicha: "50% 0%",
       autor: "Albinfo",
       licenca: "CC0",
       licencaUrl: "https://creativecommons.org/publicdomain/zero/1.0/",

@@ -6,6 +6,7 @@
   <title>Zoopédia</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/dados-animais.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -98,85 +99,98 @@
       <p class="nota">Fotos com licenças abertas; o crédito está na ficha de cada animal. Conservação, alimentação e onde vive só mostram dados com fonte.</p>
     </aside>
 
-    <main class="conteudo">
-      <section class="grade" aria-label="Animais">
-
-      </section>
+    <main>
+      <section class="grade" aria-label="Animais"></section>
       <p class="vazio" role="status" hidden>Nenhum animal com esses filtros.</p>
-      <template id="modelo-card">
-        <article class="card">
-          <figure class="card-foto">
-            <div class="foto-pendente">Foto pendente</div>
-            <figcaption class="credito"></figcaption>
-          </figure>
-          <div class="card-titulo">
-            <h2 class="nome"></h2>
-            <p class="nome-cientifico"></p>
-          </div>
-          <div class="card-info">
-            <p><span class="grupo"></span> · <span class="bioma"></span></p>
-          </div>
-          <button type="button" class="card-abrir"></button>
-        </article>
-      </template>
     </main>
   </div>
 
   <footer class="rodape"><b>Zoopédia</b><span>Catálogo de fauna para consulta e estudo</span></footer>
 
+  <template id="modelo-card">
+    <article class="card">
+      <div class="card-foto"><div class="foto-pendente">Foto pendente</div></div>
+      <div class="card-titulo">
+        <h2 class="nome"></h2>
+        <p class="nome-cientifico"></p>
+      </div>
+      <p class="card-info"></p>
+      <button type="button" class="card-abrir"></button>
+    </article>
+  </template>
+
   <dialog class="ficha" aria-labelledby="ficha-nome">
-    <div class="ficha-conteudo">
-      <button type="button" class="ficha-fechar" aria-label="Fechar ficha">×</button>
+    <button type="button" class="ficha-fechar" aria-label="Fechar ficha">×</button>
 
-      <p class="ficha-aviso" hidden>Ficha de exemplo: dados fictícios, só para testar a interface.</p>
+    <div class="ficha-midia">
+      <div class="ficha-foto"></div>
+      <video muted loop playsinline controls hidden></video>
+      <span class="ficha-loop" hidden>Vídeo em loop</span>
+      <span class="ficha-progresso" hidden></span>
+    </div>
 
-      <header class="ficha-cabecalho">
+    <div class="ficha-corpo">
+      <div>
+        <p class="ficha-aviso" hidden>Ficha de exemplo: dados fictícios, só para testar a interface.</p>
         <h2 id="ficha-nome"></h2>
         <p class="ficha-cientifico"></p>
-        <p class="ficha-classificacao"></p>
-      </header>
+        <div class="ficha-etiquetas"><span class="ficha-grupo"></span><span class="ficha-bioma"></span></div>
+        <p class="ficha-em-preparo" hidden>Ficha em preparação. As informações aparecem aqui depois de conferidas.</p>
 
-      <figure class="ficha-video">
-        <video muted loop playsinline controls hidden></video>
-        <div class="video-pendente">Vídeo pendente</div>
-        <figcaption></figcaption>
-      </figure>
+        <section class="ficha-habitos" data-campo="habitos">
+          <h3>Hábitos</h3>
+          <p class="valor"></p>
+        </section>
 
-      <p class="ficha-em-preparo" hidden>Ficha em preparação. As informações aparecem aqui depois de conferidas.</p>
+        <section class="ficha-curiosidade" data-campo="curiosidade">
+          <h3>Curiosidade</h3>
+          <p class="valor"></p>
+        </section>
 
-      <dl class="ficha-campos">
+        <section class="ficha-local">
+          <h3>Onde vive</h3>
+          <dl class="ficha-campos">
+            <div data-campo="continente">
+              <dt>Continente</dt>
+              <dd class="valor"></dd>
+            </div>
+            <div data-campo="regiao">
+              <dt>Região</dt>
+              <dd class="valor"></dd>
+            </div>
+            <div data-campo="paises">
+              <dt>Países</dt>
+              <dd class="valor paises"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="ficha-rodape">
+          <p class="ficha-conferida"></p>
+          <p class="ficha-credito-foto"></p>
+          <p class="ficha-credito-video"></p>
+        </div>
+      </div>
+
+      <dl class="ficha-campos ficha-dados">
         <div data-campo="alimentacao">
           <dt>Alimentação</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
+          <dd class="valor"></dd>
         </div>
         <div data-campo="tamanho">
           <dt>Tamanho</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
+          <dd class="valor"></dd>
         </div>
         <div data-campo="peso">
           <dt>Peso</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
-        </div>
-        <div data-campo="ondeVive">
-          <dt>Onde vive</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
-        </div>
-        <div data-campo="habitos">
-          <dt>Hábitos</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
+          <dd class="valor"></dd>
         </div>
         <div data-campo="conservacao">
-          <dt>Status de conservação</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
-        </div>
-        <div data-campo="curiosidade">
-          <dt>Curiosidade</dt>
-          <dd><p class="valor"></p><p class="fonte"></p></dd>
+          <dt>Conservação (IUCN)</dt>
+          <dd class="valor"></dd>
+          <dd class="escala-iucn" aria-hidden="true"></dd>
         </div>
       </dl>
-
-      <p class="ficha-foto" hidden></p>
-      <p class="ficha-conferida"></p>
     </div>
   </dialog>
 

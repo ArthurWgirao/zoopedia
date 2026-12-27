@@ -18,73 +18,68 @@ const NOMES_BIOMAS = {
   "agua-doce": "Água doce",
 };
 
-const ANIMAIS = [...ANIMAIS_REAIS];
+const COM_EXEMPLOS = new URLSearchParams(window.location.search).has("exemplos");
+const ANIMAIS = COM_EXEMPLOS ? [...ANIMAIS_REAIS, ...ANIMAIS_EXEMPLO] : ANIMAIS_REAIS;
 
 const grade = document.querySelector(".grade");
 const modeloCard = document.querySelector("#modelo-card");
 
+const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 const LICENCAS_ACEITAS = ["CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA"];
 
-function fotoValida(foto) {
+function urlSegura(url) {
+  return typeof url === "string" && (url.startsWith("https://") || url.startsWith("http://"));
+}
+
+function licencaAceita(licenca) {
+  return typeof licenca === "string" && LICENCAS_ACEITAS.includes(licenca.replace(/ \d\.\d$/, ""));
+}
+
+function midiaValida(midia) {
   return Boolean(
-    foto &&
-    foto.url &&
-    foto.autor &&
-    urlSegura(foto.licencaUrl) &&
-    urlSegura(foto.paginaUrl) &&
-    typeof foto.licenca === "string" &&
-    LICENCAS_ACEITAS.includes(foto.licenca.replace(/ \d\.\d$/, ""))
+    midia &&
+    midia.url &&
+    midia.autor &&
+    urlSegura(midia.licencaUrl) &&
+    urlSegura(midia.paginaUrl) &&
+    licencaAceita(midia.licenca)
   );
 }
 
-function mostrarFoto(card, animal) {
-  const credito = card.querySelector(".credito");
+function criarFotoPendente() {
+  return criarElemento("div", "foto-pendente", "Foto pendente");
+}
 
-  if (!fotoValida(animal.foto)) {
-    credito.textContent = "Crédito: pendente";
-    return;
-  }
+function criarFoto(animal, posicao, aoFalhar = () => {}) {
+  if (!midiaValida(animal.foto)) return criarFotoPendente();
 
-  const { url, posicao, autor, licenca, cortada } = animal.foto;
   const imagem = document.createElement("img");
-  imagem.src = url;
   imagem.alt = animal.nome;
   imagem.style.objectPosition = posicao;
-
-  const pendente = card.querySelector(".foto-pendente");
-  animal.fotoFalhou = false;
   imagem.addEventListener("error", () => {
-    animal.fotoFalhou = true;
-    imagem.replaceWith(pendente);
-    credito.textContent = "Crédito: pendente";
+    imagem.replaceWith(criarFotoPendente());
+    aoFalhar();
   });
-
-  pendente.replaceWith(imagem);
-  credito.textContent = `Foto: ${autor} · ${licenca}${cortada ? " · cortada" : ""}`;
+  imagem.src = animal.foto.url;
+  return imagem;
 }
 
 function criarCard(animal) {
   const card = modeloCard.content.firstElementChild.cloneNode(true);
 
   card.dataset.id = animal.id;
-  card.dataset.grupo = animal.grupo;
-  card.dataset.bioma = animal.bioma;
-
   card.querySelector(".nome").textContent = animal.nome;
   card.querySelector(".nome-cientifico").textContent = animal.nomeCientifico;
-  card.querySelector(".grupo").textContent = NOMES_GRUPOS[animal.grupo];
-  card.querySelector(".bioma").textContent = NOMES_BIOMAS[animal.bioma];
+  card.querySelector(".card-info").textContent = `${NOMES_GRUPOS[animal.grupo]} · ${NOMES_BIOMAS[animal.bioma]}`;
   card.querySelector(".card-abrir").setAttribute("aria-label", `Abrir ficha de ${animal.nome}`);
-  mostrarFoto(card, animal);
+  card.querySelector(".card-foto").replaceChildren(criarFoto(animal, animal.foto?.posicao));
 
   return card;
 }
 
 function mostrarCards(lista) {
-  grade.replaceChildren(); 
-  for (const animal of lista) {
-    grade.append(criarCard(animal));
-  }
+  grade.replaceChildren(...lista.map(criarCard));
 }
 
 const OPCOES = {
@@ -260,7 +255,6 @@ function pintarBioma(bioma) {
 const mensagemVazia = document.querySelector(".vazio");
 
 function atualizar() {
-  fecharDestaque();
   pintarBioma(filtros.bioma);
   atualizarFiltros();
 
@@ -318,181 +312,256 @@ if (window.matchMedia("(max-width: 820px)").matches) {
   document.querySelector(".filtro[open]").open = false;
 }
 
-let cardDestacado = null;
+const CAMPOS_TEXTO = {
+  habitos: "hábitos",
+  curiosidade: "curiosidade",
+  alimentacao: "alimentação",
+  tamanho: "tamanho",
+  peso: "peso",
+};
 
-function destacarCard(card) {
-  fecharDestaque();
-  cardDestacado = card;
-  card.classList.add("em-destaque");
-  grade.classList.add("com-destaque");
-
-  const animal = ANIMAIS.find((a) => a.id === Number(card.dataset.id));
-
-  if (reduzirMovimento.matches) {
-    abrirFicha(animal);
-    return;
-  }
-
-  card.addEventListener("transitionend", function aoTerminarGiro(evento) {
-    if (evento.target !== card || evento.propertyName !== "transform") return;
-    card.removeEventListener("transitionend", aoTerminarGiro);
-    if (cardDestacado === card) abrirFicha(animal);
-  });
-}
-
-function fecharDestaque() {
-  if (!cardDestacado) return;
-  cardDestacado.classList.remove("em-destaque");
-  grade.classList.remove("com-destaque");
-  cardDestacado = null;
-}
-
-grade.addEventListener("click", (evento) => {
-  const card = evento.target.closest(".card");
-  if (!card) return;
-
-  if (card === cardDestacado) {
-    fecharDestaque();
-  } else {
-    destacarCard(card);
-  }
-});
-
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") fecharDestaque();
-});
-
-const CAMPOS_FICHA = ["alimentacao", "tamanho", "peso", "ondeVive", "habitos", "conservacao", "curiosidade"];
+const ESCALA_IUCN = ["LC", "NT", "VU", "EN", "CR"];
 
 const ficha = document.querySelector(".ficha");
 const fichaVideo = ficha.querySelector("video");
-const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+const fichaProgresso = ficha.querySelector(".ficha-progresso");
+const nomesPaises = new Intl.DisplayNames("pt-BR", { type: "region" });
+const juntarNomes = new Intl.ListFormat("pt-BR", { type: "conjunction" });
 
-function urlSegura(url) {
-  return typeof url === "string" && (url.startsWith("https://") || url.startsWith("http://"));
-}
+let cardAberto = null;
+let emMovimento = false;
 
-function criarReferencia(fonte) {
-  if (!urlSegura(fonte.url)) return document.createTextNode(fonte.nome);
+function criarLink(nome, url) {
+  if (!urlSegura(url)) return document.createTextNode(nome);
 
   const link = document.createElement("a");
-  link.href = fonte.url;
-  link.textContent = fonte.nome;
+  link.href = url;
+  link.textContent = nome;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return link;
 }
 
-function textoOndeVive(local) {
-  return [
-    `Continente: ${(local.continentes ?? []).join(", ")}`,
-    `Região: ${local.regiao ?? ""}`,
-    `Países: ${(local.paises ?? []).join(", ")}`,
-  ].join("\n");
+function semRepetir(lista) {
+  return [...new Set(lista.filter(Boolean))];
 }
 
-function preencherCampo(chave, campo) {
+function nomeDaOpcao(filtro, valor) {
+  return OPCOES[filtro].find(([codigo]) => codigo === valor)?.[1];
+}
+
+function preencherCampo(chave, conteudo) {
   const bloco = ficha.querySelector(`[data-campo="${chave}"]`);
-  const valido = Boolean(campo && campo.texto && campo.fonte);
-
-  bloco.hidden = !valido;
-  if (!valido) return false;
-
-  bloco.querySelector(".valor").textContent = campo.texto;
-  bloco.querySelector(".fonte").replaceChildren("Fonte: ", criarReferencia(campo.fonte));
-  return true;
+  const partes = [conteudo].flat().filter(Boolean);
+  bloco.hidden = partes.length === 0;
+  bloco.querySelector(".valor").replaceChildren(...partes);
+  return partes.length > 0;
 }
 
-function mostrarVideo(video) {
-  const pendente = ficha.querySelector(".video-pendente");
-  const credito = ficha.querySelector(".ficha-video figcaption");
-  const valido = Boolean(
-    video &&
-    urlSegura(video.url) &&
-    video.autor &&
-    video.fonte &&
-    LICENCAS_ACEITAS.includes(video.licenca)
+function preencherDados(animal) {
+  const conferida = Boolean(animal.ficha?.conferidaEm);
+  const dados = conferida ? animal.ficha : {};
+  const locais = conferida ? locaisComFonte(animal) : [];
+  const status = conferida && temFonte(animal.conservacao) ? animal.conservacao : null;
+  const fontes = [];
+
+  for (const [chave, assunto] of Object.entries(CAMPOS_TEXTO)) {
+    const campo = temFonte(dados[chave]) ? dados[chave] : null;
+    if (preencherCampo(chave, campo?.texto)) fontes.push([assunto, campo.fonte]);
+  }
+
+  const continentes = semRepetir(locais.map((local) => nomeDaOpcao("local", local.continente)));
+  const regioes = semRepetir(locais.map((local) => local.regiao));
+  const paises = semRepetir(locais.map((local) => local.pais));
+  const camposLocal = [
+    preencherCampo("continente", juntarNomes.format(continentes)),
+    preencherCampo("regiao", regioes.join("; ")),
+    preencherCampo("paises", paises.map((pais) => criarElemento("span", "", nomesPaises.of(pais)))),
+  ];
+  ficha.querySelector(".ficha-local").hidden = !camposLocal.includes(true);
+  for (const local of locais) fontes.push(["onde vive", local.fonte]);
+
+  if (preencherCampo("conservacao", nomeDaOpcao("conservacao", status?.categoria))) {
+    fontes.push(["conservação", status.fonte]);
+  }
+
+  const escala = ficha.querySelector(".escala-iucn");
+  escala.hidden = !ESCALA_IUCN.includes(status?.categoria);
+  escala.replaceChildren(
+    ...ESCALA_IUCN.map((nivel) => criarElemento("span", nivel === status?.categoria ? "atual" : ""))
   );
 
-  fichaVideo.hidden = !valido;
-  pendente.hidden = valido;
+  ficha.querySelector(".ficha-em-preparo").hidden = fontes.length > 0;
+  ficha.querySelector(".ficha-dados").hidden = fontes.length === 0;
+  mostrarFontes(fontes, dados.conferidaEm);
+}
 
-  if (!valido) {
+function mostrarFontes(fontes, conferidaEm) {
+  const linha = ficha.querySelector(".ficha-conferida");
+  const porFonte = new Map();
+
+  for (const [assunto, fonte] of fontes) {
+    const chave = `${fonte.nome}|${fonte.url}`;
+    if (!porFonte.has(chave)) porFonte.set(chave, { fonte, assuntos: new Set() });
+    porFonte.get(chave).assuntos.add(assunto);
+  }
+
+  linha.hidden = porFonte.size === 0;
+  linha.replaceChildren(`Ficha conferida em ${formatarData(conferidaEm)} · Fontes: `);
+  [...porFonte.values()].forEach(({ fonte, assuntos }, posicao) => {
+    linha.append(posicao ? "; " : "", criarLink(fonte.nome, fonte.url), ` (${[...assuntos].join(", ")})`);
+  });
+}
+
+function formatarData(iso) {
+  return iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR") : "";
+}
+
+function mostrarCredito(seletor, tipo, midia) {
+  const linha = ficha.querySelector(seletor);
+  linha.hidden = !midiaValida(midia);
+  if (linha.hidden) return;
+
+  linha.replaceChildren(
+    `${tipo}: `,
+    criarLink(midia.autor, midia.paginaUrl),
+    ", ",
+    criarLink(midia.licenca, midia.licencaUrl),
+    midia.cortada ? ", cortada e redimensionada" : ""
+  );
+}
+
+function mostrarMidia(animal) {
+  const video = animal.ficha?.video;
+  const temVideo = midiaValida(video) && urlSegura(video.url);
+
+  ficha.querySelector(".ficha-foto").hidden = temVideo;
+  for (const elemento of [fichaVideo, fichaProgresso, ficha.querySelector(".ficha-loop")]) {
+    elemento.hidden = !temVideo;
+  }
+
+  mostrarCredito(".ficha-credito-video", "Vídeo", temVideo ? video : null);
+  mostrarCredito(".ficha-credito-foto", "Foto", animal.foto);
+  ficha.querySelector(".ficha-foto").replaceChildren(
+    criarFoto(animal, animal.foto?.posicaoFicha, () => mostrarCredito(".ficha-credito-foto", "Foto", null))
+  );
+
+  fichaProgresso.style.width = "0";
+  if (!temVideo) {
     fichaVideo.removeAttribute("src");
-    credito.replaceChildren();
     return;
   }
 
   fichaVideo.src = video.url;
-  credito.replaceChildren(`Vídeo: ${video.autor} · ${video.licenca} · `, criarReferencia(video.fonte));
+  fichaVideo.onerror = () => mostrarMidia({ ...animal, ficha: null });
   if (!reduzirMovimento.matches) fichaVideo.play().catch(() => {});
 }
 
-function mostrarCreditoFoto(foto) {
-  const credito = ficha.querySelector(".ficha-foto");
-  const valida = fotoValida(foto);
-
-  credito.hidden = !valida;
-  if (!valida) {
-    credito.replaceChildren();
-    return;
-  }
-
-  credito.replaceChildren(
-    "Foto do card: ",
-    criarReferencia({ nome: foto.autor, url: foto.paginaUrl }),
-    " · ",
-    criarReferencia({ nome: foto.licenca, url: foto.licencaUrl }),
-    foto.cortada ? " · foto cortada e redimensionada" : ""
-  );
-}
-
-function formatarData(iso) {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR");
-}
-
-function abrirFicha(animal) {
-  const dados = animal.ficha ?? {};
-
+function preencherFicha(animal) {
   ficha.querySelector(".ficha-aviso").hidden = !animal.exemplo;
   ficha.querySelector("#ficha-nome").textContent = animal.nome;
   ficha.querySelector(".ficha-cientifico").textContent = animal.nomeCientifico;
-  ficha.querySelector(".ficha-classificacao").textContent =
-    `${NOMES_GRUPOS[animal.grupo]} · ${NOMES_BIOMAS[animal.bioma]}`;
-
-  mostrarVideo(dados.video);
-  mostrarCreditoFoto(animal.fotoFalhou ? null : animal.foto);
-
-  const campos = {
-    ...dados,
-    ondeVive: dados.ondeVive && {
-      texto: textoOndeVive(dados.ondeVive),
-      fonte: dados.ondeVive.fonte,
-    },
-  };
-
-  let preenchidos = 0;
-  for (const chave of CAMPOS_FICHA) {
-    if (preencherCampo(chave, campos[chave])) preenchidos++;
-  }
-  ficha.querySelector(".ficha-em-preparo").hidden = preenchidos > 0;
-
-  ficha.querySelector(".ficha-conferida").textContent = dados.conferidaEm
-    ? `Ficha conferida em ${formatarData(dados.conferidaEm)}`
-    : "Ficha ainda não conferida";
-
-  ficha.showModal();
+  ficha.querySelector(".ficha-grupo").textContent = NOMES_GRUPOS[animal.grupo];
+  ficha.querySelector(".ficha-bioma").textContent = NOMES_BIOMAS[animal.bioma];
+  mostrarMidia(animal);
+  preencherDados(animal);
 }
 
-ficha.querySelector(".ficha-fechar").addEventListener("click", () => ficha.close());
+function posicaoDoCard(card) {
+  const origem = card.getBoundingClientRect();
+  const destino = ficha.getBoundingClientRect();
+  const x = origem.left + origem.width / 2 - (destino.left + destino.width / 2);
+  const y = origem.top + origem.height / 2 - (destino.top + destino.height / 2);
+  const escala = `${origem.width / destino.width}, ${origem.height / destino.height}`;
+  return `perspective(1600px) translate(-50%, -50%) translate(${x}px, ${y}px) scale(${escala})`;
+}
+
+function girar(quadros, opcoes, aoTerminar) {
+  emMovimento = true;
+  ficha.animate(quadros, opcoes).onfinish = () => {
+    emMovimento = false;
+    aoTerminar();
+  };
+}
+
+function abrirFicha(card) {
+  if (cardAberto || emMovimento) return;
+
+  cardAberto = card;
+  preencherFicha(ANIMAIS.find((animal) => animal.id === Number(card.dataset.id)));
+  ficha.showModal();
+  ficha.scrollTop = 0;
+
+  const noCard = posicaoDoCard(card);
+  ficha.classList.add("em-foco");
+  card.style.visibility = "hidden";
+  if (reduzirMovimento.matches) return;
+
+  girar(
+    [
+      { transform: `${noCard} rotateY(0deg)`, opacity: 0.6 },
+      { transform: "perspective(1600px) translate(-50%, -50%) rotateY(360deg)", opacity: 1 },
+    ],
+    { duration: 1500, easing: "cubic-bezier(.45,.05,.25,1)" },
+    () => {}
+  );
+}
+
+function fecharFicha() {
+  if (!cardAberto || emMovimento) return;
+
+  ficha.classList.remove("em-foco");
+  if (reduzirMovimento.matches) {
+    ficha.close();
+    return;
+  }
+
+  girar(
+    [
+      { transform: "perspective(1600px) translate(-50%, -50%) rotateY(0deg)", opacity: 1 },
+      { transform: `${posicaoDoCard(cardAberto)} rotateY(-360deg)`, opacity: 0.6 },
+    ],
+    { duration: 1200, easing: "cubic-bezier(.5,0,.35,1)", fill: "forwards" },
+    () => ficha.close()
+  );
+}
+
+grade.addEventListener("click", (evento) => {
+  const card = evento.target.closest(".card");
+  if (card) abrirFicha(card);
+});
+
+ficha.querySelector(".ficha-fechar").addEventListener("click", fecharFicha);
 
 ficha.addEventListener("click", (evento) => {
-  if (evento.target === ficha) ficha.close();
+  if (evento.target === ficha) fecharFicha();
+});
+
+document.addEventListener("keydown", (evento) => {
+  if (evento.key !== "Escape" || !ficha.open) return;
+  evento.preventDefault();
+  fecharFicha();
+});
+
+ficha.addEventListener("cancel", (evento) => {
+  evento.preventDefault();
+  fecharFicha();
 });
 
 ficha.addEventListener("close", () => {
+  for (const animacao of ficha.getAnimations()) animacao.cancel();
+  ficha.classList.remove("em-foco");
   fichaVideo.pause();
-  fecharDestaque();
+  emMovimento = false;
+
+  const card = cardAberto;
+  cardAberto = null;
+  card.style.visibility = "";
+  card.querySelector(".card-abrir").focus({ preventScroll: true });
+});
+
+fichaVideo.addEventListener("timeupdate", () => {
+  fichaProgresso.style.width = `${(fichaVideo.currentTime / fichaVideo.duration) * 100 || 0}%`;
 });
 
 atualizar();
