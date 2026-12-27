@@ -87,11 +87,64 @@ function mostrarCards(lista) {
   }
 }
 
+const OPCOES = {
+  conservacao: [
+    ["LC", "Pouco preocupante", "#60c659"],
+    ["NT", "Quase ameaçada", "#cce226"],
+    ["VU", "Vulnerável", "#f9e814"],
+    ["EN", "Em perigo", "#fc7f3f"],
+    ["CR", "Criticamente em perigo", "#d81e05"],
+    ["DD", "Dados insuficientes", "#d1d1c6"],
+    ["NE", "Não avaliado", "#ffffff"],
+  ],
+  alimentacao: [
+    ["carnivoro", "Carnívoro"],
+    ["herbivoro", "Herbívoro"],
+    ["onivoro", "Onívoro"],
+    ["insetivoro", "Insetívoro"],
+    ["filtrador", "Filtrador"],
+  ],
+  local: [
+    ["brasil", "Ocorre no Brasil"],
+    ["africa", "África"],
+    ["america-do-norte", "América do Norte"],
+    ["america-central", "América Central"],
+    ["america-do-sul", "América do Sul"],
+    ["asia", "Ásia"],
+    ["europa", "Europa"],
+    ["oceania", "Oceania"],
+    ["oceanos", "Oceanos"],
+  ],
+};
+
 const filtros = {
   bioma: null,
-  grupo: null,
   busca: "",
+  grupo: new Set(),
+  conservacao: new Set(),
+  alimentacao: new Set(),
+  local: new Set(),
 };
+
+const FILTROS_MULTIPLOS = ["grupo", "conservacao", "alimentacao", "local"];
+
+function temFonte(dado) {
+  return Boolean(dado && dado.fonte && dado.fonte.nome);
+}
+
+function locaisComFonte(animal) {
+  return (animal.locais ?? []).filter(temFonte);
+}
+
+function valoresDoAnimal(animal, filtro) {
+  if (filtro === "grupo") return [animal.grupo];
+  if (filtro === "conservacao") return temFonte(animal.conservacao) ? [animal.conservacao.categoria] : [];
+  if (filtro === "alimentacao") return temFonte(animal.tipoAlimentacao) ? [animal.tipoAlimentacao.valor] : [];
+
+  return locaisComFonte(animal).flatMap((local) =>
+    local.pais === "BR" ? [local.continente, "brasil"] : [local.continente]
+  );
+}
 
 function normalizar(texto) {
   return texto
@@ -102,17 +155,84 @@ function normalizar(texto) {
     .trim();
 }
 
-function animalPassa(animal) {
+function animalPassa(animal, filtroIgnorado) {
   if (filtros.bioma && animal.bioma !== filtros.bioma) return false;
-  if (filtros.grupo && animal.grupo !== filtros.grupo) return false;
 
-  const termo = normalizar(filtros.busca);
-  if (termo) {
-    const texto = normalizar(animal.nome + " " + animal.nomeCientifico);
-    if (!texto.includes(termo)) return false;
+  for (const filtro of FILTROS_MULTIPLOS) {
+    const marcados = filtros[filtro];
+    if (filtro === filtroIgnorado || marcados.size === 0) continue;
+    if (!valoresDoAnimal(animal, filtro).some((valor) => marcados.has(valor))) return false;
   }
 
-  return true;
+  const termo = normalizar(filtros.busca);
+  return !termo || normalizar(`${animal.nome} ${animal.nomeCientifico}`).includes(termo);
+}
+
+function criarElemento(tag, classe, texto = "") {
+  const elemento = document.createElement(tag);
+  elemento.className = classe;
+  elemento.textContent = texto;
+  return elemento;
+}
+
+function criarOpcoes(filtro) {
+  const lista = document.querySelector(`[data-opcoes="${filtro}"]`);
+
+  for (const [valor, nome, cor] of OPCOES[filtro]) {
+    const botao = criarElemento("button", "");
+    botao.type = "button";
+    botao.dataset.filtro = filtro;
+    botao.dataset.valor = valor;
+    botao.append(criarElemento("span", "caixinha"));
+
+    if (cor) {
+      const amostra = criarElemento("span", "cor-iucn");
+      amostra.style.background = cor;
+      botao.append(amostra);
+    }
+
+    botao.append(criarElemento("span", "rotulo", nome), criarElemento("span", "contagem"));
+    lista.append(botao);
+  }
+
+  lista.querySelector(".sem-dados").hidden = ANIMAIS.some((animal) => valoresDoAnimal(animal, filtro).length > 0);
+}
+
+Object.keys(OPCOES).forEach(criarOpcoes);
+
+const botoesBioma = document.querySelectorAll(".biomas button");
+const botoesFiltro = document.querySelectorAll(".lateral [data-filtro]");
+const botaoLimpar = document.querySelector(".limpar");
+const campoBusca = document.querySelector("#busca");
+
+function atualizarFiltros() {
+  for (const botao of botoesBioma) {
+    botao.setAttribute("aria-pressed", botao.dataset.bioma === filtros.bioma);
+  }
+
+  for (const filtro of FILTROS_MULTIPLOS) {
+    const candidatos = ANIMAIS.filter((animal) => animalPassa(animal, filtro));
+    const marcados = filtros[filtro];
+
+    for (const botao of botoesFiltro) {
+      if (botao.dataset.filtro !== filtro) continue;
+
+      const { valor } = botao.dataset;
+      const total = valor
+        ? candidatos.filter((animal) => valoresDoAnimal(animal, filtro).includes(valor)).length
+        : candidatos.length;
+      const marcado = valor ? marcados.has(valor) : marcados.size === 0;
+
+      botao.setAttribute("aria-pressed", marcado);
+      botao.disabled = Boolean(valor) && total === 0 && !marcado;
+      botao.querySelector(".contagem").textContent = total;
+    }
+
+    const lista = document.querySelector(`[data-opcoes="${filtro}"]`);
+    if (lista) lista.parentElement.querySelector(".marcadas").textContent = marcados.size || "";
+  }
+
+  botaoLimpar.hidden = FILTROS_MULTIPLOS.every((filtro) => filtros[filtro].size === 0);
 }
 
 const camadas = [...document.querySelectorAll(".cenario img")];
@@ -141,38 +261,44 @@ const mensagemVazia = document.querySelector(".vazio");
 
 function atualizar() {
   fecharDestaque();
-
   pintarBioma(filtros.bioma);
+  atualizarFiltros();
 
-  const resultado = ANIMAIS.filter(animalPassa);
+  const resultado = ANIMAIS.filter((animal) => animalPassa(animal));
   mostrarCards(resultado);
   mensagemVazia.hidden = resultado.length > 0;
 }
 
-function configurarBotoes(seletor, chave) {
-  const botoes = document.querySelectorAll(seletor);
-
-  for (const botao of botoes) {
-    botao.addEventListener("click", () => {
-      const valor = botao.dataset[chave];
-
-      filtros[chave] = filtros[chave] === valor ? null : valor;
-
-      for (const b of botoes) {
-        const ativo = b.dataset[chave] === filtros[chave];
-        b.classList.toggle("ativo", ativo);
-        b.setAttribute("aria-pressed", ativo);
-      }
-
-      atualizar();
-    });
-  }
+function limparFiltros() {
+  for (const filtro of FILTROS_MULTIPLOS) filtros[filtro].clear();
 }
 
-configurarBotoes(".biomas button", "bioma");
-configurarBotoes(".lateral button", "grupo");
+for (const botao of botoesBioma) {
+  botao.addEventListener("click", () => {
+    const { bioma } = botao.dataset;
+    filtros.bioma = filtros.bioma === bioma ? null : bioma;
+    atualizar();
+  });
+}
 
-const campoBusca = document.querySelector("#busca");
+for (const botao of botoesFiltro) {
+  botao.addEventListener("click", () => {
+    const { filtro, valor } = botao.dataset;
+    const marcados = filtros[filtro];
+
+    if (!valor) marcados.clear();
+    else if (marcados.has(valor)) marcados.delete(valor);
+    else marcados.add(valor);
+
+    atualizar();
+  });
+}
+
+botaoLimpar.addEventListener("click", () => {
+  limparFiltros();
+  atualizar();
+  botoesFiltro[0].focus({ preventScroll: true });
+});
 
 campoBusca.addEventListener("input", () => {
   filtros.busca = campoBusca.value;
@@ -180,19 +306,17 @@ campoBusca.addEventListener("input", () => {
 });
 
 document.querySelector(".inicio").addEventListener("click", () => {
+  limparFiltros();
   filtros.bioma = null;
-  filtros.grupo = null;
   filtros.busca = "";
   campoBusca.value = "";
-
-  for (const botao of document.querySelectorAll("[aria-pressed]")) {
-    botao.classList.remove("ativo");
-    botao.setAttribute("aria-pressed", "false");
-  }
-
   atualizar();
   window.scrollTo({ top: 0, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
 });
+
+if (window.matchMedia("(max-width: 820px)").matches) {
+  document.querySelector(".filtro[open]").open = false;
+}
 
 let cardDestacado = null;
 

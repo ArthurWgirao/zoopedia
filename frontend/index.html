@@ -40,41 +40,86 @@
   </header>
 
   <div class="pagina">
-  <aside class="lateral">
-    <nav aria-label="Filtrar por grupo">
-      <ul>
-        <li><button type="button" data-grupo="mamiferos" aria-pressed="false"><span class="icone" aria-hidden="true">🦊</span>Mamíferos</button></li>
-        <li><button type="button" data-grupo="aves" aria-pressed="false"><span class="icone" aria-hidden="true">🐦</span>Aves</button></li>
-        <li><button type="button" data-grupo="peixes" aria-pressed="false"><span class="icone" aria-hidden="true">🐟</span>Peixes</button></li>
-        <li><button type="button" data-grupo="repteis" aria-pressed="false"><span class="icone" aria-hidden="true">🦎</span>Répteis</button></li>
-        <li><button type="button" data-grupo="anfibios" aria-pressed="false"><span class="icone" aria-hidden="true">🐸</span>Anfíbios</button></li>
-        <li><button type="button" data-grupo="invertebrados" aria-pressed="false"><span class="icone" aria-hidden="true">🦋</span>Invertebrados</button></li>
-      </ul>
-    </nav>
-  </aside>
+    <aside class="lateral" aria-label="Filtros">
+      <h2 id="titulo-grupo">Grupo</h2>
+      <div class="grupos" role="group" aria-labelledby="titulo-grupo">
+        <button type="button" data-filtro="grupo" data-valor="" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
+          <span class="rotulo">Todos os grupos</span><span class="contagem"></span>
+        </button>
+        <button type="button" data-filtro="grupo" data-valor="mamiferos" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/></svg>
+          <span class="rotulo">Mamíferos</span><span class="contagem"></span>
+        </button>
+        <button type="button" data-filtro="grupo" data-valor="aves" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11" cy="14" rx="7" ry="4.5"/><circle cx="16.5" cy="8.5" r="3.2"/><path d="M19.5 7.5 L23 9 L19.5 10.5Z"/><path d="M5 13 L1 9.5 L2 15.5Z"/><path d="M10 18 L9 22 M13 18 L13 22" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="rotulo">Aves</span><span class="contagem"></span>
+        </button>
+        <button type="button" data-filtro="grupo" data-valor="peixes" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="12" rx="8" ry="5"/><path d="M16 12 L23 6.5 L23 17.5Z"/></svg>
+          <span class="rotulo">Peixes</span><span class="contagem"></span>
+        </button>
+        <button type="button" data-filtro="grupo" data-valor="repteis" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15 A7.5 7 0 0 1 19 15Z"/><circle cx="21" cy="13" r="2.2"/><rect x="5" y="15" width="3" height="4" rx="1"/><rect x="14" y="15" width="3" height="4" rx="1"/></svg>
+          <span class="rotulo">Répteis</span><span class="contagem"></span>
+        </button>
+        <button type="button" data-filtro="grupo" data-valor="anfibios" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="8" ry="5"/><circle cx="7.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/></svg>
+          <span class="rotulo">Anfíbios</span><span class="contagem"></span>
+        </button>
+        <button type="button" data-filtro="grupo" data-valor="invertebrados" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7" cy="8" rx="5" ry="4.5" transform="rotate(-25 7 8)"/><ellipse cx="17" cy="8" rx="5" ry="4.5" transform="rotate(25 17 8)"/><ellipse cx="8" cy="16" rx="3.5" ry="3.2"/><ellipse cx="16" cy="16" rx="3.5" ry="3.2"/><rect x="11" y="5" width="2" height="15" rx="1"/></svg>
+          <span class="rotulo">Invertebrados</span><span class="contagem"></span>
+        </button>
+      </div>
 
-  <main class="conteudo">
-    <section class="grade" aria-label="Animais">
+      <details class="filtro" open>
+        <summary>Conservação <span class="marcadas"></span></summary>
+        <div class="opcoes" role="group" aria-label="Conservação" data-opcoes="conservacao">
+          <p class="sem-dados" hidden>Ainda sem dados conferidos.</p>
+        </div>
+      </details>
 
-    </section>
-    <p class="vazio" role="status" hidden>Nenhum animal com esses filtros.</p>
-    <template id="modelo-card">
-      <article class="card">
-        <figure class="card-foto">
-          <div class="foto-pendente">Foto pendente</div>
-          <figcaption class="credito"></figcaption>
-        </figure>
-        <div class="card-titulo">
-          <h2 class="nome"></h2>
-          <p class="nome-cientifico"></p>
+      <details class="filtro">
+        <summary>Alimentação <span class="marcadas"></span></summary>
+        <div class="opcoes" role="group" aria-label="Alimentação" data-opcoes="alimentacao">
+          <p class="sem-dados" hidden>Ainda sem dados conferidos.</p>
         </div>
-        <div class="card-info">
-          <p><span class="grupo"></span> · <span class="bioma"></span></p>
+      </details>
+
+      <details class="filtro">
+        <summary>Onde vive <span class="marcadas"></span></summary>
+        <div class="opcoes" role="group" aria-label="Onde vive" data-opcoes="local">
+          <p class="sem-dados" hidden>Ainda sem dados conferidos.</p>
         </div>
-        <button type="button" class="card-abrir"></button>
-      </article>
-    </template>
-  </main>
+      </details>
+
+      <button type="button" class="limpar" hidden>Limpar filtros</button>
+      <p class="nota">Fotos com licenças abertas; o crédito está na ficha de cada animal. Conservação, alimentação e onde vive só mostram dados com fonte.</p>
+    </aside>
+
+    <main class="conteudo">
+      <section class="grade" aria-label="Animais">
+
+      </section>
+      <p class="vazio" role="status" hidden>Nenhum animal com esses filtros.</p>
+      <template id="modelo-card">
+        <article class="card">
+          <figure class="card-foto">
+            <div class="foto-pendente">Foto pendente</div>
+            <figcaption class="credito"></figcaption>
+          </figure>
+          <div class="card-titulo">
+            <h2 class="nome"></h2>
+            <p class="nome-cientifico"></p>
+          </div>
+          <div class="card-info">
+            <p><span class="grupo"></span> · <span class="bioma"></span></p>
+          </div>
+          <button type="button" class="card-abrir"></button>
+        </article>
+      </template>
+    </main>
   </div>
 
   <footer class="rodape"><b>Zoopédia</b><span>Catálogo de fauna para consulta e estudo</span></footer>

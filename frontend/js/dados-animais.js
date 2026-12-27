@@ -14,6 +14,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Large_Blue_Whale_Off_Southern_California_Coast_Photo_Don_Ramey_Logan.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -31,6 +34,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Eisb%C3%A4r_(Ursus_maritimus)_im_Schnee.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -48,6 +54,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Loup_gris_(Canis_lupus_).jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -65,6 +74,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Jaguar_(Panthera_onca_palustris)_female_Piquiri_River_4.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -82,6 +94,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Elefante_africano_de_sabana_(Loxodonta_africana),_parque_nacional_de_Amboseli,_Kenia,_2024-05-22,_DD_07.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -99,6 +114,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -116,6 +134,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Snowy_owl_(Bubo_scandiacus),_Vlieland,_Netherlands.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -133,6 +154,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:20121110-20121110-IMG_6521.JPG",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -150,6 +174,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Moose_(51397722087).jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -167,6 +194,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Harpia_(Harpia_harpyja).JPG",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
   {
@@ -184,6 +214,9 @@ const ANIMAIS_REAIS = [
       paginaUrl: "https://commons.wikimedia.org/wiki/File:Siberian_Tiger_enjoying_snow_47.jpg",
       cortada: true,
     },
+    conservacao: null,
+    tipoAlimentacao: null,
+    locais: [],
     ficha: null,
   },
 ];
