@@ -247,8 +247,11 @@ function pintarBioma(bioma) {
   const raiz = document.documentElement;
   if ((raiz.dataset.bioma ?? null) === bioma) return;
 
-  const [atual, proxima] = camadas;
-  atual.classList.remove("visivel");
+  const proxima = camadas[1];
+  for (const camada of camadas) {
+    camada.onload = null;
+    camada.classList.remove("visivel");
+  }
 
   if (!bioma) {
     delete raiz.dataset.bioma;
