@@ -31,3 +31,13 @@ Registro das decisões de estrutura, da mais antiga para a mais nova. Cada uma d
 **Motivo:** Nada sem licença vai para o repositório, e a página normal mostra só animais reais.
 
 **Consequências:** Em outro computador, os biomas mudam só de cor até os fundos terem licença. A ficha completa pode ser testada antes de haver dados conferidos.
+
+## 2026-12-27 — Coleta de conservação, alimentação e onde vive
+
+**Contexto:** Os filtros existiam, mas sem dados, e ainda não há API.
+
+**Decisão:** `gravar_filtros.py` grava no banco, em rascunho, a categoria da IUCN (pelo GBIF), a dieta do EltonTraits e os continentes do Mammal Diversity Database e do Catalogue of Life. `aprovar_fichas.py` publica o que o usuário conferiu, e `gerar_dados_site.py` leva as fichas publicadas para `frontend/js/dados-coletados.js`. As bases baixadas ficam fora do Git, com versão, DOI e MD5 no código. Regras aprovadas: 90% ou mais de origem animal é carnívoro, 90% ou mais vegetal é herbívoro, o resto é onívoro, e a parte menor é informada na ficha; a América Central vai de Belize ao Panamá e o México é América do Norte. A baleia azul é filtradora pela página da NOAA.
+
+**Motivo:** O banco continua sendo a origem dos dados, e nada aparece no site sem a aprovação do usuário.
+
+**Consequências:** É preciso gerar o arquivo de novo a cada publicação, até existir a API. A lista de países fica fora até ser conferida com a IUCN, porque a base usada inclui países onde a espécie já não vive (tigre no Laos, lobo nos Emirados). Por ora, só o Brasil é gravado. Falta confirmar se a harpia ocorre no México.

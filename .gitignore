@@ -20,3 +20,6 @@ Thumbs.db
 # Referência do design e fundos provisórios dos biomas (sem crédito nem licença)
 zoopedia-design-referencia/
 frontend/img/biomas/
+
+# Bases de dados baixadas pelos scripts (versão e DOI ficam no código)
+coleta/dados/brutos/
