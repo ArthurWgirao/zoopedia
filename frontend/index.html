@@ -1,37 +1,44 @@
-<!DOCTYPE html>                
-<html lang="pt-BR">            
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">       
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-  <title>Zoopédia</title>      
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoopédia</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/dados-animais.js" defer></script>
-  <script src="js/dados-exemplo.js" defer></script>
-  <script src="js/main.js" defer></script>      
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-    <header class="topo">
-    <h1><a href="index.html" class="logo"><img src="img/zoopedia-logo-creme.png" alt="Zoopédia" width="2000" height="479"></a></h1>
+  <header class="topo">
+    <div class="topo-marca">
+      <h1><button type="button" class="inicio" title="Voltar ao início" aria-label="Zoopédia, voltar ao início"><img src="img/zoopedia-logo-creme.png" alt="" width="2000" height="479"></button></h1>
+      <p>Catálogo de fauna do planeta</p>
+    </div>
 
-    <nav class="biomas" aria-label="Filtrar por bioma">
-      <ul>
-        <li><button type="button" data-bioma="tundra" aria-pressed="false">Tundra</button></li>
-        <li><button type="button" data-bioma="taiga" aria-pressed="false">Taiga</button></li>
-        <li><button type="button" data-bioma="floresta-tropical" aria-pressed="false">Floresta tropical</button></li>
-        <li><button type="button" data-bioma="savana" aria-pressed="false">Savana</button></li>
-        <li><button type="button" data-bioma="deserto" aria-pressed="false">Deserto</button></li>
-        <li><button type="button" data-bioma="oceano-aberto" aria-pressed="false">Oceano aberto</button></li>
-        <li><button type="button" data-bioma="recifes-de-coral" aria-pressed="false">Recifes de coral</button></li>
-        <li><button type="button" data-bioma="agua-doce" aria-pressed="false">Água doce</button></li>
-      </ul>
-    </nav>
+    <div class="topo-linha">
+      <nav class="biomas" aria-label="Filtrar por bioma">
+        <ul>
+          <li><button type="button" data-bioma="tundra" aria-pressed="false">Tundra</button></li>
+          <li><button type="button" data-bioma="taiga" aria-pressed="false">Taiga</button></li>
+          <li><button type="button" data-bioma="floresta-tropical" aria-pressed="false">Floresta tropical</button></li>
+          <li><button type="button" data-bioma="savana" aria-pressed="false">Savana</button></li>
+          <li><button type="button" data-bioma="deserto" aria-pressed="false">Deserto</button></li>
+          <li><button type="button" data-bioma="oceano-aberto" aria-pressed="false">Oceano aberto</button></li>
+          <li><button type="button" data-bioma="recifes-de-coral" aria-pressed="false">Recifes de coral</button></li>
+          <li><button type="button" data-bioma="agua-doce" aria-pressed="false">Água doce</button></li>
+        </ul>
+      </nav>
+
+      <label class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input type="search" id="busca" placeholder="Buscar animal" aria-label="Buscar animal" autocomplete="off">
+      </label>
+    </div>
   </header>
 
+  <div class="pagina">
   <aside class="lateral">
-    <label for="busca">Buscar animal</label>
-    <input type="search" id="busca" placeholder="Nome comum ou científico">
-
     <nav aria-label="Filtrar por grupo">
       <ul>
         <li><button type="button" data-grupo="mamiferos" aria-pressed="false"><span class="icone" aria-hidden="true">🦊</span>Mamíferos</button></li>
@@ -48,7 +55,7 @@
     <section class="grade" aria-label="Animais">
 
     </section>
-    <p class="vazio" hidden>Nenhum animal encontrado com esses filtros.</p>
+    <p class="vazio" role="status" hidden>Nenhum animal com esses filtros.</p>
     <template id="modelo-card">
       <article class="card">
         <figure class="card-foto">
@@ -66,6 +73,9 @@
       </article>
     </template>
   </main>
+  </div>
+
+  <footer class="rodape"><b>Zoopédia</b><span>Catálogo de fauna para consulta e estudo</span></footer>
 
   <dialog class="ficha" aria-labelledby="ficha-nome">
     <div class="ficha-conteudo">

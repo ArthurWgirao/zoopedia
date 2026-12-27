@@ -18,7 +18,7 @@ const NOMES_BIOMAS = {
   "agua-doce": "Água doce",
 };
 
-const ANIMAIS = [...ANIMAIS_REAIS, ...ANIMAIS_EXEMPLO];
+const ANIMAIS = [...ANIMAIS_REAIS];
 
 const grade = document.querySelector(".grade");
 const modeloCard = document.querySelector("#modelo-card");
@@ -159,6 +159,21 @@ const campoBusca = document.querySelector("#busca");
 campoBusca.addEventListener("input", () => {
   filtros.busca = campoBusca.value;
   atualizar();
+});
+
+document.querySelector(".inicio").addEventListener("click", () => {
+  filtros.bioma = null;
+  filtros.grupo = null;
+  filtros.busca = "";
+  campoBusca.value = "";
+
+  for (const botao of document.querySelectorAll("[aria-pressed]")) {
+    botao.classList.remove("ativo");
+    botao.setAttribute("aria-pressed", "false");
+  }
+
+  atualizar();
+  window.scrollTo({ top: 0, behavior: reduzirMovimento.matches ? "auto" : "smooth" });
 });
 
 let cardDestacado = null;

@@ -16,3 +16,7 @@ Thumbs.db
 
 # Configuração local do Claude Code (permissões pessoais)
 .claude/settings.local.json
+
+# Referência do design e fundos provisórios dos biomas (sem crédito nem licença)
+zoopedia-design-referencia/
+frontend/img/biomas/
