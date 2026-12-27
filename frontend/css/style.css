@@ -21,7 +21,7 @@
   --faixa: #1f281b;
   --destaque: #d2b26a;
   --realce: rgba(255, 255, 255, 0.08);
-  --margem: max(3vw, 16px);
+  --margem: 16px;
 }
 
 *,
@@ -189,6 +189,7 @@ summary:focus-visible {
   position: relative;
   flex: 1 1 220px;
   max-width: 360px;
+  margin-left: auto;
 }
 
 .busca svg {
@@ -225,8 +226,6 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 28px;
-  max-width: 1400px;
-  margin: 0 auto;
   padding: 24px var(--margem) 48px;
 }
 
@@ -235,8 +234,6 @@ summary:focus-visible {
   flex-wrap: wrap;
   gap: 8px 28px;
   align-items: baseline;
-  max-width: 1400px;
-  margin: 0 auto;
   padding: 22px var(--margem) 36px;
   border-top: 1px solid var(--linha);
   color: var(--suave);
@@ -545,7 +542,7 @@ summary:focus-visible {
 
 .grade {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
 }
 
