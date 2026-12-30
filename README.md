@@ -16,7 +16,7 @@ Projeto brasileiro, sem fins lucrativos, para consulta e estudo.
 - **Buscar** pelo nome comum ou científico, com ou sem acento.
 - **Abrir a ficha** de cada animal, com as fontes e os créditos no fim da página.
 
-O catálogo tem hoje **11 animais**. Onça pintada, elefante africano e harpia já têm a ficha com textos: curiosidade, hábitos, tamanho e peso. Os outros mostram conservação, alimentação e onde vivem, e vão receber os textos aos poucos.
+O catálogo tem hoje **11 animais**. Sete já têm a ficha com textos (curiosidade, hábitos, tamanho e peso): onça pintada, elefante africano, harpia, tigre, lobo cinzento, urso polar e baleia azul. Os outros mostram conservação, alimentação e onde vivem, e vão receber os textos aos poucos.
 
 ![Ficha da onça pintada](docs/imagens/ficha.jpg)
 
@@ -97,7 +97,7 @@ docs/        decisões do projeto e imagens
 
 ## Próximos passos
 
-- [ ] Textos das outras oito fichas
+- [ ] Textos das outras quatro fichas
 - [ ] Mais espécies, incluindo peixes, répteis, anfíbios e invertebrados
 - [ ] Fundos dos biomas com licença aberta
 - [ ] API para o site ler os dados direto do banco

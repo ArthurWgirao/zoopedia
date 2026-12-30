@@ -52,7 +52,7 @@ const DADOS_COLETADOS = {
     "textos": {}
   },
   "Balaenoptera musculus": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "EN",
       "ano": null,
@@ -91,7 +91,36 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Em uma baleia azul acompanhada por cientistas, o coração chegou a bater só 2 vezes por minuto durante um mergulho. De volta à superfície, batia de 25 a 37 vezes por minuto.",
+        "fonte": {
+          "nome": "Goldbogen et al., 2019 (PNAS)",
+          "url": "https://doi.org/10.1073/pnas.1914273116"
+        }
+      },
+      "habitos": {
+        "texto": "É mais vista sozinha ou em dupla. Em geral, passa o verão se alimentando em águas polares e migra em direção ao equador no inverno. É um dos animais mais barulhentos do planeta.",
+        "fonte": {
+          "nome": "NOAA Fisheries: Blue Whale",
+          "url": "https://www.fisheries.noaa.gov/species/blue-whale"
+        }
+      },
+      "peso": {
+        "texto": "Na Antártida, pode passar de 150 toneladas. No Atlântico Norte e no Pacífico Norte, passa de 45 toneladas.",
+        "fonte": {
+          "nome": "NOAA Fisheries: Blue Whale",
+          "url": "https://www.fisheries.noaa.gov/species/blue-whale"
+        }
+      },
+      "tamanho": {
+        "texto": "É o maior animal que já viveu na Terra. Na Antártida, chega a cerca de 33 m; no Atlântico Norte e no Pacífico Norte, a cerca de 27 m. As fêmeas costumam ser maiores.",
+        "fonte": {
+          "nome": "NOAA Fisheries: Blue Whale",
+          "url": "https://www.fisheries.noaa.gov/species/blue-whale"
+        }
+      }
+    }
   },
   "Bubo scandiacus": {
     "conferidaEm": "2026-12-27",
@@ -146,7 +175,7 @@ const DADOS_COLETADOS = {
     "textos": {}
   },
   "Canis lupus": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
@@ -195,7 +224,36 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Na natureza, a alcateia costuma ser uma família: os pais e seus filhotes de idades diferentes. A ideia do \"lobo alfa\", que disputa o comando do grupo, veio principalmente de estudos com lobos em cativeiro.",
+        "fonte": {
+          "nome": "Mech, 1999 (Canadian Journal of Zoology)",
+          "url": "https://digitalcommons.unl.edu/usgsnpwrc/381/"
+        }
+      },
+      "habitos": {
+        "texto": "Vive em alcateias, a maioria com 5 a 9 animais, e defende um território. Caça animais grandes em grupo e costuma se deslocar à noite. Os uivos ajudam a reunir o grupo e a avisar outras alcateias.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Canis lupus",
+          "url": "https://animaldiversity.org/accounts/Canis_lupus/"
+        }
+      },
+      "peso": {
+        "texto": "Varia muito conforme a região. No Canadá, no Alasca e na Rússia, os machos pesam de 39 a 52 kg. No Oriente Médio, o lobo árabe pode pesar só 14 kg.",
+        "fonte": {
+          "nome": "International Wolf Center: Wolf FAQs",
+          "url": "https://wolf.org/wolf-info/basic-wolf-info/wolf-faqs/"
+        }
+      },
+      "tamanho": {
+        "texto": "Nas populações maiores, mede de 66 a 81 cm de altura no ombro. Do focinho à ponta da cauda, os machos têm em média de 1,5 a 2 m, e as fêmeas, de 1,4 a 1,8 m.",
+        "fonte": {
+          "nome": "International Wolf Center: Wolf FAQs",
+          "url": "https://wolf.org/wolf-info/basic-wolf-info/wolf-faqs/"
+        }
+      }
+    }
   },
   "Harpia harpyja": {
     "conferidaEm": "2026-12-27",
@@ -431,7 +489,7 @@ const DADOS_COLETADOS = {
     }
   },
   "Panthera tigris": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "EN",
       "ano": null,
@@ -460,10 +518,39 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Para nós, o tigre é laranja. Para os cervos, que ele caça, a cor parece esverdeada e se confunde com a mata, porque eles não distinguem bem o laranja do verde.",
+        "fonte": {
+          "nome": "Fennell et al., 2019 (Journal of the Royal Society Interface)",
+          "url": "https://doi.org/10.1098/rsif.2019.0183"
+        }
+      },
+      "habitos": {
+        "texto": "Vive sozinho; a única convivência longa é a da mãe com os filhotes. É mais ativo à noite, mas pode estar ativo a qualquer hora. Nada muito bem e atravessa rios de 6 a 8 km de largura.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Panthera tigris",
+          "url": "https://animaldiversity.org/accounts/Panthera_tigris/"
+        }
+      },
+      "peso": {
+        "texto": "Os machos do tigre siberiano chegam a 300 kg, e os do tigre de Sumatra, a 140 kg. As fêmeas costumam ser menores.",
+        "fonte": {
+          "nome": "Smithsonian National Zoo: Tiger",
+          "url": "https://nationalzoo.si.edu/animals/tiger"
+        }
+      },
+      "tamanho": {
+        "texto": "Varia entre as subespécies. O tigre siberiano, o maior, chega a 3 m de comprimento. O de Sumatra, o menor, chega a 2,4 m.",
+        "fonte": {
+          "nome": "Smithsonian National Zoo: Tiger",
+          "url": "https://nationalzoo.si.edu/animals/tiger"
+        }
+      }
+    }
   },
   "Ursus maritimus": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "VU",
       "ano": null,
@@ -512,7 +599,36 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Uma ursa acompanhada por cientistas nadou 687 km sem parar, durante 9 dias. Em cerca de dois meses, entre esse nado e os 1.800 km seguintes, nadando e andando pelo gelo, ela perdeu 22% do peso e o filhote.",
+        "fonte": {
+          "nome": "Durner et al., 2011 (Polar Biology)",
+          "url": "https://pubs.usgs.gov/publication/70036174"
+        }
+      },
+      "habitos": {
+        "texto": "Vive sozinho, exceto na época de acasalamento e quando a mãe cuida dos filhotes. Passa cerca de dois terços do tempo parado, dormindo ou esperando uma foca aparecer no buraco de respiração do gelo.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Ursus maritimus",
+          "url": "https://animaldiversity.org/accounts/Ursus_maritimus/"
+        }
+      },
+      "peso": {
+        "texto": "Os machos adultos pesam normalmente de 350 a 590 kg. As fêmeas costumam pesar de 150 a 295 kg.",
+        "fonte": {
+          "nome": "Polar Bears International: Polar Bear Facts",
+          "url": "https://polarbearsinternational.org/polar-bears-changing-arctic/polar-bear-facts/"
+        }
+      },
+      "tamanho": {
+        "texto": "Os machos chegam a 2,5 m de comprimento, e as fêmeas medem de 1,8 a 2 m. A altura no ombro pode chegar a 1,6 m.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Ursus maritimus",
+          "url": "https://animaldiversity.org/accounts/Ursus_maritimus/"
+        }
+      }
+    }
   },
   "Vulpes lagopus": {
     "conferidaEm": "2026-12-27",
