@@ -441,23 +441,29 @@ summary:focus-visible {
   border-top: 1px solid var(--linha);
 }
 
-.filtro summary {
+.filtro summary,
+.populacao summary {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  font-size: 14px;
   font-weight: 500;
-  color: var(--suave);
   list-style: none;
   cursor: pointer;
 }
 
-.filtro summary::-webkit-details-marker {
+.filtro summary {
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.filtro summary::-webkit-details-marker,
+.populacao summary::-webkit-details-marker {
   display: none;
 }
 
-.filtro summary::after {
+.filtro summary::after,
+.populacao summary::after {
   content: "";
   box-sizing: content-box;
   width: 8px;
@@ -470,7 +476,8 @@ summary:focus-visible {
   transition: transform 0.2s;
 }
 
-.filtro[open] summary::after {
+.filtro[open] summary::after,
+.populacao[open] summary::after {
   transform: rotate(-135deg);
 }
 
@@ -890,8 +897,15 @@ summary:focus-visible {
   font-weight: 500;
 }
 
-.dieta {
+.dieta,
+.ano-avaliacao {
   display: block;
+}
+
+.ano-avaliacao {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--suave);
 }
 
 .ficha-campos .paises {
@@ -929,6 +943,57 @@ summary:focus-visible {
 
 .escala-iucn .atual {
   background: var(--destaque);
+}
+
+.ficha-populacoes {
+  grid-column: 1 / -1;
+}
+
+.ficha-populacoes > p {
+  max-width: 62ch;
+  margin: 0 0 12px;
+}
+
+.populacao {
+  border-top: 1px solid var(--linha);
+}
+
+.populacao .ficha-campos {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 24px;
+  padding-bottom: 16px;
+}
+
+.populacao .ficha-campos > div {
+  border-top: 0;
+}
+
+.populacao .ficha-campos dd {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.marcador-fonte {
+  margin-left: 2px;
+  font-size: 12px;
+  line-height: 0;
+}
+
+.marcador-fonte a {
+  padding: 6px 4px;
+  color: var(--suave);
+}
+
+.populacoes-fontes {
+  margin: 0;
+  padding: 14px 0 0 20px;
+  border-top: 1px solid var(--linha);
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.populacoes-fontes a {
+  color: inherit;
 }
 
 .ficha-rodape {

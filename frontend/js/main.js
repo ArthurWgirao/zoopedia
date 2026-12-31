@@ -334,7 +334,23 @@ const CAMPOS_TEXTO = {
   peso: "peso",
 };
 
-const ORDEM_FONTES = ["curiosidade", "hábitos", "onde vive", "alimentação", "tamanho", "peso", "conservação"];
+const CAMPOS_POPULACAO = {
+  ondeVive: "Onde vive",
+  tamanho: "Tamanho",
+  alimentacao: "Alimentação",
+};
+
+const ORDEM_FONTES = [
+  "curiosidade",
+  "hábitos",
+  "onde vive",
+  "alimentação",
+  "tamanho",
+  "peso",
+  "conservação",
+  "ano da avaliação",
+  "subespécies e populações",
+];
 
 const ESCALA_IUCN = ["LC", "NT", "VU", "EN", "CR"];
 
@@ -420,9 +436,13 @@ function preencherDados(animal) {
   ficha.querySelector(".ficha-local").hidden = !camposLocal.includes(true);
   for (const local of locais) fontes.push(["onde vive", local.fonte]);
 
-  if (preencherCampo("conservacao", nomeDaOpcao("conservacao", status?.categoria))) {
-    fontes.push(["conservação", status.fonte]);
-  }
+  const ano = status?.fonteAno?.nome ? status.ano : null;
+  const conservacao = [
+    nomeDaOpcao("conservacao", status?.categoria),
+    ano && criarElemento("span", "ano-avaliacao", `Avaliação de ${ano}`),
+  ];
+  if (preencherCampo("conservacao", conservacao)) fontes.push(["conservação", status.fonte]);
+  if (ano) fontes.push(["ano da avaliação", status.fonteAno]);
 
   const escala = ficha.querySelector(".escala-iucn");
   escala.hidden = !ESCALA_IUCN.includes(status?.categoria);
@@ -430,9 +450,76 @@ function preencherDados(animal) {
     ...ESCALA_IUCN.map((nivel) => criarElemento("span", nivel === status?.categoria ? "atual" : ""))
   );
 
+  for (const fonte of preencherPopulacoes(conferida ? animal.populacoes : null)) {
+    fontes.push(["subespécies e populações", fonte]);
+  }
+
   ficha.querySelector(".ficha-em-preparo").hidden = fontes.length > 0;
   ficha.querySelector(".ficha-dados").hidden = fontes.length === 0;
   mostrarFontes(fontes, dados.conferidaEm);
+}
+
+function criarMarcador(numero, fonte) {
+  const marcador = criarElemento("sup", "marcador-fonte");
+  marcador.append(criarLink(`[${numero}]`, fonte.url));
+  marcador.querySelector("a")?.setAttribute("aria-label", `Fonte ${numero}: ${fonte.nome}`);
+  return marcador;
+}
+
+function criarPopulacao(grupo, citar) {
+  const campos = criarElemento("dl", "ficha-campos");
+  for (const [chave, nome] of Object.entries(CAMPOS_POPULACAO)) {
+    const conteudo = citar(grupo[chave]);
+    if (conteudo.length === 0) continue;
+
+    const valor = criarElemento("dd", "");
+    valor.append(...conteudo);
+    const campo = document.createElement("div");
+    campo.append(criarElemento("dt", "", nome), valor);
+    campos.append(campo);
+  }
+
+  const bloco = criarElemento("details", "populacao");
+  bloco.append(criarElemento("summary", "", grupo.nome), campos);
+  return bloco;
+}
+
+function preencherPopulacoes(populacoes) {
+  const secao = ficha.querySelector(".ficha-populacoes");
+  const fontes = [];
+
+  const citar = (campo) => {
+    if (!temFonte(campo)) return [];
+
+    let posicao = fontes.findIndex((fonte) => chaveDaFonte(fonte) === chaveDaFonte(campo.fonte));
+    if (posicao < 0) posicao = fontes.push(campo.fonte) - 1;
+    return [campo.texto, criarMarcador(posicao + 1, campo.fonte)];
+  };
+
+  const partes = {
+    ".populacoes-introducao": citar(populacoes?.introducao),
+    ".populacoes-proposta": citar(populacoes?.propostaDeDivisao),
+    ".populacoes-grupos": (populacoes?.grupos ?? []).map((grupo) => criarPopulacao(grupo, citar)),
+  };
+  for (const [seletor, conteudo] of Object.entries(partes)) {
+    const bloco = secao.querySelector(seletor);
+    bloco.hidden = conteudo.length === 0;
+    bloco.replaceChildren(...conteudo);
+  }
+
+  secao.querySelector(".populacoes-fontes").replaceChildren(
+    ...fontes.map((fonte) => {
+      const item = document.createElement("li");
+      item.append(criarLink(fonte.nome, fonte.url));
+      return item;
+    })
+  );
+  secao.hidden = fontes.length === 0;
+  return fontes;
+}
+
+function chaveDaFonte(fonte) {
+  return `${fonte.nome}|${fonte.url}`;
 }
 
 function mostrarFontes(fontes, conferidaEm) {
@@ -443,7 +530,7 @@ function mostrarFontes(fontes, conferidaEm) {
   );
 
   for (const [assunto, fonte] of emOrdem) {
-    const chave = `${fonte.nome}|${fonte.url}`;
+    const chave = chaveDaFonte(fonte);
     if (!porFonte.has(chave)) porFonte.set(chave, { fonte, assuntos: new Set() });
     porFonte.get(chave).assuntos.add(assunto);
   }
