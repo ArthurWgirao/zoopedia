@@ -4,6 +4,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+FUSO = "America/Sao_Paulo"
+
 def variavel(nome):
     valor = os.getenv(nome)
     if not valor:

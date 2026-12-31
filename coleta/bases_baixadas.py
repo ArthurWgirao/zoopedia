@@ -1,10 +1,12 @@
 """Bases que vêm em arquivo: EltonTraits (dieta) e MDD (países dos mamíferos)."""
 import csv
 import hashlib
-from datetime import date
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from coleta.cliente_http import cliente
+from coleta.config import FUSO
 
 PASTA = Path(__file__).parent / "dados" / "brutos"
 
@@ -57,7 +59,8 @@ def baixar(url, arquivo, md5):
 
 
 def baixado_em(arquivo):
-    return date.fromtimestamp((PASTA / arquivo[1]).stat().st_mtime)
+    baixado = (PASTA / arquivo[1]).stat().st_mtime
+    return datetime.fromtimestamp(baixado, ZoneInfo(FUSO)).date()
 
 
 def dietas():

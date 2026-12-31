@@ -58,7 +58,7 @@ const DADOS_COLETADOS = {
         }
       },
       "habitos": {
-        "texto": "Costuma viver sozinho, fora da época de acasalamento. É mais ativo ao amanhecer e ao entardecer. No verão, também come plantas aquáticas, e nada bem: pode percorrer até 20 km na água.",
+        "texto": "Costuma viver sozinho, fora da época de acasalamento. É mais ativo ao amanhecer e ao entardecer. No verão, também come plantas aquáticas. É bom nadador: pode percorrer até 20 km na água.",
         "fonte": {
           "nome": "Animal Diversity Web: Alces alces",
           "url": "https://animaldiversity.org/accounts/Alces_alces/"

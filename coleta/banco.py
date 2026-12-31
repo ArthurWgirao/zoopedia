@@ -1,8 +1,6 @@
 import psycopg
 
-from coleta.config import PARAMETROS_BANCO
-
-FUSO = "America/Sao_Paulo"
+from coleta.config import FUSO, PARAMETROS_BANCO
 
 
 def conectar():

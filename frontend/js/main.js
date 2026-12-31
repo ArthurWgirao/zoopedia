@@ -156,7 +156,7 @@ function normalizar(texto) {
   return texto
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/-/g, " ")
+    .replace(/[-\s]+/g, " ")
     .toLowerCase()
     .trim();
 }
