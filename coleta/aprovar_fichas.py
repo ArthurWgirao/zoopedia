@@ -23,6 +23,25 @@ SQL_APROVAR = """
 """
 
 
+NOMES_POPULACOES = {
+    "introducao": "introdução",
+    "propostaDeDivisao": "proposta de divisão",
+    "ondeVive": "onde vive",
+    "tamanho": "tamanho",
+    "alimentacao": "alimentação",
+}
+
+
+def descrever_populacoes(populacoes):
+    partes = [("populações", populacoes)] + [
+        (grupo["nome"], grupo) for grupo in populacoes["grupos"]]
+    for titulo, parte in partes:
+        for chave, nome in NOMES_POPULACOES.items():
+            if chave in parte:
+                yield (f"{titulo}, {nome}", parte[chave]["texto"],
+                       parte[chave]["fonte"])
+
+
 def descrever(ficha):
     conservacao = ficha["conservacao"]
     dieta = ficha["tipoAlimentacao"]
@@ -31,6 +50,9 @@ def descrever(ficha):
         ano = conservacao["ano"] or "sem ano"
         yield ("conservação", f"{conservacao['categoria']} ({ano})",
                conservacao["fonte"])
+        if "fonteAno" in conservacao:
+            yield ("ano da avaliação", conservacao["ano"],
+                   conservacao["fonteAno"])
     if dieta:
         percentual = dieta["percentualAnimal"]
         detalhe = "" if percentual is None else f" ({percentual}% animal)"
@@ -43,6 +65,8 @@ def descrever(ficha):
         yield "onde vive", lugar + incerta, local["fonte"]
     for campo, conteudo in ficha["textos"].items():
         yield campo, conteudo["texto"], conteudo["fonte"]
+    if "populacoes" in ficha:
+        yield from descrever_populacoes(ficha["populacoes"])
 
 
 def main():
