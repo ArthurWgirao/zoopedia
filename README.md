@@ -25,7 +25,7 @@ O catálogo tem hoje **11 animais**. Todos têm a ficha completa, com curiosidad
 - Cada informação guarda a fonte de onde saiu.
 - Sem fonte confiável, o campo fica vazio.
 - Os textos são próprios, escritos em português a partir das fontes citadas.
-- Toda ficha é conferida por uma pessoa antes de ser publicada.
+- Toda ficha é conferida com as fontes antes de ser publicada: um agente de IA verificador confere todas, e os casos duvidosos são decididos por uma pessoa.
 - As fotos têm espécie confirmada, licença aberta e crédito ao autor.
 
 Encontrou um erro? [Abra uma issue](https://github.com/ArthurWgirao/zoopedia/issues), de preferência com a fonte correta.

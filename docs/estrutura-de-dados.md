@@ -111,7 +111,7 @@ Aqui tem uma armadilha que vale decidir já. Na biologia:
 - **Wikimedia Commons:**
   - A API devolve autor, licença e se exige crédito em cada arquivo (campos de metadados, como "Artist" e "LicenseShortName").
   - **Cuidado:** no Commons ninguém confere a identificação da espécie. Uma foto de "cobra-coral" pode ser de uma falsa-coral.
-- **Regra de identificação (proposta):** grau de pesquisa no nível de espécie (iNaturalist) **mais** uma conferência à mão sua antes de publicar. Para fotos do Commons, a conferência à mão é obrigatória. Para casos difíceis (ex.: coral verdadeira vs. falsa), anotar na ficha qual característica confirmou a espécie. **[SUPOSIÇÃO]**
+- **Regra de identificação:** grau de pesquisa no nível de espécie (iNaturalist) ou nome científico na página do arquivo (Commons), **mais** a conferência do verificador-dados, que abre a foto e procura a característica da espécie. Em caso de dúvida, a decisão é do Arthur. Para casos difíceis (ex.: coral verdadeira vs. falsa), anotar na ficha qual característica confirmou a espécie.
 
 ### 2.11 Vídeo (o recorte em loop)
 - **Campos:** iguais aos da foto, mais o trecho usado (início e fim em segundos).
