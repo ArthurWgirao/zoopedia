@@ -188,3 +188,54 @@ Abri as três. Nas duas novas, a imagem do link original é a mesma do arquivo, 
 - [INAT-375] https://www.inaturalist.org/observations/375643021 (API: https://api.inaturalist.org/v1/observations/375643021)
 
 VEREDITO: DEVOLVIDO
+
+---
+
+## Terceira conferência, 31/12/2026
+
+**Resultado:** os apontamentos 13, 14 e 15 estão resolvidos e não há campo reprovado. Restam duas decisões do Arthur.
+
+### Conferido agora
+
+**13. Peso: APROVADO, CONFIRMADO**
+- Ficha: "Em águas do Japão, já foram registrados um macho de 6,6 toneladas e uma fêmea de 4,7 toneladas."
+- Principal: [COSEWIC, 2008, p. 4](https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_killer_whale_0809_e.pdf): 6.600 kg (macho) e 4.700 kg (fêmea), de águas do Japão, citando Yamada et al., 2007. A frase foi lida no arquivo na 2ª conferência, hoje, e é igual ao trecho da ficha.
+- Outra: [Uni, Tazawa e Masuda, 2005, relatório preliminar do encalhe em Rausu](https://nodaiweb.university.jp/muse/unisan/data/imc9_akw/imc9_akw.html): na tabela, um macho de 6,6 t e uma fêmea de 4,7 t, pesados com guindaste. É o registro de campo dos próprios animais, não uma segunda pesagem.
+- Observação sem efeito na ficha: o COSEWIC dá 6,58 m para a fêmea de 4,7 t, e o relatório de Rausu dá 6,86 m (os 6,58 m são de outra fêmea, de 3,7 t). Não acrescentar o comprimento dela.
+
+**14. Tamanho: APROVADO, CONFIRMADO**
+- Ficha: "Os maiores machos chegam a 9,75 m de comprimento, e as maiores fêmeas, a 8,5 m."
+- Principal: [ADW](https://animaldiversity.org/accounts/Orcinus_orca/), reaberta agora: máximos de 9,75 e 8,5 m.
+- Outra: COSEWIC, 9,0 e 7,7 m; [FWS](https://www.fws.gov/species/orca-orcinus-orca), 9,5 e 8,5 m (abertas nas rodadas anteriores). A diferença é de até 10%.
+- A frase sem fonte saiu.
+
+**15. Foto `inat-337304074.jpg` e corte: APROVADO nos critérios de espécie, licença e arquivo; a escolha vai para o Arthur**
+- [Observação 337304074](https://www.inaturalist.org/observations/337304074) ([API](https://api.inaturalist.org/v1/observations/337304074)): *Orcinus orca*, grau de pesquisa, 12 concordâncias, 0 discordâncias, não cativo. A foto 613142850 é de Jack Rogers, CC BY-NC, 2048 x 1638.
+- Reabri a imagem: a mancha branca oval atrás do olho é bem visível. É um só animal, nítido, sem marca d'água.
+- Corte 1228 x 1638, esquerda 540, topo 0: não amplia e não corta a cabeça. Sobram cerca de 140 px à frente do focinho. Os textos do alto e de baixo caem sobre água e respingos. O `object-position: 66% center` corresponde a esse corte num card 3:4.
+- `cortada: true` está certo, mas o arquivo salvo é o original: o corte precisa ser feito na publicação.
+
+**Campos já aprovados:** comparei todos os valores com os da 2ª conferência. Mudaram só o tamanho, o peso, a foto recomendada e o corte, conferidos acima. Os demais seguem aprovados, e as lacunas seguem explicadas.
+
+### Para o Arthur
+
+**A. Foto do card: o olho não se distingue**
+- Dúvida: o padrão pede olhos nítidos, e o olho preto se perde na pele preta nas três candidatas.
+- Também pesa: a cabeça e o dorso ocupam quase 90% da largura do corte, mas só cerca de um terço da altura, por ser um animal deitado num card em pé. Não destaquei isso na 2ª conferência.
+- Opções:
+  - [337304074](https://www.inaturalist.org/observations/337304074): cabeça de perto, nítida, mancha do olho clara.
+  - [218569923](https://www.inaturalist.org/observations/218569923): salto com quase o corpo todo, mas pequena no card, com muita água escura.
+  - [375643021](https://www.inaturalist.org/observations/375643021): a maior no card, mas vista pelo ventre, sem olho nem mancha.
+- **Recomendação:** aceitar a 337304074 com o corte acima.
+
+**B. Conservação no Brasil: campo vazio, sem fonte para a categoria**
+- A [Portaria MMA 1.704/2026](https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf), lida na 2ª conferência, não traz *Orcinus orca* no Anexo I nem no II. Isso não diz se a categoria é LC, NT ou DD.
+- Não foi achada a ficha da orca no SALVE, nem por mim nem pelo pesquisador.
+- A categoria global, à parte, é DD ([IUCN pelo GBIF](https://api.gbif.org/v1/species/2440483/iucnRedListCategory)) e não vale como categoria nacional.
+- **Recomendação:** publicar com o campo vazio.
+
+### Sem efeito no veredito
+- Em `/home/arthu/zoopedia/coleta/dados/rascunhos/orca/fontes.md`, a nota sobre a "observação recomendada" com identificação *O. o. rectipinnus* é de uma recomendação anterior. Na 337304074, as identificações que li são todas *Orcinus orca*.
+- Continuam valendo as notas para o dev em `fontes.md` e as observações da 2ª conferência.
+
+VEREDITO: PARA O ARTHUR

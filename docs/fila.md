@@ -4,8 +4,8 @@ A equipe faz de cima para baixo, uma por vez. O Arthur acrescenta e muda a ordem
 
 ## Primeira rodada: só esta tarefa
 
-- [ ] Fichas: criar o card da orca (*Orcinus orca*) do começo ao fim: pesquisa, foto, conferência, publicação no banco local e PR. Está pronto quando o card aparece no site local, com foto, crédito, fontes e a ficha abrindo sem erro. Já decidido pelo Arthur: um card só, para a espécie *Orcinus orca* do Catalogue of Life. Tipos de orca e propostas de dividir a espécie ficam na seção "Subespécies e populações", com fonte, e não são motivo para chamar o Arthur.
-- [ ] PARAR AQUI
+- [ ] (esperando o Arthur desde 31/12/2026: foto e conservação no Brasil, em coleta/dados/painel-aprovacao.html) Fichas: criar o card da orca (*Orcinus orca*) do começo ao fim: pesquisa, foto, conferência, publicação no banco local e PR. Está pronto quando o card aparece no site local, com foto, crédito, fontes e a ficha abrindo sem erro. Já decidido pelo Arthur: um card só, para a espécie *Orcinus orca* do Catalogue of Life. Tipos de orca e propostas de dividir a espécie ficam na seção "Subespécies e populações", com fonte, e não são motivo para chamar o Arthur.
+- [x] (31/12/2026) PARAR AQUI
 
 ## Aquecimento: tarefas pequenas para testar o processo
 
