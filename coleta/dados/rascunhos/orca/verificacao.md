@@ -1,160 +1,190 @@
-# Verificação da ficha da orca (Orcinus orca), 31/12/2026
+# Verificação da ficha da orca (Orcinus orca), 2ª conferência, 31/12/2026
 
-Resultado: a ficha volta ao pesquisador. Nome, classificação, conservação global, alimentação, onde vive e curiosidade passam. Peso, tamanho, hábitos e a proposta de divisão têm problemas. Nenhuma foto atende a todo o padrão.
+**Resultado: DEVOLVIDO.** Os 12 apontamentos anteriores foram tratados, mas o texto novo de peso está errado. Os 6,6 e 4,7 t são de orcas medidas no **Japão**, não de orcas de Bigg.
 
-## Apontamentos
+**O erro começou em mim.** No relatório anterior sugeri esses números como "do tipo de Bigg", sem seguir a citação até a origem. O pesquisador seguiu a sugestão.
 
-1. **Peso do macho, "em média 7,2 toneladas": REPROVADO (DIVERGENTE).**
-   - [ADW] diz 7.200 kg de média.
-   - [COSEWIC] dá 5.568 kg como o máximo registrado em machos, e [ADFG] diz "até 6.000 kg".
-   - [MORIN] cita 6.600 kg em machos de Bigg.
-   - A mesma página da ADW (campo AnAge, segundo o fontes.md) e o [ELTON] (4.300 kg, sem separar sexo) ficam muito abaixo.
-   - Uma média não pode passar dos máximos medidos.
-2. **"A fêmea é um pouco menor e mais leve": REPROVADO (DIVERGENTE).**
-   - A [ADW] diz isso.
-   - [ADFG] diz que o macho pode pesar quase o dobro, e [EISERT] que os machos são em média 33% mais pesados.
-3. **Filhote "cerca de 136 kg": REPROVADO (DIVERGENTE).**
-   - A [ADW] diz 136 kg.
-   - [FWS] diz cerca de 180 kg, 32% a mais.
-   - Sugestão para 1 a 3: trocar a média por valores medidos e dizer que são máximos, ou deixar o peso vazio. [COSEWIC] (macho 5.568 kg, fêmea 4.000 kg) e [MORIN] (6.600 e 4.700 kg, do tipo de Bigg) diferem menos de 20%. O [NOAA] diz até 11 toneladas americanas (cerca de 10 t), então "o máximo da espécie" também está em disputa.
-4. **Tamanho médio, "machos 8 m, fêmeas 7 m": REPROVADO (DIVERGENTE, sobretudo nas fêmeas).**
-   - [ADW] e [ADFG] (macho do Pacífico Norte até cerca de 8,2 m, fêmea em média 7 m) concordam.
-   - [EISERT], tabela 1, dá fêmeas de 5,2 a 7,2 m e machos de 5,6 a 8,2 m conforme o tipo. [UCSD] dá 5 m para fêmeas.
-   - A própria ficha contradiz o texto: tipos C, 1 e oceânicas têm máximo de 6 a 6,7 m, menor que a "média das fêmeas".
-   - Sugestão: ficar só com os máximos (9,75 e 8,5 m, confirmados) e dizer que o tamanho varia muito entre os tipos.
-5. **Nadadeira dorsal "pode chegar a 1,8 m": REPROVADO como máximo.**
-   - [ADW] e [ADFG] dizem 1,8 m.
-   - [MORIN] diz até 2,25 m nos machos residentes, 25% a mais.
-   - Sugestão: "costuma chegar a 1,8 m" ([COSEWIC]: "often as high as 1.8 m").
-6. **Hábitos, "grupos de poucos até 50 animais": REPROVADO.**
-   - A [ADW] diz isso.
-   - O [PÔSTER], usado na mesma ficha, diz que os grupos de oceânicas costumam ter de 100 a 200.
-   - O plano canadense das oceânicas [CAN-OFF] fala em 20 ou mais, às vezes mais de 50.
-7. **Hábitos, "os filhotes continuam no grupo da mãe": REPROVADO para a espécie toda.**
-   - Vale para as residentes ([MORIN], [COSEWIC]).
-   - [MORIN] diz que as fêmeas de Bigg se dispersam de forma permanente depois do primeiro filhote.
-   - Sugestão: restringir às residentes.
-8. **Proposta de divisão, "do Pacífico Norte": REPROVADO.**
-   - [MORIN] trata só das orcas do **leste** do Pacífico Norte ("eastern North Pacific").
-9. **Frases traduzidas quase ao pé da letra do pôster: reescrever.**
-   - "Presa principal desconhecida; já foi vista muitas vezes comendo pinguins" (Gerlache).
-   - "Presa principal desconhecida; há relatos de que rouba peixes de espinhéis" (tipo D).
-10. **Tamanhos dos tipos sem tipo de medida (docs, item 2.7).**
-    - Dizer "de comprimento" e, quando a fonte disser, que é máximo ou de machos.
-    - "Machos mais comuns com cerca de 7 m" é confuso. Sugestão: "o comprimento mais frequente dos machos é de cerca de 7 m".
-11. **Foto:** trazer uma terceira candidata, com olho ou mancha do olho visível e o corpo mais inteiro (ver "Fotos").
-12. **Conservação no Brasil (vazio):** tentar de novo.
-    - As fichas do SALVE saem em PDF por link público. Eu abri a da falsa orca [SALVE-PSEUDO], mas não achei a da orca.
-    - Uma ficha do SALVE cita uma lista nacional mais nova, a Portaria 1.704/2026, que vale conferir.
-    - Se continuar vazio, vai para o Arthur (falta fonte para conservação).
+Ficha conferida: `/home/arthu/zoopedia/coleta/dados/rascunhos/orca/ficha.json`.
 
-## Fontes usadas
+## Para o pesquisador corrigir
 
-- [COL] https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Orcinus%20orca
-- [GBIF] https://api.gbif.org/v1/species/2440483
-- [GBIF-NOMES] https://api.gbif.org/v1/species/2440483/vernacularNames
-- [GBIF-IUCN] https://api.gbif.org/v1/species/2440483/iucnRedListCategory
-- [CROSSREF] https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en
-- [ADW] https://animaldiversity.org/accounts/Orcinus_orca/
-- [PÔSTER] https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf
-- [NOAA] https://www.fisheries.noaa.gov/species/killer-whale
-- [ADFG] https://www.adfg.alaska.gov/static/education/wns/orca.pdf
-- [FWS] https://www.fws.gov/species/orca-orcinus-orca
-- [COSEWIC] https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/killer-whales/chapter-1.html
-- [CAN-OFF] https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/management-plans/offshore-killer-whale/chapter-1.html
-- [UCSD] https://voicesinthesea.ucsd.edu/species/mobile/dolphins/killer.html
-- [AUSMUS] https://australian.museum/learn/animals/mammals/killer-whale/
-- [MORIN] https://doi.org/10.1098/rsos.231368 (lido em https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10966402)
-- [EISERT] https://doi.org/10.1098/rspb.2026.2020 (lido em https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847658)
-- [BRENT] https://doi.org/10.1016/j.cub.2015.01.037 (só o resumo, pelo Europe PMC)
-- [PITMAN07] https://digitalcommons.unl.edu/usdeptcommercepub/506
-- [DURBAN21] https://repository.library.noaa.gov/view/noaa/63292
-- [FOOTE09] https://doi.org/10.1111/j.1365-294X.2009.04407.x (resumo pelo Europe PMC)
-- [JOURDAIN26] https://doi.org/10.1002/ece3.74121 (resumo pelo Europe PMC)
-- [MOLLIER26] https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22type%20D%22%20AND%20%22killer%20whales%22%20AND%20(toothfish%20OR%20longline)&format=json&resultType=core
-- [ELTON] https://doi.org/10.6084/m9.figshare.3559887.v1 (linha conferida em coleta/dados/brutos/eltontraits_mamiferos.txt)
-- [MDD] https://doi.org/10.5281/zenodo.21654811 (linha conferida em coleta/dados/brutos/mdd_2.5.csv)
-- [USP] https://revistas.usp.br/bjoce/article/view/38526
-- [NATGEO] https://www.nationalgeographicbrasil.com/animais/2025/07/dia-mundial-das-baleias-e-golfinhos-afinal-as-orcas-sao-baleias-ou-nao
-- [SALVE-PSEUDO] https://salve.icmbio.gov.br/salve-api/api/fichaEspecie?sqFichaVersao=13564&language=pt-br&download=true&cache=true
+### 13. Peso: REPROVADO
+
+- **A ficha diz:** nas orcas de Bigg, machos chegam a 6,6 t e fêmeas a 4,7 t.
+- **[MORIN], a principal:** diz isso, citando para o peso um livro (Ford, 2014, *Marine Mammals of British Columbia*), que não abri.
+- **[COSEWIC08], p. 4:** as maiores massas registradas são "6,600 kg for a 7.65 m male and 4,700 kg for a 6.58 m female **from Japanese waters** (Yamada et al. 2007)". John Ford, autor do livro, é um dos redatores desse relatório. O trabalho de Yamada trata de orcas presas no gelo no norte do Japão.
+- **Máximo da espécie:** continua em disputa. [CAN-REC] dá 5.568 e 4.000 kg; [NOAA] diz até 11 toneladas americanas (cerca de 10 t).
+
+**Como resolver**, em ordem de preferência:
+
+1. "Em águas do Japão, já foram registrados um macho de 6,6 toneladas e uma fêmea de 4,7 toneladas."
+   - Principal: [COSEWIC08], que abri e diz isso.
+   - Apoio pela ordem de grandeza: [CAN-REC] (5,6 e 4,0 t, diferença menor que 20%) e [ADFG] (macho até 6 t).
+   - Não chamar de máximo da espécie nem citar Bigg.
+2. Deixar o peso vazio, com a explicação.
+
+Atualizar também a linha do peso em `fontes.md`.
+
+### 14. Tamanho: uma frase sem fonte
+
+- **Os números estão aprovados.**
+- "O tamanho varia muito entre os tipos de orca" não está na fonte do campo. A [ADW] não fala de tipos.
+- O [PÔSTER] mostra a variação (machos de 6 m no tipo C, talvez 9,5 m no tipo A).
+- **Como resolver:** registrar o pôster como segunda fonte do campo, ou tirar a frase.
+
+### 15. Foto
+
+Trocar `recomendada`, `motivo` e o corte conforme a seção "Fotos", e marcar `cortada: true` na foto usada.
+
+## Os 12 apontamentos anteriores
+
+| Nº | Assunto | Situação |
+|---|---|---|
+| 1 | Peso médio do macho, 7,2 t | Resolvido (retirado). O substituto está errado (13) |
+| 2 | "Fêmea um pouco menor e mais leve" | Resolvido (retirado) |
+| 3 | Filhote de 136 kg | Resolvido (retirado) |
+| 4 | Comprimentos médios | Resolvido: ficaram só os máximos |
+| 5 | Nadadeira dorsal 1,8 m | Resolvido (retirada) |
+| 6 | Grupos de até 50 | Resolvido (retirado) |
+| 7 | Filhotes ficam com a mãe | Resolvido (retirado) |
+| 8 | "Leste do Pacífico Norte" | Resolvido; confere com [MORIN] |
+| 9 | Frases traduzidas (Gerlache e D) | Resolvido; texto próprio e fiel ao pôster |
+| 10 | Tipo de medida nos tamanhos | Resolvido |
+| 11 | Nova candidata de foto | Resolvido: vieram duas |
+| 12 | Conservação no Brasil | Tentado de novo; segue vazio e vai para o Arthur |
 
 ## Campo a campo
 
+(=) indica campo sem mudança, com fontes abertas na 1ª conferência, hoje.
+
 | Campo | Principal e o que diz | Outra fonte e o que diz | Validação | Resultado |
 |---|---|---|---|---|
-| Nome científico | [COL] *Orcinus orca*, aceito, 74SZC; COL26 Base, 10.48580/dgzzv | [GBIF] aceito | Confirmado (oficial: COL) | APROVADO |
-| Autoria | [COL] (Linnaeus, 1758) | [GBIF] igual | Confirmado | APROVADO |
-| Classificação | [COL] Mammalia, Cetacea, Delphinidae, Orcinus | [NOAA] Cetacea; [MDD] usa Artiodactyla com infraordem Cetacea | Confirmado | APROVADO |
-| gbif_id | [GBIF] 2440483, ACCEPTED | não se aplica | Confirmado | APROVADO |
-| Grupo | [COL] Mammalia | [GBIF] | Confirmado | APROVADO |
-| Nome comum "Orca" | [GBIF-NOMES] "orca", Catálogo da Fauna do Brasil (versão 2026-12-01 conferida) | [SALVE-PSEUDO] "orca (Orcinus orca)" | Confirmado | APROVADO |
-| Outro nome "Baleia assassina" | [GBIF-NOMES] "Baleia-assassina", COL | [NATGEO] "baleia assassina" | Confirmado | APROVADO |
-| Bioma: oceano aberto | [ADW] pelágico e costeiro, todos os oceanos | [AUSMUS] da costa ao oceano profundo | Confirmado | APROVADO (observação A) |
-| Conservação global: DD | [GBIF-IUCN] Data Deficient, táxon 15421; conjunto de 2026-07-28 conferido | [CROSSREF] avaliação 15421/50368125 | Fonte oficial (dados da IUCN) | APROVADO. A página iucnredlist.org devolveu 403; dela só vi trecho em busca, que diz DD, 2017 |
-| Ano: 2017 | [CROSSREF] 2017, sem atualização registrada | Trecho de busca do iucnredlist.org: avaliada em 2017 | Confirmado | APROVADO |
-| Tendência | vazio, sem token | O trecho de busca diz "Unknown" | | Vazio explicado |
-| Conservação Brasil | vazio, explicado | Não achei a ficha da orca no SALVE | | Vazio (apontamento 12) |
-| Alimentação: carnívoro, 100% animal | [ELTON] invertebrados 25, endotérmicos 50, peixes 25 | [ADFG] peixes e mamíferos marinhos | Confirmado | APROVADO |
-| Principais alimentos | [ADW] focas, leões marinhos, cetáceos, peixes, tubarões, lulas, polvos, tartarugas, aves, lontras | [ADFG] focas, leões marinhos, baleias, peixes, lulas, aves, lontras; [AUSMUS] tartarugas | Confirmado; "polvos" só a principal (procurei em ADFG, AUSMUS, UCSD, NOAA) | APROVADO |
-| Continentes: oceanos | [MDD] Marine | [ADW] e [NOAA] todos os oceanos | Confirmado | APROVADO |
-| País: BR | [MDD] linha O. orca, Brazil sem "?" | [USP] registro de macho no sudeste do Brasil (título) | Confirmado | APROVADO (observação B) |
-| Hábitos | [ADW] grupos até 50, várias gerações, filhotes com a mãe, caça em conjunto, assobios, chamados, dialetos, cliques, um filhote | [ADFG] grupos matrilineares e chamados próprios; [NOAA] caça coordenada e um filhote; [MORIN] e [PÔSTER] contrariam dois pontos | Grupo e filhotes divergentes; o resto confirmado | REPROVADO (6, 7) |
-| Tamanho | [ADW] 8 e 7 m em média; máximos 9,75 e 8,5 m; dorsal 1,8 m | Máximos: [NOAA] 32 pés, [FWS] 9,5 e 8,5 m, [COSEWIC] 9,0 e 7,7 m. Médias: [EISERT]. Dorsal: [MORIN] 2,25 m | Máximos confirmados; médias e dorsal divergentes | REPROVADO (4, 5) |
-| Peso | [ADW] 7.200 kg, fêmea pouco menor, filhote 136 kg | [COSEWIC], [ADFG], [FWS], [EISERT] | Divergente | REPROVADO (1 a 3) |
-| Curiosidade | [BRENT] fêmeas pós-reprodutivas lideram, sobretudo em anos de pouco salmão | Vida longa após a reprodução: [ADW] param por volta dos 40; [NOAA] vivem até 90. Liderança: só o estudo | Só a principal na liderança, que é o estudo original | APROVADO |
-| Vídeo | vazio | | | Vazio explicado |
+| Nome científico (=) | [COL] *Orcinus orca*, aceito, 74SZC, COL26 Base | [GBIF] aceito | Confirmado | APROVADO |
+| Autoria (=) | [COL] (Linnaeus, 1758) | [GBIF] igual | Confirmado | APROVADO |
+| Classificação (=) | [COL] Mammalia, Cetacea, Delphinidae, *Orcinus* | [NOAA] Cetacea; [MDD] usa Artiodactyla | Confirmado | APROVADO |
+| gbif_id (=) | [GBIF] 2440483 | não se aplica | Confirmado | APROVADO |
+| Grupo (=) | [COL] Mammalia | [GBIF] igual | Confirmado | APROVADO |
+| Nome comum "Orca" (=) | [NOMES] "orca", Catálogo da Fauna do Brasil | [SALVE-PSEUDO] "orca (Orcinus orca)" | Confirmado | APROVADO |
+| "Baleia assassina" (=) | [NOMES] "Baleia-assassina" | [NATGEO] "baleia assassina" | Confirmado | APROVADO |
+| Bioma: oceano aberto (=) | [ADW] pelágico e costeiro, todos os oceanos | [AUSMUS] e [COSEWIC08] p. 16: da costa ao alto-mar | Confirmado | APROVADO |
+| Conservação global: DD (=) | [GBIF-IUCN] Data Deficient, táxon 15421, conjunto de 2026-07-28 | [CROSSREF] avaliação 15421/50368125 | Dados oficiais da IUCN; a página iucnredlist.org deu 403 | APROVADO |
+| Ano 2017 (=) | [CROSSREF] 2017 | Trecho de busca do site da IUCN: 2017 | Confirmado | APROVADO |
+| Tendência (=) | vazio, sem token | O trecho de busca diz "Unknown" | | Vazio explicado |
+| Conservação no Brasil | vazio | [PORTARIA] não lista a orca (ver "Para o Arthur") | Sem fonte para categoria | Vazio; vai para o Arthur |
+| Alimentação: carnívoro, 100% animal (=) | [ELTON] invertebrados 25, endotérmicos 50, peixes 25 | [ADFG] peixes e mamíferos marinhos | Confirmado | APROVADO |
+| Principais alimentos (=) | [ADW] focas, leões marinhos, cetáceos, peixes, tubarões, lulas, polvos, tartarugas, aves, lontras | [ADFG] focas, leões marinhos, baleias, peixes, lulas, aves, lontras; [AUSMUS] tartarugas | Confirmado; "polvos" só a principal (procurei em ADFG, AUSMUS, UCSD, NOAA) | APROVADO |
+| Continentes: oceanos (=) | [MDD] Marine | [ADW], [NOAA] todos os oceanos | Confirmado | APROVADO |
+| País BR (=) | [MDD] Brazil, sem "?" | [USP] macho no sudeste do Brasil; [COSEWIC08] p. 10: sul do Brasil | Confirmado | APROVADO |
+| **Hábitos (novo)** | [NOAA], atualizada em 22/09/2026 (data e trechos conferidos) | ver abaixo | Confirmado | **APROVADO** |
+| Tamanho: máximos 9,75 e 8,5 m | [ADW] igual à ficha | [COSEWIC08] 9,0 e 7,7 m; [FWS] 9,5 e 8,5 m; [NOAA] 32 pés | Confirmado (até 10%) | APROVADO |
+| Tamanho: "varia muito entre os tipos" | [ADW] não diz | [PÔSTER], [EISERT] dizem | Fonte não registrada | **REPROVADO** (14) |
+| **Peso (novo)** | [MORIN] Bigg, 6,6 e 4,7 t | [COSEWIC08] os mesmos valores, do Japão | Divergente na origem | **REPROVADO** (13) |
+| Curiosidade (=) | [BRENT] fêmeas pós-reprodutivas lideram, sobretudo com pouco salmão | Vida longa após reproduzir: [COSEWIC08] p. 19 confirma. Liderança: só o estudo | Só a principal na liderança, que é o estudo original | APROVADO |
+| Vídeo (=) | vazio | | | Vazio explicado |
+
+**Hábitos, frase a frase**
+
+| Frase | [NOAA] | Outra fonte |
+|---|---|---|
+| Muito social; maioria em grupos de parentes maternos | "highly social", pods de parentes maternos | [ADFG] pods matrilineais (Alasca e noroeste do Pacífico) |
+| Caça em equipe | caça coordenada | [ADFG] alimentam-se em cooperação |
+| Sons para achar comida, comunicar e orientar | som para comer, comunicar e navegar; cliques, assobios, chamados | [ADW] cliques para ecolocalização, assobios, chamados |
+| Chamados diferem entre populações e são aprendidos | únicos por população, aprendidos | [ADFG] cada grupo tem os seus; [COSEWIC08] p. 29: o filhote aprende o dialeto com a mãe e parentes |
+| Um filhote por vez | "a single calf" | [ADW] um filhote por vez |
 
 ## Subespécies e populações
 
-**Introdução: APROVADO.** O [PÔSTER] fala em espécie única com pelo menos 10 formas e em pesquisadores que sugerem mais de uma espécie. [MORIN] e [EISERT] confirmam.
+- **Introdução (=): APROVADO.** O [PÔSTER] fala em uma só espécie, com pelo menos 10 formas, e em quem proponha mais. [MORIN] e [EISERT] confirmam.
+- **Proposta de 2024: APROVADO.** [MORIN] propõe *O. ater* e *O. rectipinnus* para o leste do Pacífico Norte.
 
-**Proposta de 2024: REPROVADO** (apontamento 8). Os nomes e o ano conferem em [MORIN].
+Reli o pôster inteiro nesta rodada. Os textos dos tipos conferem com ele.
 
-| Tipo | Onde vive | Tamanho | Alimentação |
-|---|---|---|---|
-| Residentes | Confirmado ([ADFG]) | 7,2 m: confirmado ([MORIN] ao menos 7,25 m) | Confirmado ([ADFG], [NOAA] salmão) |
-| Bigg | Confirmado ([ADFG]) | 8 m: confirmado ([MORIN] ao menos 8,3 m; [EISERT] 7,3 m) | Mamíferos confirmado ([ADFG], [NOAA]); "focas e minke" só a principal |
-| Oceânicas | Confirmado ([CAN-OFF]) | 6,7 m: só a principal; [NOAA] só diz que são menores; [CAN-OFF] não dá número | Confirmado ([ADFG], [CAN-OFF] tubarões) |
-| Antártica A | Verão: confirmado em parte ([DURBAN21]); migração no inverno: só a principal | 9,5 m: confirmado ([EISERT] 8,2 m, faixa até 9,2) | Cetáceos confirmado ([EISERT]); minke e elefantes marinhos só a principal |
-| B grande | Confirmado em parte ([DURBAN21], Península Antártica); circumpolar no gelo: só a principal | 7 m: principal [EISERT], conferida na tabela 1; [DURBAN21] machos médios entre 6,44 e 7,80 m nos tipos A, B1 e B2 | Focas confirmado ([EISERT]) |
-| B pequena | Confirmado ([DURBAN21]) | vazio (ver observação C) | Pinguins confirmado ([EISERT]) |
-| C | Confirmado ([PITMAN07]) | 6 m: só a principal; [PITMAN07] (máximo 6,1 m) é do mesmo autor, não é independente | Peixes confirmado ([EISERT]) |
-| D | Só a principal; [MOLLIER26] registra o tipo nas Crozet e Kerguelen em parte | vazio | Espinhel confirmado ([MOLLIER26], resumo) |
-| Atlântico NE 1 | Confirmado ([FOOTE09], [JOURDAIN26]) | 6,6 m: confirmado ([FOOTE09], provável origem do pôster; [EISERT] Noruega 5,8 m) | Arenque e mamíferos confirmado ([JOURDAIN26]); cavala só a principal |
-| Atlântico NE 2 | Confirmado ([FOOTE09]) | 8,5 m: confirmado no estudo original ([FOOTE09]) | Cetáceos e minke: só a principal (procurei no Europe PMC) |
+| Tipo | Onde vive (outra fonte) | Tamanho (principal; outra) | Alimentação (outra fonte) | Resultado |
+|---|---|---|---|---|
+| Residentes | [ADFG], confirmado | até 7,2 m; [MORIN] ao menos 7,25 m | peixe e salmão: [ADFG], [COSEWIC08] | APROVADO |
+| Bigg | [ADFG], confirmado | talvez 8 m; [MORIN] ao menos 8,3 m, [EISERT] 7,3 m | mamíferos: [ADFG]; focas e minke: [COSEWIC08] p. 20 | APROVADO |
+| Oceânicas | [CAN-OFF], confirmado | até 6,7 m; só a principal ([CAN-OFF] sem número; [COSEWIC08] diz que são menores) | tubarões: [ADFG], [CAN-OFF] | APROVADO |
+| Antártica A | [DURBAN21] em parte; migração só a principal | talvez até 9,5 m; [EISERT] 8,2 m, faixa até 9,2 | cetáceos: [EISERT]; minke e elefantes marinhos só a principal | APROVADO |
+| B grande | [DURBAN21] em parte | moda dos machos 7 m ([EISERT], principal); [DURBAN21] médias de 6,44 a 7,80 m em A, B1, B2 | focas: [EISERT] | APROVADO |
+| B pequena (Gerlache) | [DURBAN21] | vazio explicado | pinguins: [EISERT] | APROVADO |
+| C | [PITMAN07] | machos até 6 m; só a principal ([PITMAN07], 6,1 m, é do mesmo autor) | peixes: [EISERT] | APROVADO |
+| D | só a principal; [MOLLIER26] registra em parte | vazio explicado | roubo em espinhel: [MOLLIER26] | APROVADO |
+| Atlântico NE 1 | [FOOTE09], [JOURDAIN26] | até 6,6 m; [FOOTE09] | arenque e focas: [JOURDAIN26]; cavala só a principal | APROVADO |
+| Atlântico NE 2 | [FOOTE09] | até 8,5 m; [FOOTE09] | cetáceos e minke: só a principal (procurei no Europe PMC) | APROVADO |
 
-Os itens "só a principal" acima podem passar: a fonte é um centro de pesquisa da NOAA e o texto é cauteloso. Os dois textos do apontamento 9 e a forma dos tamanhos (apontamento 10) precisam de correção.
-
-## Observações (não devolvem sozinhas)
-
-- **A. Bioma:** o documento de estrutura pede os habitats da IUCN como fonte principal e a ADW só para espécies sem avaliação. A ficha usa a ADW por falta de token.
-- **B. País:** o site pode dar a entender que a orca só vive no Brasil, porque só BR é gravado. É a regra atual do `gravar_filtros`.
-- **C. Gerlache:** [DURBAN21] dá 6,44 m de média para machos B2, caso o pesquisador queira preencher.
-- **D. Data do pôster:** o PDF tem data de modificação de 19/05/2014. Vale registrar na "versao" no lugar de "2024-02".
-- **E. Sociedade de Mamalogia Marinha:** um resultado de busca diz que a lista dela reconhece *O. o. ater* e *O. o. rectipinnus* como subespécies provisórias. A página devolveu 403, então não está verificado. Se o pesquisador conseguir abrir, vale citar na seção.
-- **F. iNaturalist:** há uma identificação marcada como discordante, só quanto à subespécie (Bigg). A espécie não muda.
+Os itens "só a principal" passam: a fonte é um centro de pesquisa da NOAA e o texto é cauteloso.
 
 ## Fotos
 
-Abri as duas imagens.
+Abri as três. Nas duas novas, a imagem do link original é a mesma do arquivo, e a API do iNaturalist confere espécie, grau de pesquisa, concordâncias, data, lugar, autor e licença CC BY-NC. Para a 375643021 vale a conferência da 1ª rodada. Os percentuais abaixo são estimativas visuais sobre o corte.
 
-**inat-375643021.jpg (escolhida entre as duas)**
-- Espécie confirmada na API do iNaturalist (https://api.inaturalist.org/v1/observations/375643021): grau de pesquisa, nível de espécie, 7 concordâncias, não cativo.
-- Foto 686744792, 1536 x 2048, CC BY-NC, Tobin Sparling. A página HTML devolveu 403; os dados vieram da API.
-- O padrão preto e branco e as peitorais em remo aparecem com clareza. Um só animal, nítido, boa luz, fundo desfocado, sem marca d'água.
-- Falhas: o olho não se vê (vista pelo ventre), e a parte de trás do corpo e a nadadeira dorsal estão escondidas ou na água. O animal ocupa cerca de 66% da largura e 46% da altura (estimativa visual).
-- Se for usada, cortar para 1200 x 1600 (esquerda 240, topo 300). O animal passa a ocupar cerca de 84% x 58%, sem ampliar, com a cabeça abaixo da área do nome. `object-position` central. A ficha teria de marcar "cortada".
+**Escolhida para o card: `inat-337304074.jpg`** (Jack Rogers, [INAT-337])
+- É um retrato fechado da cabeça, nítido, com boa luz, cores naturais, água simples ao fundo e sem marca d'água.
+- A mancha do olho, grande e oval, separa a orca da falsa orca e das baleias piloto.
+- A cabeça ocupa cerca de 76% da largura do card. Os textos caem sobre água e respingos.
+- O corpo sai cortado à esquerda, o que é aceitável num retrato.
+- **Ressalva:** o olho não se distingue no preto, e o padrão pede olhos nítidos.
+- **Corte:** 1228 x 1638, esquerda **540**, topo 0, sem ampliar. Com o 470 da ficha, o focinho fica a cerca de 70 px da borda; com 540 sobram cerca de 145 px de cada lado. Se o site cortar a original por CSS, `object-position: 66% center`.
 
-**commons-anim1110.jpg (não serve para o card)**
-- Espécie confirmada pela categoria *Orcinus orca* e pela descrição. A API do Commons marca domínio público, e há a categoria CC BY 2.0. Licença aceita, autor só "NOAA Photo Library".
-- Mostra melhor o corpo, mas tem grão forte e tom azul, o olho também não se distingue e o corte 3:4 deixa o animal baixo, com cerca de 40% da altura.
+**`inat-218569923.jpg`** (recomendada pelo pesquisador; Tobin Sparling, [INAT-218]): não escolhida.
+- Mostra quase o corpo inteiro e a mancha do olho.
+- No corte, o animal tem cerca de 62% da largura e só **34% da altura**, com muita água escura. O corte já está no tamanho mínimo, então não dá para aproximar.
 
-Nenhuma das duas atende a todo o padrão. Primeiro o pesquisador busca outra. A 332657550, descartada por marca d'água, não deve ser cortada para esconder a marca sem decisão do Arthur.
+**`inat-375643021.jpg`** (Tobin Sparling, [INAT-375]): não escolhida.
+- É a maior no card (cerca de 84% x 58% com o corte registrado, que preserva o animal).
+- É vista pelo ventre: não mostra o olho nem a mancha.
 
-## Para o Arthur, só se não houver solução na próxima rodada
+## Para o Arthur, depois das correções
 
-1. **Foto:** se não aparecer candidata melhor, a recomendação é aceitar a iNaturalist 375643021 com o corte acima, mesmo sem o olho visível.
-2. **Peso, tamanho médio e dorsal:** se o pesquisador mantiver os valores atuais, são DIVERGENTES, com os links nos apontamentos 1 a 5. A recomendação é não publicar médias e usar só os máximos confirmados, deixando o peso vazio se não houver redação segura.
-3. **Conservação no Brasil:** se continuar sem fonte, a recomendação é publicar o campo vazio.
+1. **Foto.**
+   - Dúvida: nenhuma das três mostra o olho com nitidez.
+   - Recomendação: aceitar a [INAT-337] com o corte acima. Numa orca, o olho preto sobre pele preta raramente aparece.
+2. **Conservação no Brasil (vazia).**
+   - A [PORTARIA] 1.704/2026 não traz *Orcinus orca* no Anexo I nem no II. Conferi as 21 páginas; os delfinídeos listados são *Sotalia fluviatilis*, *S. guianensis* e *Tursiops gephyreus*.
+   - Não estar na lista não diz se a categoria é LC, NT ou DD.
+   - Não achei a ficha da orca no SALVE. Um link por DOI da busca deu 403, e não sei de que espécie é.
+   - Recomendação: publicar o campo vazio.
+
+## Observações (não devolvem)
+
+- O bioma usa a [ADW]; `/home/arthu/zoopedia/docs/estrutura-de-dados.md` pede os habitats da IUCN, e falta o token.
+- Só o BR é gravado como país, e o site pode dar a entender que a orca só vive aqui.
+- O documento de estrutura ainda cita a Portaria 148/2022, substituída para mamíferos pela 1.704.
+- "Pinguins estão entre as presas já observadas" sugere outras presas; o pôster cita só pinguins.
+
+## Links
+
+- [COL] https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Orcinus%20orca
+- [GBIF] https://api.gbif.org/v1/species/2440483
+- [NOMES] https://api.gbif.org/v1/species/2440483/vernacularNames
+- [GBIF-IUCN] https://api.gbif.org/v1/species/2440483/iucnRedListCategory
+- [CROSSREF] https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en
+- [ADW] https://animaldiversity.org/accounts/Orcinus_orca/
+- [NOAA] https://www.fisheries.noaa.gov/species/killer-whale
+- [PÔSTER] https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf
+- [COSEWIC08] https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_killer_whale_0809_e.pdf
+- [CAN-REC] https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/recovery-strategies/killer-whales/chapter-1.html
+- [CAN-OFF] https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/management-plans/offshore-killer-whale/chapter-1.html
+- [ADFG] https://www.adfg.alaska.gov/static/education/wns/orca.pdf
+- [FWS] https://www.fws.gov/species/orca-orcinus-orca
+- [AUSMUS] https://australian.museum/learn/animals/mammals/killer-whale/
+- [MORIN] https://doi.org/10.1098/rsos.231368 (lido em https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10966402)
+- [EISERT] https://doi.org/10.1098/rspb.2026.2020 (lido em https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847658)
+- [BRENT] https://doi.org/10.1016/j.cub.2015.01.037 (só o resumo)
+- [DURBAN21] https://repository.library.noaa.gov/view/noaa/63292
+- [PITMAN07] https://digitalcommons.unl.edu/usdeptcommercepub/506
+- [FOOTE09] https://doi.org/10.1111/j.1365-294X.2009.04407.x (resumo)
+- [JOURDAIN26] https://doi.org/10.1002/ece3.74121 (resumo)
+- [MOLLIER26] https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22type%20D%22%20AND%20%22killer%20whales%22%20AND%20(toothfish%20OR%20longline)&format=json&resultType=core
+- [ELTON] https://doi.org/10.6084/m9.figshare.3559887.v1
+- [MDD] https://doi.org/10.5281/zenodo.21654811
+- [USP] https://revistas.usp.br/bjoce/article/view/38526 (título)
+- [NATGEO] https://www.nationalgeographicbrasil.com/animais/2025/07/dia-mundial-das-baleias-e-golfinhos-afinal-as-orcas-sao-baleias-ou-nao
+- [SALVE-PSEUDO] https://salve.icmbio.gov.br/salve-api/api/fichaEspecie?sqFichaVersao=13564&language=pt-br&download=true&cache=true
+- [PORTARIA] https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf
+- [UCSD] https://voicesinthesea.ucsd.edu/species/mobile/dolphins/killer.html
+- [INAT-337] https://www.inaturalist.org/observations/337304074 (API: https://api.inaturalist.org/v1/observations/337304074)
+- [INAT-218] https://www.inaturalist.org/observations/218569923 (API: https://api.inaturalist.org/v1/observations/218569923)
+- [INAT-375] https://www.inaturalist.org/observations/375643021 (API: https://api.inaturalist.org/v1/observations/375643021)
 
 VEREDITO: DEVOLVIDO
