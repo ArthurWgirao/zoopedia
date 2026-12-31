@@ -17,6 +17,7 @@ Thumbs.db
 # Instruções e configuração de trabalho, só no computador
 CLAUDE.md
 .claude/
+.claude/estado/
 
 # Fundos provisórios dos biomas (sem crédito nem licença)
 frontend/img/biomas/

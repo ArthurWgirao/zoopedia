@@ -359,7 +359,7 @@ def main():
         if gbif_id is None:
             print(f"[pulada] {nome}: sem gbif_id")
             continue
-        if status in ("conferido", "publicado"):
+        if status in ("aguardando Arthur", "conferido", "publicado"):
             print(f"[pulada] {nome}: ficha já está como {status}")
             continue
 
