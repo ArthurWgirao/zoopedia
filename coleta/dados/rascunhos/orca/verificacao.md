@@ -239,3 +239,29 @@ VEREDITO: DEVOLVIDO
 - Continuam valendo as notas para o dev em `fontes.md` e as observações da 2ª conferência.
 
 VEREDITO: PARA O ARTHUR
+
+---
+
+## Conferência da frase de alimentação da orca, 31/12/2026
+
+**Frase:** "Entre as presas estão focas e leões marinhos, outras baleias e golfinhos, peixes e tubarões, lulas e polvos, tartarugas marinhas, aves marinhas e lontras."
+
+Linha 50 de `/home/arthu/zoopedia/coleta/dados/textos_fichas.csv`, a única de `alimentacao` da orca.
+
+| O que conferi | Resultado |
+|---|---|
+| Fonte ([ADW](https://animaldiversity.org/accounts/Orcinus_orca/), reaberta agora) | Diz "a wide variety of large prey including: seals, sea lions, smaller whales and dolphins, fish, sharks, squid, octopi, sea turtles, sea birds, sea otters, river otters, and other animals". A frase não acrescenta presa nem frequência, e "Entre as presas" mantém a lista aberta |
+| Lista aprovada em `/home/arthu/zoopedia/coleta/dados/rascunhos/orca/ficha.json` | Os sete itens de `principais_alimentos` estão todos, na mesma ordem, sem sobra nem falta |
+| "outras baleias e golfinhos" | A fonte diz "smaller whales and dolphins" e, adiante, que também caçam baleias maiores em grupo. A frase está correta |
+| "lontras" | Cobre "sea otters" e "river otters" |
+| Fonte, link, tipo e data na linha | Nome, link, `site_institucional` e 2026-12-31 batem com a ficha |
+| Texto próprio | É uma enumeração de fatos, agrupada em português, sem prosa traduzida |
+
+**Outras fontes**, abertas nas conferências anteriores:
+- [ADFG](https://www.adfg.alaska.gov/static/education/wns/orca.pdf): focas, leões marinhos, baleias, peixes, lulas, aves e lontras.
+- [Australian Museum](https://australian.museum/learn/animals/mammals/killer-whale/): tartarugas.
+- "Polvos" segue só com a fonte principal (procurei em ADFG, Australian Museum, UCSD e NOAA), sem motivo para desconfiar.
+
+**Resultado:** APROVADO, CONFIRMADO, com a ressalva de "polvos" acima. O veredito vale só para esta frase.
+
+VEREDITO: APROVADO
