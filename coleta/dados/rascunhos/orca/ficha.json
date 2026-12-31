@@ -169,34 +169,35 @@
   },
   "textos": {
     "habitos": {
-      "valor": "Vive em grupos, de poucos até 50 animais, em geral parentes de várias gerações, e os filhotes continuam no grupo da mãe. Caça em conjunto e usa assobios e chamados para se comunicar, com um dialeto próprio de cada grupo. Também emite cliques e se orienta pelo eco. A fêmea tem um filhote por vez.",
-      "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
-      "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
-      "identificador": "Orcinus_orca",
-      "versao": "última atualização 2009-01-18",
+      "valor": "É um animal muito social, e a maioria vive em grupos de parentes pelo lado da mãe. Costuma caçar em equipe. Usa sons debaixo d'água para achar comida, se comunicar e se orientar, com cliques, assobios e chamados. Os chamados mudam de uma população para outra e são aprendidos. A fêmea tem um filhote por vez.",
+      "fonte": "NOAA Fisheries: Killer Whale",
+      "link": "https://www.fisheries.noaa.gov/species/killer-whale",
+      "identificador": "killer-whale",
+      "versao": "atualizada em 2026-09-22",
       "consultado_em": "2026-12-31",
-      "trecho": "They travel in pods which can contain several to as many as 50 individuals ... young whales are always part of their mother's pod ... Each pod has their a discrete dialect ... Clicks seem to be used only for echolocation ... Killer whales have a single calf at a time",
+      "trecho": "Killer whales are highly social, and most live in social groups called pods (groups of maternally related individuals ... Killer whales rely on underwater sound to feed, communicate, and navigate. ... the latter which are unique among populations and are learned and culturally transmitted ... Killer whales often use a coordinated hunting strategy and work as a team to catch prey. ... give birth to a single calf.",
       "fonte_tipo": "site_institucional"
     },
     "tamanho": {
-      "valor": "Os machos medem em média 8 m de comprimento, e as fêmeas, 7 m. O máximo é de 9,75 m nos machos e 8,5 m nas fêmeas. A nadadeira das costas do macho pode chegar a 1,8 m de altura.",
+      "valor": "O tamanho varia muito entre os tipos de orca. Os maiores machos chegam a 9,75 m de comprimento, e as maiores fêmeas, a 8,5 m.",
       "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
       "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
       "identificador": "Orcinus_orca",
       "versao": "última atualização 2009-01-18",
       "consultado_em": "2026-12-31",
-      "trecho": "The average length for a male adult is 8 m, with the maximum length at 9.75 m. The average length in females is 7 m with a maximum length of 8.5 m ... In males, the erect dorsal fin can reach up to 1.8 m high",
+      "trecho": "The average length for a male adult is 8 m, with the maximum length at 9.75 m. The average length in females is 7 m with a maximum length of 8.5 m.",
       "fonte_tipo": "site_institucional"
     },
     "peso": {
-      "valor": "Um macho pesa em média 7,2 toneladas. A fêmea é um pouco menor e mais leve. O filhote nasce com cerca de 136 kg.",
-      "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
-      "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
-      "identificador": "Orcinus_orca",
-      "versao": "última atualização 2009-01-18",
+      "valor": "O peso varia entre os tipos de orca. Nas orcas de Bigg, um tipo do Pacífico Norte, os machos chegam a 6,6 toneladas, e as fêmeas, a 4,7 toneladas.",
+      "fonte": "Morin et al., 2024 (Royal Society Open Science)",
+      "link": "https://doi.org/10.1098/rsos.231368",
+      "identificador": "PMC10966402",
+      "versao": "2024",
       "consultado_em": "2026-12-31",
-      "trecho": "Newborn calves are from 2 to 2.4 m long and weigh about 136 kg at birth. The average weight for a male killer whale is 7200 kg. Female average body size and weight is slightly smaller than that of males.",
-      "fonte_tipo": "site_institucional"
+      "trecho": "reaching total lengths of at least 830 cm in males and 710 cm in females [ 20 ] and weights of 6600 kg in males and 4700 kg in females",
+      "fonte_tipo": "artigo",
+      "observacao": "Máximos citados para um tipo; não é o máximo da espécie."
     },
     "curiosidade": {
       "valor": "Entre as orcas chamadas de residentes, que caçam salmão, as fêmeas vivem muito tempo depois de parar de ter filhotes. Um estudo mostrou que essas fêmeas mais velhas costumam ir à frente do grupo nas áreas de caça, principalmente nos anos em que há pouco salmão.",
@@ -215,12 +216,12 @@
       "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
       "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
       "identificador": "pôster",
-      "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+      "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
       "consultado_em": "2026-12-31",
       "trecho": "Although currently considered to be a single, worldwide species, recent research has revealed that there are at least 10 recognizable forms (or ecotypes) ... This has led some researchers to suggest that there is more than one species"
     },
     "proposta_de_divisao": {
-      "valor": "Em 2024, um estudo propôs tratar as orcas residentes (Orcinus ater) e as de Bigg (Orcinus rectipinnus), do Pacífico Norte, como espécies separadas.",
+      "valor": "Em 2024, um estudo propôs tratar as orcas residentes (Orcinus ater) e as de Bigg (Orcinus rectipinnus), do leste do Pacífico Norte, como espécies separadas.",
       "fonte": "Morin et al., 2024 (Royal Society Open Science)",
       "link": "https://doi.org/10.1098/rsos.231368",
       "identificador": "PMC10966402",
@@ -237,16 +238,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "lives in coastal waters of the North Pacific"
         },
         "tamanho": {
-          "valor": "Até 7,2 m",
+          "valor": "Até 7,2 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A medium-large (to 7.2 m)"
         },
@@ -255,7 +256,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A fish-specialist – some populations feed almost exclusively on salmon"
         }
@@ -268,16 +269,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Occurs in coastal and offshore waters of the North Pacific"
         },
         "tamanho": {
-          "valor": "Cerca de 8 m",
+          "valor": "Talvez 8 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A large (perhaps 8 m)"
         },
@@ -286,7 +287,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A mammal-eater, it feeds mostly on harbor seals and minke whales"
         }
@@ -299,16 +300,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "occurs mainly over outer continental shelf of eastern North Pacific ... travel between Alaska and southern California"
         },
         "tamanho": {
-          "valor": "Até 6,7 m",
+          "valor": "Até 6,7 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A smaller form (to 6.7 m)"
         },
@@ -317,7 +318,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Apparently feeds extensively on sharks"
         }
@@ -330,16 +331,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "migrates to Antarctica during the austral (southern) summer where it forages in open (ice free) waters ... During the winter, it probably migrates to lower latitudes"
         },
         "tamanho": {
-          "valor": "Talvez até 9,5 m",
+          "valor": "Talvez até 9,5 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A large (perhaps to 9.5 m/31 ft.)"
         },
@@ -348,7 +349,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "feeds mainly on minke whales and occasionally elephant seals"
         }
@@ -361,12 +362,12 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Circumpolar, it forages mainly in loose pack ice"
         },
         "tamanho": {
-          "valor": "Machos mais comuns com cerca de 7 m",
+          "valor": "O comprimento mais frequente dos machos é de cerca de 7 m",
           "fonte": "Eisert, 2026 (Proceedings of the Royal Society B)",
           "link": "https://doi.org/10.1098/rspb.2026.2020",
           "identificador": "PMC13847658",
@@ -379,7 +380,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "preys on ice seals (prefers Weddell seals) ... occasionally takes minke whales"
         }
@@ -392,17 +393,17 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Common around Antarctic Peninsula, especially in the Gerlache Strait"
         },
         "tamanho": null,
         "alimentacao": {
-          "valor": "Presa principal desconhecida; já foi vista muitas vezes comendo pinguins",
+          "valor": "Não se sabe qual é a sua principal comida. Pinguins estão entre as presas já observadas, em várias ocasiões.",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Preferred prey unknown but has been seen feeding on penguins on numerous occasions"
         }
@@ -415,16 +416,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Occurs deep in the pack ice in eastern Antarctica ... especially common in the Ross Sea"
         },
         "tamanho": {
-          "valor": "Machos adultos chegam só a 6 m",
+          "valor": "Os machos adultos chegam a 6 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "adult males reach only 6 m (20 ft)"
         },
@@ -433,7 +434,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "feeds on fish"
         }
@@ -446,17 +447,17 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Distribution circumglobal in subantarctic waters (north of 60°S)"
         },
         "tamanho": null,
         "alimentacao": {
-          "valor": "Presa principal desconhecida; há relatos de que rouba peixes de espinhéis",
+          "valor": "A dieta ainda é pouco conhecida. Há relatos de peixes roubados de linhas de pesca com anzóis.",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "Preferred prey unknown but reportedly steals fish off longlines"
         }
@@ -469,16 +470,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "currently known only from the North Atlantic. Off Norway"
         },
         "tamanho": {
-          "valor": "Até 6,6 m",
+          "valor": "Até 6,6 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A smaller (to 6.6 m)"
         },
@@ -487,7 +488,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "feeds on herring and mackerel ... some individuals have also been seen to take seals"
         }
@@ -500,16 +501,16 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "currently known only from the North Atlantic"
         },
         "tamanho": {
-          "valor": "Até 8,5 m",
+          "valor": "Até 8,5 m de comprimento",
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "A large (to 8.5 m)"
         },
@@ -518,7 +519,7 @@
           "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
           "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
           "identificador": "pôster",
-          "versao": "sem data impressa; publicado em media.fisheries.noaa.gov/2024-02",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
           "consultado_em": "2026-12-31",
           "trecho": "known to prey on other cetaceans, especially minke whales"
         }
@@ -526,9 +527,47 @@
     ]
   },
   "foto": {
-    "recomendada": "inat-375643021.jpg",
-    "motivo": "Um só animal, saltando, centralizado, sem marca d'água, já no formato 3:4 com 1536 px de largura.",
+    "recomendada": "inat-218569923.jpg",
+    "motivo": "Um só animal saltando, com quase o corpo todo, mancha do olho visível, sem marca d'água; cabe em corte 3:4 de 1200 x 1600.",
     "candidatas": [
+      {
+        "arquivo": "inat-218569923.jpg",
+        "fonte": "iNaturalist",
+        "id": "observação 218569923, foto 386784431",
+        "pagina": "https://www.inaturalist.org/observations/218569923",
+        "url_arquivo": "https://inaturalist-open-data.s3.amazonaws.com/photos/386784431/original.jpg",
+        "autor": "Tobin Sparling",
+        "credito": "(c) Tobin Sparling (he/him), some rights reserved (CC BY-NC)",
+        "licenca": "CC BY-NC 4.0",
+        "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "largura": 2048,
+        "altura": 1639,
+        "cortada": false,
+        "corte_sugerido": "1200 x 1600, esquerda 480, topo 39",
+        "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 10 concordâncias, 0 discordâncias, não cativo; 2024-05-25, Howe Sound, Canadá",
+        "caracteristica": "mancha branca acima e atrás do olho, ventre branco que sobe pelo flanco, dorso preto",
+        "ressalva": "o animal fica com cerca de 62% da largura do corte; água escura com reflexos; corte sem folga de resolução",
+        "consultado_em": "2026-12-31"
+      },
+      {
+        "arquivo": "inat-337304074.jpg",
+        "fonte": "iNaturalist",
+        "id": "observação 337304074, foto 613142850",
+        "pagina": "https://www.inaturalist.org/observations/337304074",
+        "url_arquivo": "https://inaturalist-open-data.s3.amazonaws.com/photos/613142850/original.jpg",
+        "autor": "Jack Rogers",
+        "credito": "(c) Jack Rogers, some rights reserved (CC BY-NC)",
+        "licenca": "CC BY-NC 4.0",
+        "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "largura": 2048,
+        "altura": 1638,
+        "cortada": false,
+        "corte_sugerido": "1228 x 1638, esquerda 470, topo 0",
+        "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 12 concordâncias, 0 discordâncias, não cativo; 2026-01-25, Oceano Índico",
+        "caracteristica": "grande mancha branca oval atrás do olho, queixo branco, cabeça preta arredondada",
+        "ressalva": "retrato da cabeça, sem o corpo todo; o olho em si não se distingue no preto",
+        "consultado_em": "2026-12-31"
+      },
       {
         "arquivo": "inat-375643021.jpg",
         "fonte": "iNaturalist",
@@ -545,25 +584,8 @@
         "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 7 concordâncias, 0 discordâncias, não cativo; 2026-06-24, Nanaimo, Canadá",
         "caracteristica": "corpo preto com queixo e ventre brancos e nadadeiras peitorais grandes em forma de remo",
         "ressalva": "vista pelo ventre: o olho não se distingue",
-        "consultado_em": "2026-12-31"
-      },
-      {
-        "arquivo": "commons-anim1110.jpg",
-        "fonte": "Wikimedia Commons (acervo da NOAA)",
-        "id": "File:Anim1110 - Flickr - NOAA Photo Library.jpg",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Anim1110_-_Flickr_-_NOAA_Photo_Library.jpg",
-        "url_arquivo": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Anim1110_-_Flickr_-_NOAA_Photo_Library.jpg",
-        "autor": "NOAA Photo Library",
-        "credito": "NOAA Photo Library",
-        "licenca": "CC BY 2.0 (a página também marca domínio público, PD-USGov-NOAA)",
-        "licenca_url": "https://creativecommons.org/licenses/by/2.0",
-        "largura": 2856,
-        "altura": 1956,
-        "cortada": "precisa de corte 3:4 (cerca de 1467 x 1956)",
-        "especie": "categoria Orcinus orca na página; descrição 'Killer whale breaching'",
-        "caracteristica": "mancha branca atrás do olho, ventre branco que sobe pelo flanco, dorso preto",
-        "ressalva": "foto antiga digitalizada, com grão e tom azulado; sem fotógrafo nomeado",
-        "consultado_em": "2026-12-31"
+        "consultado_em": "2026-12-31",
+        "corte_sugerido": "1200 x 1600, esquerda 240, topo 300 (sugestão do verificador; não conferi o resultado)"
       }
     ]
   },
