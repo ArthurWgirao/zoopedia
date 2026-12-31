@@ -179,7 +179,7 @@
       "fonte_tipo": "site_institucional"
     },
     "tamanho": {
-      "valor": "O tamanho varia muito entre os tipos de orca. Os maiores machos chegam a 9,75 m de comprimento, e as maiores fêmeas, a 8,5 m.",
+      "valor": "Os maiores machos chegam a 9,75 m de comprimento, e as maiores fêmeas, a 8,5 m.",
       "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
       "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
       "identificador": "Orcinus_orca",
@@ -189,15 +189,15 @@
       "fonte_tipo": "site_institucional"
     },
     "peso": {
-      "valor": "O peso varia entre os tipos de orca. Nas orcas de Bigg, um tipo do Pacífico Norte, os machos chegam a 6,6 toneladas, e as fêmeas, a 4,7 toneladas.",
-      "fonte": "Morin et al., 2024 (Royal Society Open Science)",
-      "link": "https://doi.org/10.1098/rsos.231368",
-      "identificador": "PMC10966402",
-      "versao": "2024",
+      "valor": "Em águas do Japão, já foram registrados um macho de 6,6 toneladas e uma fêmea de 4,7 toneladas.",
+      "fonte": "COSEWIC, 2008: Assessment and Update Status Report on the Killer Whale",
+      "link": "https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_killer_whale_0809_e.pdf",
+      "identificador": "sr_killer_whale_0809_e.pdf, p. 4 (página 12 do PDF)",
+      "versao": "2008",
       "consultado_em": "2026-12-31",
-      "trecho": "reaching total lengths of at least 830 cm in males and 710 cm in females [ 20 ] and weights of 6600 kg in males and 4700 kg in females",
-      "fonte_tipo": "artigo",
-      "observacao": "Máximos citados para um tipo; não é o máximo da espécie."
+      "trecho": "The maximum recorded masses are 6,600 kg for a 7.65 m male and 4,700 kg for a 6.58 m female from Japanese waters (Yamada et al. 2007).",
+      "fonte_tipo": "site_institucional",
+      "observacao": "Registros de uma região; não é apresentado como o máximo da espécie."
     },
     "curiosidade": {
       "valor": "Entre as orcas chamadas de residentes, que caçam salmão, as fêmeas vivem muito tempo depois de parar de ter filhotes. Um estudo mostrou que essas fêmeas mais velhas costumam ir à frente do grupo nas áreas de caça, principalmente nos anos em que há pouco salmão.",
@@ -527,8 +527,8 @@
     ]
   },
   "foto": {
-    "recomendada": "inat-218569923.jpg",
-    "motivo": "Um só animal saltando, com quase o corpo todo, mancha do olho visível, sem marca d'água; cabe em corte 3:4 de 1200 x 1600.",
+    "recomendada": "inat-337304074.jpg",
+    "motivo": "Retrato fechado da cabeça, nítido, com a mancha do olho bem visível, sem marca d'água; cabe em corte 3:4 sem ampliar (o olho em si não se distingue).",
     "candidatas": [
       {
         "arquivo": "inat-218569923.jpg",
@@ -561,8 +561,8 @@
         "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
         "largura": 2048,
         "altura": 1638,
-        "cortada": false,
-        "corte_sugerido": "1228 x 1638, esquerda 470, topo 0",
+        "cortada": true,
+        "corte_sugerido": "1228 x 1638, esquerda 540, topo 0, sem ampliar; por CSS, object-position: 66% center",
         "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 12 concordâncias, 0 discordâncias, não cativo; 2026-01-25, Oceano Índico",
         "caracteristica": "grande mancha branca oval atrás do olho, queixo branco, cabeça preta arredondada",
         "ressalva": "retrato da cabeça, sem o corpo todo; o olho em si não se distingue no preto",
