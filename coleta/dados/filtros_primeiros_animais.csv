@@ -1,4 +1,4 @@
-nome_cientifico,nome_eltontraits,marinho
+nome_cientifico,nome_eltontraits,marinho,ano_avaliacao,categoria_do_ano,fonte_ano_nome,fonte_ano_url,fonte_ano_acessada_em
 Balaenoptera musculus,Balaenoptera musculus,sim
 Ursus maritimus,Ursus maritimus,nao
 Canis lupus,Canis lupus,nao
@@ -10,3 +10,4 @@ Vulpes lagopus,Vulpes lagopus,nao
 Alces alces,Alces alces,nao
 Harpia harpyja,Harpia harpyja,nao
 Panthera tigris,Panthera tigris,nao
+Orcinus orca,Orcinus orca,sim,2017,DD,"IUCN: metadados do DOI da avaliação de Orcinus orca, pelo Crossref",https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en,2026-12-31

@@ -39,8 +39,8 @@ SQL_REABRIR = """
 """
 
 
-def ler_textos():
-    with ARQUIVO_TEXTOS.open(encoding="utf-8", newline="") as arquivo:
+def ler_textos(caminho):
+    with caminho.open(encoding="utf-8", newline="") as arquivo:
         linhas = list(csv.DictReader(arquivo))
 
     for linha in linhas:
@@ -79,7 +79,7 @@ def gravar_texto(conexao, linha):
 
 
 def main():
-    linhas = ler_textos()
+    linhas = ler_textos(ARQUIVO_TEXTOS)
     no_arquivo = {(linha["nome_cientifico"], linha["campo"])
                   for linha in linhas}
 

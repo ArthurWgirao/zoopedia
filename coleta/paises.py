@@ -3,10 +3,13 @@ from coleta.cliente_http import cliente
 URL_PAISES = "https://api.gbif.org/v1/enumeration/country"
 
 # Nomes que o MDD escreve de um jeito e o GBIF de outro.
-# Açores, Madeira e Canárias entram no país a que pertencem.
+# Açores, Madeira, Canárias e Galápagos entram no país a que pertencem.
 OUTROS_NOMES = {
     "Azores": "PT",
     "Bolivia": "BO",
+    "Bonaire": "BQ",
+    "British Virgin Islands": "VG",
+    "Brunei": "BN",
     "Canary Islands": "ES",
     "Cape Verde": "CV",
     "Cocos Islands": "CC",
@@ -15,20 +18,31 @@ OUTROS_NOMES = {
     "Democratic Republic of the Congo": "CD",
     "East Timor": "TL",
     "Falkland Islands": "FK",
+    "French Southern and Antarctic Lands": "TF",
+    "Galápagos Islands": "EC",
     "Iran": "IR",
     "Laos": "LA",
     "Madeira": "PT",
+    "Micronesia": "FM",
     "Moldova": "MD",
     "North Korea": "KP",
+    "Northern Marianas": "MP",
     "Palestine": "PS",
+    "Republic of the Congo": "CG",
     "Russia": "RU",
+    "Saba": "BQ",
+    "Saint Helena": "SH",
+    "Sint Eustatius": "BQ",
+    "Sint Maarten": "SX",
     "South Korea": "KR",
+    "São Tomé and Príncipe": "ST",
     "Syria": "SY",
     "Taiwan": "TW",
     "Tanzania": "TZ",
     "Turkey": "TR",
     "United Kingdom": "GB",
     "United States": "US",
+    "United States Virgin Islands": "VI",
     "Venezuela": "VE",
     "Vietnam": "VN",
 }

@@ -186,4 +186,21 @@ const ANIMAIS_REAIS = [
       cortada: true,
     },
   },
+  {
+    id: 112,
+    nome: "Orca",
+    nomeCientifico: "Orcinus orca",
+    grupo: "mamiferos",
+    bioma: "oceano-aberto",
+    foto: {
+      url: "img/animais/orca.jpg",
+      posicao: "50% 50%",
+      posicaoFicha: "50% 57%",
+      autor: "Jack Rogers",
+      licenca: "CC BY-NC 4.0",
+      licencaUrl: "https://creativecommons.org/licenses/by-nc/4.0/",
+      paginaUrl: "https://www.inaturalist.org/observations/337304074",
+      cortada: true,
+    },
+  },
 ];

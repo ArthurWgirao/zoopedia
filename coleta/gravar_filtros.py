@@ -63,11 +63,13 @@ SQL_ESPECIE = """
 """
 SQL_TRAVAR_FICHA = "SELECT status FROM fichas WHERE especie_id = %s FOR UPDATE"
 SQL_CONSERVACAO = """
-    INSERT INTO conservacao (especie_id, categoria, fonte_id)
-    VALUES (%s, %s, %s)
+    INSERT INTO conservacao
+        (especie_id, categoria, fonte_id, ano_avaliacao, fonte_ano_id)
+    VALUES (%s, %s, %s, %s, %s)
     ON CONFLICT (especie_id) DO UPDATE
     SET categoria = EXCLUDED.categoria, fonte_id = EXCLUDED.fonte_id,
-        ano_avaliacao = NULL
+        ano_avaliacao = EXCLUDED.ano_avaliacao,
+        fonte_ano_id = EXCLUDED.fonte_ano_id
 """
 SQL_ALIMENTACAO = """
     UPDATE especies
@@ -93,6 +95,29 @@ def tipo_de_alimentacao(percentual_animal, invertebrados, marinho):
     if percentual_animal <= 10:
         return "herbivoro"
     return "onivoro"
+
+
+def ano_da_avaliacao(animal, categoria):
+    """Devolve (ano, fonte, aviso).
+
+    O GBIF não informa o ano, que vem da lista. Ele só vale para a categoria
+    daquela avaliação: se a do GBIF mudou, houve outra, de ano desconhecido.
+    """
+    ano = animal["ano_avaliacao"]
+    if not ano or not categoria:
+        return None, None, None
+    if categoria != animal["categoria_do_ano"]:
+        return None, None, (
+            f"ano da avaliação: {ano} é da categoria "
+            f"{animal['categoria_do_ano']}, e a atual é {categoria}; "
+            "o ano ficou vazio")
+    fonte = {
+        "nome": animal["fonte_ano_nome"],
+        "url": animal["fonte_ano_url"],
+        "tipo": "api",
+        "acessada_em": date.fromisoformat(animal["fonte_ano_acessada_em"]),
+    }
+    return int(ano), fonte, None
 
 
 def alimentacao(animal, dietas, fonte_elton):
@@ -242,8 +267,10 @@ def coletar(animal, especie, bases):
     else:
         locais, sem_resposta = [], {"continentes", "paises"}
 
+    categoria = gbif.categoria_iucn(gbif_id, nome)
     return {
-        "categoria": gbif.categoria_iucn(gbif_id, nome),
+        "categoria": categoria,
+        "ano": ano_da_avaliacao(animal, categoria),
         "dieta": alimentacao(animal, bases["dietas"], bases["elton"]),
         "locais": locais,
         "sem_resposta": sem_resposta,
@@ -290,8 +317,12 @@ def gravar(conexao, especie_id, dados, fonte_iucn):
 
     avisos = []
     if dados["categoria"]:
+        ano, fonte_ano, aviso_ano = dados["ano"]
         conexao.execute(SQL_CONSERVACAO, (
-            especie_id, dados["categoria"], id_da_fonte(fonte_iucn)))
+            especie_id, dados["categoria"], id_da_fonte(fonte_iucn),
+            ano, id_da_fonte(fonte_ano) if ano else None))
+        if aviso_ano:
+            avisos.append(aviso_ano)
     else:
         avisos.append("conservação: a fonte não trouxe dado; nada mudou")
 
@@ -309,12 +340,13 @@ def gravar(conexao, especie_id, dados, fonte_iucn):
 def descrever(dados):
     tipo, percentual, _ = dados["dieta"]
     detalhe = f" ({percentual}% animal)" if percentual is not None else ""
+    ano = f" ({dados['ano'][0]})" if dados["ano"][0] else ""
     locais = [
         (continente or pais) + ("?" if presenca == "incerta" else "")
         for continente, pais, presenca, _ in dados["locais"]
     ]
     return [
-        f"conservação: {dados['categoria'] or 'sem dado'}",
+        f"conservação: {dados['categoria'] or 'sem dado'}{ano}",
         f"alimentação: {tipo or 'sem dado'}{detalhe}",
         f"onde vive: {', '.join(locais) or 'sem dado'}",
     ]

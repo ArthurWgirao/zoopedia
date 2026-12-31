@@ -61,3 +61,23 @@ Registro das decisões de estrutura, da mais antiga para a mais nova. Cada uma d
 **Motivo:** É a menor mudança que separa o que ainda está em pesquisa do que depende do Arthur.
 
 **Consequências:** O banco já criado precisa receber a migração à mão. Para desfazer, volte essas fichas a "rascunho" e recrie as duas regras da tabela `fichas` como estavam na migração 001.
+
+## 2026-12-31 — Subespécies e populações, e ano da avaliação da IUCN
+
+**Contexto:** A ficha da orca descreve dez tipos da espécie, cada dado com a sua fonte, e o banco não tinha onde guardá-los. O ano da avaliação da IUCN também não tinha fonte própria, e a coleta o deixava sempre vazio, porque o GBIF não informa o ano.
+
+**Decisão:** A migração `006_ano_avaliacao_e_populacoes.sql` cria a tabela `populacoes`, com um texto por linha e fonte obrigatória, e a coluna `conservacao.fonte_ano_id`: ano e fonte só existem juntos. Os textos ficam em `coleta/dados/populacoes.csv` e são gravados por `gravar_populacoes.py`. O ano fica em `filtros_primeiros_animais.csv`, com a categoria daquela avaliação, e `gravar_filtros.py` só o grava se a categoria atual do GBIF for a mesma. No site, a ficha ganha a seção "Subespécies e populações", com um marcador de fonte em cada texto, e "Avaliação de 2017" embaixo da categoria.
+
+**Motivo:** Segue o caminho que já existia, do CSV ao site, e mantém a regra de não ter dado sem fonte. Um ano que não é da categoria mostrada seria um dado falso.
+
+**Consequências:** A seção e o ano só aparecem nas fichas que têm esses dados; as outras não mudam. O banco já criado precisa receber a migração à mão. Para desfazer, junto com a volta do código:
+
+```sql
+BEGIN;
+DROP TABLE populacoes;
+UPDATE conservacao SET ano_avaliacao = NULL, fonte_ano_id = NULL WHERE fonte_ano_id IS NOT NULL;
+ALTER TABLE conservacao DROP CONSTRAINT ano_com_fonte, DROP COLUMN fonte_ano_id;
+COMMIT;
+```
+
+Este SQL apaga os textos de populações do banco e não deve ficar em `database/migracoes/`, porque o Docker o rodaria ao criar um banco novo.

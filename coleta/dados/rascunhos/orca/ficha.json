@@ -1,0 +1,593 @@
+{
+  "animal": "orca",
+  "status": "publicado",
+  "nome_cientifico": {
+    "valor": "Orcinus orca",
+    "fonte": "Catalogue of Life",
+    "link": "https://www.catalogueoflife.org/data/taxon/74SZC",
+    "identificador": "taxon 74SZC",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2026-12-31",
+    "trecho": "\"scientificName\":\"Orcinus orca\" ... \"status\":\"accepted\""
+  },
+  "autoria": {
+    "valor": "(Linnaeus, 1758)",
+    "fonte": "Catalogue of Life",
+    "link": "https://www.catalogueoflife.org/data/taxon/74SZC",
+    "identificador": "taxon 74SZC",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2026-12-31",
+    "trecho": "\"authorship\":\"(Linnaeus, 1758)\""
+  },
+  "classificacao": {
+    "valor": {
+      "reino": "Animalia",
+      "filo": "Chordata",
+      "classe": "Mammalia",
+      "ordem": "Cetacea",
+      "familia": "Delphinidae",
+      "genero": "Orcinus"
+    },
+    "fonte": "Catalogue of Life",
+    "link": "https://www.catalogueoflife.org/data/taxon/74SZC",
+    "identificador": "taxon 74SZC",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2026-12-31",
+    "trecho": "Animalia > Chordata > ... Mammalia > Theria > Eutheria > Cetacea > Odontoceti > Delphinidae > Orcinus"
+  },
+  "gbif_id": {
+    "valor": 2440483,
+    "fonte": "GBIF Backbone Taxonomy",
+    "link": "https://www.gbif.org/species/2440483",
+    "identificador": "taxonKey 2440483",
+    "versao": "API v1",
+    "consultado_em": "2026-12-31",
+    "trecho": "'status': 'ACCEPTED', 'species': 'Orcinus orca'"
+  },
+  "grupo": {
+    "valor": "mamiferos",
+    "fonte": "Catalogue of Life",
+    "link": "https://www.catalogueoflife.org/data/taxon/74SZC",
+    "identificador": "taxon 74SZC",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2026-12-31",
+    "trecho": "class Mammalia (grupo calculado pela função grupo_pela_classificacao)"
+  },
+  "nome_comum": {
+    "valor": "Orca",
+    "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
+    "link": "https://api.gbif.org/v1/species/2440483/vernacularNames",
+    "identificador": "sourceTaxonKey 244859046",
+    "versao": "2026-12-01, https://doi.org/10.48580/dfl4v",
+    "consultado_em": "2026-12-31",
+    "trecho": "\"vernacularName\": \"orca\", \"language\": \"por\""
+  },
+  "outros_nomes": {
+    "valor": [
+      "Baleia assassina"
+    ],
+    "fonte": "Catalogue of Life, lista de nomes do GBIF",
+    "link": "https://api.gbif.org/v1/species/2440483/vernacularNames",
+    "identificador": "sourceTaxonKey 299454471",
+    "versao": "registro do COL servido pelo GBIF",
+    "consultado_em": "2026-12-31",
+    "trecho": "\"vernacularName\": \"Baleia-assassina\", \"language\": \"por\""
+  },
+  "biomas": {
+    "valor": [
+      "oceano-aberto"
+    ],
+    "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
+    "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
+    "identificador": "Orcinus_orca",
+    "versao": "última atualização 2009-01-18",
+    "consultado_em": "2026-12-31",
+    "trecho": "Aquatic Biomes: pelagic, coastal ... They are found in all oceans of the world.",
+    "habitat_original": "pelagic; coastal; saltwater or marine (ADW; não são códigos da IUCN)"
+  },
+  "conservacao_global": {
+    "valor": "DD",
+    "fonte": "Lista Vermelha da IUCN, pelo GBIF",
+    "link": "https://www.iucnredlist.org/species/15421/50368125",
+    "identificador": "espécie 15421, avaliação 50368125",
+    "versao": "conjunto do GBIF publicado em 2026-07-28, https://doi.org/10.48580/d4775",
+    "consultado_em": "2026-12-31",
+    "trecho": "\"category\":\"DATA_DEFICIENT\",\"iucnTaxonID\":\"15421\",\"code\":\"DD\"",
+    "link_api": "https://api.gbif.org/v1/species/2440483/iucnRedListCategory"
+  },
+  "ano_avaliacao": {
+    "valor": 2017,
+    "fonte": "Metadados do DOI da avaliação (IUCN, registrados no Crossref)",
+    "link": "https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en",
+    "identificador": "doi:10.2305/IUCN.UK.2017-3.RLTS.T15421A50368125.en",
+    "versao": "2017-3",
+    "consultado_em": "2026-12-31",
+    "trecho": "The IUCN Red List of Threatened Species 2017: e.T15421A50368125 (Reeves, Pitman & Ford)"
+  },
+  "tendencia_populacao": null,
+  "conservacao_brasil": null,
+  "alimentacao": {
+    "tipo": {
+      "valor": "carnivoro",
+      "fonte": "EltonTraits 1.0 (Wilman et al., 2014)",
+      "link": "https://doi.org/10.6084/m9.figshare.3559887.v1",
+      "identificador": "MSW3_ID 5368",
+      "versao": "1.0 (arquivo baixado em 2026-12-27)",
+      "consultado_em": "2026-12-31",
+      "trecho": "Orcinus orca: Diet-Inv 25, Diet-Vend 50, Diet-Vfish 25, vegetais 0",
+      "percentual_animal": 100
+    },
+    "principais_alimentos": {
+      "valor": [
+        "focas e leões marinhos",
+        "outras baleias e golfinhos",
+        "peixes e tubarões",
+        "lulas e polvos",
+        "tartarugas marinhas",
+        "aves marinhas",
+        "lontras"
+      ],
+      "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
+      "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
+      "identificador": "Orcinus_orca",
+      "versao": "última atualização 2009-01-18",
+      "consultado_em": "2026-12-31",
+      "trecho": "They eat a wide variety of large prey including: seals, sea lions, smaller whales and dolphins, fish, sharks, squid, octopi, sea turtles, sea birds, sea otters, river otters"
+    }
+  },
+  "onde_vive": {
+    "continentes": {
+      "valor": [
+        {
+          "continente": "oceanos",
+          "presenca": "atual"
+        }
+      ],
+      "fonte": "Mammal Diversity Database 2.5",
+      "link": "https://doi.org/10.5281/zenodo.21654811",
+      "identificador": "id 1006423",
+      "versao": "2.5 (arquivo baixado em 2026-12-27)",
+      "consultado_em": "2026-12-31",
+      "trecho": "biogeographicRealm: Marine (regra do gravar_filtros para marinhos)",
+      "apoio": "ADW: 'found living in all oceans of the world'"
+    },
+    "paises": {
+      "valor": [
+        {
+          "codigo": "BR",
+          "presenca": "atual"
+        }
+      ],
+      "fonte": "Mammal Diversity Database 2.5",
+      "link": "https://doi.org/10.5281/zenodo.21654811",
+      "identificador": "id 1006423",
+      "versao": "2.5 (arquivo baixado em 2026-12-27)",
+      "consultado_em": "2026-12-31",
+      "trecho": "countryDistribution: ...|Brazil|... (sem '?')",
+      "observacao": "Só o Brasil é gravado, como em gravar_filtros. Origem nativa/introduzida não informada pelo MDD."
+    }
+  },
+  "textos": {
+    "habitos": {
+      "valor": "É um animal muito social, e a maioria vive em grupos de parentes pelo lado da mãe. Costuma caçar em equipe. Usa sons debaixo d'água para achar comida, se comunicar e se orientar, com cliques, assobios e chamados. Os chamados mudam de uma população para outra e são aprendidos. A fêmea tem um filhote por vez.",
+      "fonte": "NOAA Fisheries: Killer Whale",
+      "link": "https://www.fisheries.noaa.gov/species/killer-whale",
+      "identificador": "killer-whale",
+      "versao": "atualizada em 2026-09-22",
+      "consultado_em": "2026-12-31",
+      "trecho": "Killer whales are highly social, and most live in social groups called pods (groups of maternally related individuals ... Killer whales rely on underwater sound to feed, communicate, and navigate. ... the latter which are unique among populations and are learned and culturally transmitted ... Killer whales often use a coordinated hunting strategy and work as a team to catch prey. ... give birth to a single calf.",
+      "fonte_tipo": "site_institucional"
+    },
+    "tamanho": {
+      "valor": "Os maiores machos chegam a 9,75 m de comprimento, e as maiores fêmeas, a 8,5 m.",
+      "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
+      "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
+      "identificador": "Orcinus_orca",
+      "versao": "última atualização 2009-01-18",
+      "consultado_em": "2026-12-31",
+      "trecho": "The average length for a male adult is 8 m, with the maximum length at 9.75 m. The average length in females is 7 m with a maximum length of 8.5 m.",
+      "fonte_tipo": "site_institucional"
+    },
+    "peso": {
+      "valor": "Em águas do Japão, já foram registrados um macho de 6,6 toneladas e uma fêmea de 4,7 toneladas.",
+      "fonte": "COSEWIC, 2008: Assessment and Update Status Report on the Killer Whale",
+      "link": "https://wildlife-species.canada.ca/species-risk-registry/virtual_sara/files/cosewic/sr_killer_whale_0809_e.pdf",
+      "identificador": "sr_killer_whale_0809_e.pdf, p. 4 (página 12 do PDF)",
+      "versao": "2008",
+      "consultado_em": "2026-12-31",
+      "trecho": "The maximum recorded masses are 6,600 kg for a 7.65 m male and 4,700 kg for a 6.58 m female from Japanese waters (Yamada et al. 2007).",
+      "fonte_tipo": "site_institucional",
+      "observacao": "Registros de uma região; não é apresentado como o máximo da espécie."
+    },
+    "curiosidade": {
+      "valor": "Entre as orcas chamadas de residentes, que caçam salmão, as fêmeas vivem muito tempo depois de parar de ter filhotes. Um estudo mostrou que essas fêmeas mais velhas costumam ir à frente do grupo nas áreas de caça, principalmente nos anos em que há pouco salmão.",
+      "fonte": "Brent et al., 2015 (Current Biology)",
+      "link": "https://doi.org/10.1016/j.cub.2015.01.037",
+      "identificador": "PMID 25754636",
+      "versao": "2015",
+      "consultado_em": "2026-12-31",
+      "trecho": "postreproductively aged females lead groups during collective movement in salmon foraging grounds. Second, leadership by postreproductively aged females is especially prominent in difficult years when salmon abundance is low.",
+      "fonte_tipo": "artigo"
+    }
+  },
+  "subespecies_e_populacoes": {
+    "introducao": {
+      "valor": "A orca é tratada aqui como uma só espécie, como no Catalogue of Life. Há vários tipos (ecótipos), que diferem na aparência, na comida e no lugar onde vivem. Alguns cientistas propõem separar parte deles em outras espécies.",
+      "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+      "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+      "identificador": "pôster",
+      "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+      "consultado_em": "2026-12-31",
+      "trecho": "Although currently considered to be a single, worldwide species, recent research has revealed that there are at least 10 recognizable forms (or ecotypes) ... This has led some researchers to suggest that there is more than one species"
+    },
+    "proposta_de_divisao": {
+      "valor": "Em 2024, um estudo propôs tratar as orcas residentes (Orcinus ater) e as de Bigg (Orcinus rectipinnus), do leste do Pacífico Norte, como espécies separadas.",
+      "fonte": "Morin et al., 2024 (Royal Society Open Science)",
+      "link": "https://doi.org/10.1098/rsos.231368",
+      "identificador": "PMC10966402",
+      "versao": "2024",
+      "consultado_em": "2026-12-31",
+      "trecho": "we conclude that eastern North Pacific Bigg's killer whales should be recognized as Orcinus rectipinnus ... and resident killer whales should be recognized as Orcinus ater"
+    },
+    "lista": [
+      {
+        "nome": "Residentes",
+        "nome_na_fonte": "Resident Killer Whale (O. o. ater em Eisert, 2026)",
+        "onde_vive": {
+          "valor": "Águas costeiras do Pacífico Norte",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "lives in coastal waters of the North Pacific"
+        },
+        "tamanho": {
+          "valor": "Até 7,2 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A medium-large (to 7.2 m)"
+        },
+        "alimentacao": {
+          "valor": "Peixes; algumas populações comem quase só salmão",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A fish-specialist – some populations feed almost exclusively on salmon"
+        }
+      },
+      {
+        "nome": "De Bigg (transientes)",
+        "nome_na_fonte": "Bigg's Killer Whale (transient) (O. o. rectipinnus em Eisert, 2026)",
+        "onde_vive": {
+          "valor": "Águas costeiras e afastadas da costa do Pacífico Norte",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Occurs in coastal and offshore waters of the North Pacific"
+        },
+        "tamanho": {
+          "valor": "Talvez 8 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A large (perhaps 8 m)"
+        },
+        "alimentacao": {
+          "valor": "Mamíferos marinhos, sobretudo focas e baleias minke",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A mammal-eater, it feeds mostly on harbor seals and minke whales"
+        }
+      },
+      {
+        "nome": "Oceânicas",
+        "nome_na_fonte": "Offshore Killer Whale",
+        "onde_vive": {
+          "valor": "Principalmente a borda da plataforma continental do leste do Pacífico Norte, do Alasca ao sul da Califórnia",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "occurs mainly over outer continental shelf of eastern North Pacific ... travel between Alaska and southern California"
+        },
+        "tamanho": {
+          "valor": "Até 6,7 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A smaller form (to 6.7 m)"
+        },
+        "alimentacao": {
+          "valor": "Ao que parece, muitos tubarões",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Apparently feeds extensively on sharks"
+        }
+      },
+      {
+        "nome": "Antártica tipo A",
+        "nome_na_fonte": "Antarctic Type A",
+        "onde_vive": {
+          "valor": "Águas sem gelo da Antártida no verão; no inverno provavelmente vai para latitudes mais baixas",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "migrates to Antarctica during the austral (southern) summer where it forages in open (ice free) waters ... During the winter, it probably migrates to lower latitudes"
+        },
+        "tamanho": {
+          "valor": "Talvez até 9,5 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A large (perhaps to 9.5 m/31 ft.)"
+        },
+        "alimentacao": {
+          "valor": "Principalmente baleias minke; às vezes elefantes marinhos",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "feeds mainly on minke whales and occasionally elephant seals"
+        }
+      },
+      {
+        "nome": "Antártica tipo B grande (do gelo)",
+        "nome_na_fonte": "Pack Ice Killer Whale (large type B)",
+        "onde_vive": {
+          "valor": "Ao redor da Antártida, no gelo solto",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Circumpolar, it forages mainly in loose pack ice"
+        },
+        "tamanho": {
+          "valor": "O comprimento mais frequente dos machos é de cerca de 7 m",
+          "fonte": "Eisert, 2026 (Proceedings of the Royal Society B)",
+          "link": "https://doi.org/10.1098/rspb.2026.2020",
+          "identificador": "PMC13847658",
+          "versao": "2026-12-09",
+          "consultado_em": "2026-12-31",
+          "trecho": "Table 1: TBKW M 7.0 ... mode at 7.0 m of 'large form' males"
+        },
+        "alimentacao": {
+          "valor": "Focas do gelo, sobretudo a foca de Weddell; às vezes baleias minke",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "preys on ice seals (prefers Weddell seals) ... occasionally takes minke whales"
+        }
+      },
+      {
+        "nome": "Antártica tipo B pequena (de Gerlache)",
+        "nome_na_fonte": "Gerlache Killer Whale (small type B)",
+        "onde_vive": {
+          "valor": "Ao redor da Península Antártica, sobretudo no Estreito de Gerlache",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Common around Antarctic Peninsula, especially in the Gerlache Strait"
+        },
+        "tamanho": null,
+        "alimentacao": {
+          "valor": "Não se sabe qual é a sua principal comida. Pinguins estão entre as presas já observadas, em várias ocasiões.",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Preferred prey unknown but has been seen feeding on penguins on numerous occasions"
+        }
+      },
+      {
+        "nome": "Antártica tipo C (do Mar de Ross)",
+        "nome_na_fonte": "Ross Sea Killer Whale (type C)",
+        "onde_vive": {
+          "valor": "No meio do gelo do leste da Antártida, comum no Mar de Ross",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Occurs deep in the pack ice in eastern Antarctica ... especially common in the Ross Sea"
+        },
+        "tamanho": {
+          "valor": "Os machos adultos chegam a 6 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "adult males reach only 6 m (20 ft)"
+        },
+        "alimentacao": {
+          "valor": "Peixes",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "feeds on fish"
+        }
+      },
+      {
+        "nome": "Subantártica tipo D",
+        "nome_na_fonte": "Subantarctic Killer Whale (type D)",
+        "onde_vive": {
+          "valor": "Águas subantárticas em volta do planeta, ao norte de 60° S",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Distribution circumglobal in subantarctic waters (north of 60°S)"
+        },
+        "tamanho": null,
+        "alimentacao": {
+          "valor": "A dieta ainda é pouco conhecida. Há relatos de peixes roubados de linhas de pesca com anzóis.",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "Preferred prey unknown but reportedly steals fish off longlines"
+        }
+      },
+      {
+        "nome": "Atlântico Nordeste tipo 1",
+        "nome_na_fonte": "Type 1 Eastern North Atlantic",
+        "onde_vive": {
+          "valor": "Atlântico Norte, incluindo a Noruega",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "currently known only from the North Atlantic. Off Norway"
+        },
+        "tamanho": {
+          "valor": "Até 6,6 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A smaller (to 6.6 m)"
+        },
+        "alimentacao": {
+          "valor": "Na Noruega, arenque e cavala; alguns indivíduos também caçam focas",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "feeds on herring and mackerel ... some individuals have also been seen to take seals"
+        }
+      },
+      {
+        "nome": "Atlântico Nordeste tipo 2",
+        "nome_na_fonte": "Type 2 Eastern North Atlantic",
+        "onde_vive": {
+          "valor": "Atlântico Norte",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "currently known only from the North Atlantic"
+        },
+        "tamanho": {
+          "valor": "Até 8,5 m de comprimento",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "A large (to 8.5 m)"
+        },
+        "alimentacao": {
+          "valor": "Outros cetáceos, sobretudo baleias minke",
+          "fonte": "NOAA Fisheries, SWFSC: Orcinus orca Ecotypes & Forms (texto de R. L. Pitman)",
+          "link": "https://media.fisheries.noaa.gov/2024-02/KillerWhalePoster-SWFSC-MMTD-UkoGorter-0.pdf",
+          "identificador": "pôster",
+          "versao": "sem data impressa; metadados do PDF: modificado em 2014-05-19",
+          "consultado_em": "2026-12-31",
+          "trecho": "known to prey on other cetaceans, especially minke whales"
+        }
+      }
+    ]
+  },
+  "foto": {
+    "recomendada": "inat-337304074.jpg",
+    "motivo": "Retrato fechado da cabeça, nítido, com a mancha do olho bem visível, sem marca d'água; cabe em corte 3:4 sem ampliar (o olho em si não se distingue).",
+    "candidatas": [
+      {
+        "arquivo": "inat-218569923.jpg",
+        "fonte": "iNaturalist",
+        "id": "observação 218569923, foto 386784431",
+        "pagina": "https://www.inaturalist.org/observations/218569923",
+        "url_arquivo": "https://inaturalist-open-data.s3.amazonaws.com/photos/386784431/original.jpg",
+        "autor": "Tobin Sparling",
+        "credito": "(c) Tobin Sparling (he/him), some rights reserved (CC BY-NC)",
+        "licenca": "CC BY-NC 4.0",
+        "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "largura": 2048,
+        "altura": 1639,
+        "cortada": false,
+        "corte_sugerido": "1200 x 1600, esquerda 480, topo 39",
+        "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 10 concordâncias, 0 discordâncias, não cativo; 2024-05-25, Howe Sound, Canadá",
+        "caracteristica": "mancha branca acima e atrás do olho, ventre branco que sobe pelo flanco, dorso preto",
+        "ressalva": "o animal fica com cerca de 62% da largura do corte; água escura com reflexos; corte sem folga de resolução",
+        "consultado_em": "2026-12-31"
+      },
+      {
+        "arquivo": "inat-337304074.jpg",
+        "fonte": "iNaturalist",
+        "id": "observação 337304074, foto 613142850",
+        "pagina": "https://www.inaturalist.org/observations/337304074",
+        "url_arquivo": "https://inaturalist-open-data.s3.amazonaws.com/photos/613142850/original.jpg",
+        "autor": "Jack Rogers",
+        "credito": "(c) Jack Rogers, some rights reserved (CC BY-NC)",
+        "licenca": "CC BY-NC 4.0",
+        "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "largura": 2048,
+        "altura": 1638,
+        "cortada": true,
+        "corte_sugerido": "1228 x 1638, esquerda 540, topo 0, sem ampliar; por CSS, object-position: 66% center",
+        "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 12 concordâncias, 0 discordâncias, não cativo; 2026-01-25, Oceano Índico",
+        "caracteristica": "grande mancha branca oval atrás do olho, queixo branco, cabeça preta arredondada",
+        "ressalva": "retrato da cabeça, sem o corpo todo; o olho em si não se distingue no preto",
+        "consultado_em": "2026-12-31"
+      },
+      {
+        "arquivo": "inat-375643021.jpg",
+        "fonte": "iNaturalist",
+        "id": "observação 375643021, foto 686744792",
+        "pagina": "https://www.inaturalist.org/observations/375643021",
+        "url_arquivo": "https://inaturalist-open-data.s3.amazonaws.com/photos/686744792/original.jpg",
+        "autor": "Tobin Sparling",
+        "credito": "(c) Tobin Sparling (he/him), some rights reserved (CC BY-NC)",
+        "licenca": "CC BY-NC 4.0",
+        "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "largura": 1536,
+        "altura": 2048,
+        "cortada": false,
+        "especie": "grau de pesquisa no nível de espécie (Orcinus orca), 7 concordâncias, 0 discordâncias, não cativo; 2026-06-24, Nanaimo, Canadá",
+        "caracteristica": "corpo preto com queixo e ventre brancos e nadadeiras peitorais grandes em forma de remo",
+        "ressalva": "vista pelo ventre: o olho não se distingue",
+        "consultado_em": "2026-12-31",
+        "corte_sugerido": "1200 x 1600, esquerda 240, topo 300 (sugestão do verificador; não conferi o resultado)"
+      }
+    ]
+  },
+  "video": null
+}

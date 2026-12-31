@@ -4,8 +4,8 @@ A equipe faz de cima para baixo, uma por vez. O Arthur acrescenta e muda a ordem
 
 ## Primeira rodada: só esta tarefa
 
-- [ ] Fichas: criar o card da orca (*Orcinus orca*) do começo ao fim: pesquisa, foto, conferência, publicação no banco local e PR. Está pronto quando o card aparece no site local, com foto, crédito, fontes e a ficha abrindo sem erro. Já decidido pelo Arthur: um card só, para a espécie *Orcinus orca* do Catalogue of Life. Tipos de orca e propostas de dividir a espécie ficam na seção "Subespécies e populações", com fonte, e não são motivo para chamar o Arthur.
-- [ ] PARAR AQUI
+- [x] (feita em 31/12/2026, branch ficha-orca) Fichas: criar o card da orca (*Orcinus orca*) do começo ao fim: pesquisa, foto, conferência, publicação no banco local e PR. Está pronto quando o card aparece no site local, com foto, crédito, fontes e a ficha abrindo sem erro. Já decidido pelo Arthur: um card só, para a espécie *Orcinus orca* do Catalogue of Life. Tipos de orca e propostas de dividir a espécie ficam na seção "Subespécies e populações", com fonte, e não são motivo para chamar o Arthur.
+- [x] (31/12/2026) PARAR AQUI
 
 ## Aquecimento: tarefas pequenas para testar o processo
 
@@ -20,3 +20,7 @@ A equipe faz de cima para baixo, uma por vez. O Arthur acrescenta e muda a ordem
 ## Achados do revisor
 
 Problemas em código antigo que o revisor encontrar entram aqui, depois das tarefas do Arthur.
+
+- [ ] Código: na coleta, cinco nomes do Mammal Diversity Database não têm código de país (`coleta/paises.py`), e a espécie que tiver um deles para com "país sem código". Correção: Andaman and Nicobar Islands para IN, Ascension para SH, Prince Edward Islands para ZA, Faroe para FO, e ignorar Domesticated.
+- [ ] Código: na ficha em telas de 390 px, ao rolar, o × fixo pode ficar por cima da seta de um grupo, e o toque ali fecha a ficha. Reservar espaço à direita das linhas dos grupos. (Achado do design.)
+- [ ] Código: em `coleta/gravar_filtros.py`, validar nome, link e data da fonte do ano da avaliação, com mensagem clara. Fazer antes de preencher o ano da harpia.
