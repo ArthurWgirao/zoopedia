@@ -1,6 +1,6 @@
 const DADOS_COLETADOS = {
   "Alces alces": {
-    "conferidaEm": "2026-12-31",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
@@ -152,7 +152,7 @@ const DADOS_COLETADOS = {
     }
   },
   "Bubo scandiacus": {
-    "conferidaEm": "2026-12-31",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "VU",
       "ano": null,
@@ -689,7 +689,7 @@ const DADOS_COLETADOS = {
     }
   },
   "Vulpes lagopus": {
-    "conferidaEm": "2026-12-31",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
@@ -770,7 +770,7 @@ const DADOS_COLETADOS = {
     }
   },
   "Vulpes zerda": {
-    "conferidaEm": "2026-12-31",
+    "conferidaEm": "2026-12-30",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
