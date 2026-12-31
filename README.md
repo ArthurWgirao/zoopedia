@@ -16,7 +16,7 @@ Projeto brasileiro, sem fins lucrativos, para consulta e estudo.
 - **Buscar** pelo nome comum ou científico, com ou sem acento.
 - **Abrir a ficha** de cada animal, com as fontes e os créditos no fim da página.
 
-O catálogo tem hoje **11 animais**. Todos têm a ficha completa, com curiosidade, hábitos, tamanho, peso, conservação, alimentação e onde vivem: onça pintada, elefante africano, harpia, tigre, lobo cinzento, urso polar, baleia azul, alce, coruja das neves, feneco e raposa do ártico.
+O catálogo tem hoje **12 animais**. Todos têm a ficha completa, com curiosidade, hábitos, tamanho, peso, conservação, alimentação e onde vivem: onça pintada, elefante africano, harpia, tigre, lobo cinzento, urso polar, baleia azul, orca, alce, coruja das neves, feneco e raposa do ártico.
 
 ![Ficha da onça pintada](docs/imagens/ficha.jpg)
 
@@ -35,12 +35,12 @@ Encontrou um erro? [Abra uma issue](https://github.com/ArthurWgirao/zoopedia/iss
 | Informação | Fonte |
 |---|---|
 | Nomes e classificação | [Catalogue of Life](https://www.catalogueoflife.org/) e [GBIF](https://www.gbif.org/) |
-| Conservação | [Lista Vermelha da IUCN](https://www.iucnredlist.org/), pelo GBIF |
+| Conservação | [Lista Vermelha da IUCN](https://www.iucnredlist.org/), pelo GBIF; ano da avaliação da orca pelo [Crossref](https://www.crossref.org/) |
 | Alimentação | [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.3559887.v1); baleia azul pela [NOAA](https://www.fisheries.noaa.gov/species/blue-whale) |
 | Onde vivem os mamíferos | [Mammal Diversity Database](https://doi.org/10.5281/zenodo.21654811) |
 | Onde vivem as aves | Catalogue of Life e Catálogo Taxonômico da Fauna do Brasil, pelo GBIF |
 | Textos | Artigos científicos e instituições, citados em cada ficha |
-| Fotos | [Wikimedia Commons](https://commons.wikimedia.org/) |
+| Fotos | [Wikimedia Commons](https://commons.wikimedia.org/) e [iNaturalist](https://www.inaturalist.org/) |
 
 ## Como abrir
 
@@ -72,6 +72,7 @@ Com o banco no ar, rode a coleta nesta ordem:
 python -m coleta.gravar_especies     # nomes e classificação
 python -m coleta.gravar_filtros      # conservação, alimentação e onde vivem
 python -m coleta.gravar_textos       # textos das fichas
+python -m coleta.gravar_populacoes   # subespécies e populações
 python -m coleta.aprovar_fichas --por "Seu nome" "Panthera onca"
 python -m coleta.gerar_dados_site    # leva as fichas publicadas para o site
 ```
@@ -118,5 +119,6 @@ Todas foram cortadas e redimensionadas. As capturas de tela desta página usam a
 | Alce | *Alces alces* | [Larry Lamsa](https://commons.wikimedia.org/wiki/File:Moose_%2851397722087%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | Harpia | *Harpia harpyja* | [Jamile Cesar](https://commons.wikimedia.org/wiki/File:Harpia_%28Harpia_harpyja%29.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Tigre | *Panthera tigris* | [Albinfo](https://commons.wikimedia.org/wiki/File:Siberian_Tiger_enjoying_snow_47.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Orca | *Orcinus orca* | [Jack Rogers](https://www.inaturalist.org/observations/337304074) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 
 As fontes tipográficas Fraunces e Outfit usam a licença [SIL Open Font License](frontend/fonts/OFL-Fraunces.txt).
