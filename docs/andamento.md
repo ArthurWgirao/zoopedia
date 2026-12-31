@@ -1,8 +1,12 @@
 # Andamento
 
-## Última tarefa: orca (*Orcinus orca*), 31/12/2026
-- Branch: `ficha-orca`. Revisor, qa e design em APROVADO. Orca publicada no banco local.
-- Etapa: conferência final e PR (analista-pr).
-- Decisões do Arthur: foto 1 (iNaturalist 337304074) e publicar com a conservação no Brasil vazia. Registro: `coleta/dados/aprovacoes.md`.
-- Pendências: o SQL de desfazer a migração 006 está em `docs/decisoes.md`, mas não foi ensaiado, porque a trava barra apagar tabelas. O banco `zoopedia_teste` ainda existe, para o Arthur apagar.
-- Próximo passo: depois da PR, primeira linha aberta de `docs/fila.md` (harpia), com `/trabalhar`.
+## Próxima tarefa: conservação da orca no Brasil e harpia (mesmo lote)
+- Branch: `fichas-orca-harpia`, já criada a partir da `main`, só neste computador. Use esta branch, não crie outra.
+- Etapa: pesquisa ainda não começou.
+- Já feito na branch: "domínio público" saiu das licenças aceitas em `docs/ficha.md`, por decisão do Arthur em 31/12/2026. Vai na PR deste lote.
+- A saber: a conservação no Brasil ainda não tem coluna no banco nem lugar no site. O pesquisador traz o dado; o dev, com o arquiteto se precisar, cria o caminho.
+- Próximo passo: `/trabalhar`.
+
+## Última entrega
+- Orca publicada no banco local (PR 2) e equipe atualizada (PR 3), em 31/12/2026.
+- Pendência: o banco `zoopedia_teste` ainda existe, para o Arthur apagar.

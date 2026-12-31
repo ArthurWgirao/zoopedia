@@ -27,5 +27,5 @@ Fontes que barram o acesso (visto na rodada da orca)
 - Erro 403: uma tentativa só. Troque de fonte e anote o endereço em fontes.md.
 
 Biomas do site: tundra, taiga, floresta tropical, savana, deserto, oceano aberto, recifes de coral, água doce.
-Licenças aceitas: CC0, domínio público, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA. Nunca ND.
+Licenças aceitas: CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA. Nunca ND.
 Status: rascunho, aguardando Arthur, conferido, publicado.
