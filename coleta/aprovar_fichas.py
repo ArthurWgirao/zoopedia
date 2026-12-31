@@ -1,4 +1,4 @@
-"""Mostra as fichas em rascunho e publica depois da confirmação do usuário."""
+"""Mostra as fichas ainda não publicadas e publica depois da confirmação."""
 import argparse
 
 from coleta.banco import conectar
@@ -7,7 +7,8 @@ from coleta.gerar_dados_site import montar_ficha, SQL_CAMPOS_FICHA
 SQL_TRAVAR = """
     SELECT f.especie_id
     FROM fichas f JOIN especies e ON e.id = f.especie_id
-    WHERE f.status = 'rascunho' AND e.nome_cientifico = %s
+    WHERE f.status IN ('rascunho', 'aguardando Arthur')
+      AND e.nome_cientifico = %s
     FOR UPDATE OF f
 """
 SQL_FICHA = f"""
@@ -58,7 +59,7 @@ def main():
             travada = conexao.execute(SQL_TRAVAR, (nome,)).fetchone()
             if travada is None:
                 raise SystemExit(
-                    f"{nome}: não há ficha em rascunho. Nenhuma foi publicada.")
+                    f"{nome}: não há ficha a aprovar. Nenhuma foi publicada.")
             ids.append(travada[0])
             linha = conexao.execute(SQL_FICHA, travada).fetchone()
 

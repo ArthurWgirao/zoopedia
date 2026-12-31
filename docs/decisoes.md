@@ -51,3 +51,13 @@ Registro das decisões de estrutura, da mais antiga para a mais nova. Cada uma d
 **Motivo:** Nenhum dado deve mudar, sumir ou ser publicado sem alguém ver.
 
 **Consequências:** "Insetívoro" inclui quem come outros invertebrados, como minhocas, porque a fonte não separa insetos. Uma categoria "não avaliado" verdadeira precisará de outra fonte.
+
+## 2026-12-31 — Equipe de agentes e status "aguardando Arthur"
+
+**Contexto:** As fichas passam a ser pesquisadas e conferidas por agentes. Os casos duvidosos precisam esperar a decisão do Arthur sem se confundir com os rascunhos.
+
+**Decisão:** A migração `005_status_aguardando_arthur.sql` acrescenta o status "aguardando Arthur" às fichas, sem exigir data de conferência. `aprovar_fichas.py` publica a partir de "rascunho" ou "aguardando Arthur", e `gravar_filtros.py` não altera ficha que espera decisão. O verificador-dados aprova os casos normais, e o Arthur decide os duvidosos.
+
+**Motivo:** É a menor mudança que separa o que ainda está em pesquisa do que depende do Arthur.
+
+**Consequências:** O banco já criado precisa receber a migração à mão. Para desfazer, volte essas fichas a "rascunho" e recrie as duas regras da tabela `fichas` como estavam na migração 001.
