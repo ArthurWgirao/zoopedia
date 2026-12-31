@@ -958,6 +958,10 @@ summary:focus-visible {
   border-top: 1px solid var(--linha);
 }
 
+.populacao summary:focus-visible {
+  outline-color: currentColor;
+}
+
 .populacao .ficha-campos {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 0 24px;
