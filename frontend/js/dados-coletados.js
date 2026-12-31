@@ -1,6 +1,6 @@
 const DADOS_COLETADOS = {
   "Alces alces": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-31",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
@@ -49,7 +49,36 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Os chifres largos do alce podem funcionar como uma antena parabólica, levando o som até as orelhas. Em um teste com chifres de verdade e uma orelha artificial, a pressão do som captado foi 19% maior com a orelha virada para o chifre do que para a frente.",
+        "fonte": {
+          "nome": "Bubenik e Bubenik, 2008 (European Journal of Wildlife Research)",
+          "url": "https://doi.org/10.1007/s10344-007-0165-4"
+        }
+      },
+      "habitos": {
+        "texto": "Costuma viver sozinho, fora da época de acasalamento. É mais ativo ao amanhecer e ao entardecer. No verão, também come plantas aquáticas, e nada bem: pode percorrer até 20 km na água.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Alces alces",
+          "url": "https://animaldiversity.org/accounts/Alces_alces/"
+        }
+      },
+      "peso": {
+        "texto": "Os machos pesam de 360 a 600 kg, e as fêmeas, de 270 a 400 kg. No Alasca vivem os maiores: um macho pode chegar a 771 kg.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Alces alces",
+          "url": "https://animaldiversity.org/accounts/Alces_alces/"
+        }
+      },
+      "tamanho": {
+        "texto": "Chega a 2,3 m de altura no ombro. Os machos medem de 2,4 a 3,1 m de comprimento, e as fêmeas, de 2,3 a 3 m. Só os machos têm chifres, que caem todo inverno. A maior abertura já registrada foi de 2,05 m de uma ponta à outra.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Alces alces",
+          "url": "https://animaldiversity.org/accounts/Alces_alces/"
+        }
+      }
+    }
   },
   "Balaenoptera musculus": {
     "conferidaEm": "2026-12-30",
@@ -123,7 +152,7 @@ const DADOS_COLETADOS = {
     }
   },
   "Bubo scandiacus": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-31",
     "conservacao": {
       "categoria": "VU",
       "ano": null,
@@ -172,7 +201,36 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "No inverno, algumas corujas das neves trocam a terra firme pelo mar congelado. Em um estudo no Canadá, uma delas passou, ao todo, 101 dias sobre o gelo. Os cientistas acham que elas caçam aves marinhas ali.",
+        "fonte": {
+          "nome": "Therrien et al., 2011 (Journal of Avian Biology)",
+          "url": "https://doi.org/10.1111/j.1600-048X.2011.05330.x"
+        }
+      },
+      "habitos": {
+        "texto": "Ao contrário da maioria das corujas, é ativa principalmente de dia. Costuma viver sozinha e defende um território. Muda de lugar conforme a quantidade de presas.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Nyctea scandiaca",
+          "url": "https://animaldiversity.org/accounts/Nyctea_scandiaca/"
+        }
+      },
+      "peso": {
+        "texto": "As fêmeas são maiores: pesam em média 2,3 kg, contra 1,8 kg dos machos.",
+        "fonte": {
+          "nome": "Hinterland Who's Who: Snowy Owl",
+          "url": "https://www.hww.ca/wildlife/birds/snowy-owl/"
+        }
+      },
+      "tamanho": {
+        "texto": "De asas abertas, chega a quase 1,5 m de uma ponta à outra. Em pé, tem quase meio metro de altura.",
+        "fonte": {
+          "nome": "Hinterland Who's Who: Snowy Owl",
+          "url": "https://www.hww.ca/wildlife/birds/snowy-owl/"
+        }
+      }
+    }
   },
   "Canis lupus": {
     "conferidaEm": "2026-12-30",
@@ -631,7 +689,7 @@ const DADOS_COLETADOS = {
     }
   },
   "Vulpes lagopus": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-31",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
@@ -680,10 +738,39 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Uma jovem raposa do ártico foi de Svalbard, na Noruega, ao Canadá andando sobre o gelo. Ela percorreu 3.506 km em 76 dias e chegou a fazer 155 km em um só dia.",
+        "fonte": {
+          "nome": "Fuglei e Tarroux, 2019 (Polar Research)",
+          "url": "https://doi.org/10.33265/polar.v38.3512"
+        }
+      },
+      "habitos": {
+        "texto": "Forma casais que costumam durar a vida toda e cria os filhotes em tocas, algumas usadas há séculos. Não hiberna: no verão, guarda comida sob pedras para usar depois. Em geral, a pelagem é branca no inverno e escurece no verão, mas em lugares menos frios pode ficar escura o ano todo.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Vulpes lagopus",
+          "url": "https://animaldiversity.org/accounts/Vulpes_lagopus/"
+        }
+      },
+      "peso": {
+        "texto": "Pesa de 2,5 a 9 kg.",
+        "fonte": {
+          "nome": "Hinterland Who's Who: Arctic Fox",
+          "url": "https://www.hww.ca/wildlife/mammals/arctic-fox/"
+        }
+      },
+      "tamanho": {
+        "texto": "Mede de 75 a 115 cm de comprimento, e cerca de um terço disso é cauda. É do tamanho de um gato doméstico grande.",
+        "fonte": {
+          "nome": "Hinterland Who's Who: Arctic Fox",
+          "url": "https://www.hww.ca/wildlife/mammals/arctic-fox/"
+        }
+      }
+    }
   },
   "Vulpes zerda": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2026-12-31",
     "conservacao": {
       "categoria": "LC",
       "ano": null,
@@ -722,6 +809,35 @@ const DADOS_COLETADOS = {
         }
       }
     ],
-    "textos": {}
+    "textos": {
+      "curiosidade": {
+        "texto": "Para aguentar o calor, o feneco ofega muito rápido: passa de 23 para até 690 respirações por minuto, mais de 11 por segundo.",
+        "fonte": {
+          "nome": "Smithsonian National Zoo: Fennec fox",
+          "url": "https://nationalzoo.si.edu/animals/fennec-fox"
+        }
+      },
+      "habitos": {
+        "texto": "Vive em grupos familiares de até 10 animais. Caça à noite e passa o dia em tocas que cava, quase sempre debaixo de arbustos. É tão adaptado ao deserto que consegue viver sem beber água.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Vulpes zerda",
+          "url": "https://animaldiversity.org/accounts/Vulpes_zerda/"
+        }
+      },
+      "peso": {
+        "texto": "Costuma pesar de 0,9 a 1,4 kg.",
+        "fonte": {
+          "nome": "Smithsonian National Zoo: Fennec fox",
+          "url": "https://nationalzoo.si.edu/animals/fennec-fox"
+        }
+      },
+      "tamanho": {
+        "texto": "É o menor dos canídeos, a família dos cães e raposas. O corpo mede de 36 a 41 cm, mais 18 a 30 cm de cauda. As orelhas podem chegar a 15 cm.",
+        "fonte": {
+          "nome": "Smithsonian National Zoo: Fennec fox",
+          "url": "https://nationalzoo.si.edu/animals/fennec-fox"
+        }
+      }
+    }
   }
 };
