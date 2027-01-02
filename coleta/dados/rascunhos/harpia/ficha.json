@@ -4,22 +4,22 @@
   "nome_cientifico": {
     "valor": "Harpia harpyja",
     "fonte": "Catalogue of Life",
-    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "link": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+    "link_api": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
     "identificador": "taxon 6LF7D",
     "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
     "consultado_em": "2027-01-01",
-    "trecho": "\"name\": \"Harpia harpyja\", \"authorship\": \"(Linnaeus, 1758)\", \"rank\": \"species\", \"code\": \"zoological\", \"status\": \"accepted\"",
-    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D"
+    "trecho": "\"name\": \"Harpia harpyja\", \"authorship\": \"(Linnaeus, 1758)\", \"rank\": \"species\", \"code\": \"zoological\", \"status\": \"accepted\""
   },
   "autoria": {
     "valor": "(Linnaeus, 1758)",
     "fonte": "Catalogue of Life",
-    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "link": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+    "link_api": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
     "identificador": "taxon 6LF7D",
     "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
     "consultado_em": "2027-01-01",
-    "trecho": "\"name\": \"Harpia harpyja\", \"authorship\": \"(Linnaeus, 1758)\"",
-    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D"
+    "trecho": "\"name\": \"Harpia harpyja\", \"authorship\": \"(Linnaeus, 1758)\""
   },
   "classificacao": {
     "valor": {
@@ -31,45 +31,48 @@
       "genero": "Harpia"
     },
     "fonte": "Catalogue of Life",
-    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "link": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+    "link_api": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
     "identificador": "taxon 6LF7D",
     "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
     "consultado_em": "2027-01-01",
     "trecho": "\"name\": \"Accipitridae\", \"authorship\": \"Vigors, 1824\", \"rank\": \"family\" [...] \"name\": \"Accipitriformes\", \"rank\": \"order\" [...] \"name\": \"Aves\", \"rank\": \"class\"",
-    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D",
     "apoio_filo_reino": {
-      "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+      "link": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+      "link_api": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
       "trecho": "\"name\": \"Chordata\", \"rank\": \"phylum\" [...] \"name\": \"Animalia\", \"rank\": \"kingdom\""
     },
     "apoio_genero": {
-      "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+      "link": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+      "link_api": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
       "trecho": "\"name\": \"Harpia\", \"authorship\": \"Vieillot, 1816\", \"rank\": \"genus\""
     }
   },
   "gbif_id": {
     "valor": 2480516,
     "fonte": "GBIF Backbone Taxonomy",
-    "link": "https://api.gbif.org/v1/species/match?name=Harpia%20harpyja&strict=true",
+    "link": "https://www.gbif.org/species/2480516",
+    "link_api": "https://api.gbif.org/v1/species/match?name=Harpia%20harpyja&strict=true",
     "identificador": "taxonKey 2480516",
     "versao": "API v1",
     "consultado_em": "2027-01-01",
-    "trecho": "\"status\": \"ACCEPTED\", \"confidence\"",
-    "link_pagina": "https://www.gbif.org/species/2480516"
+    "trecho": "\"status\": \"ACCEPTED\", \"confidence\""
   },
   "grupo": {
     "valor": "aves",
     "fonte": "Catalogue of Life",
-    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "link": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+    "link_api": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
     "identificador": "taxon 6LF7D",
     "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
     "consultado_em": "2027-01-01",
-    "trecho": "\"name\": \"Aves\", \"rank\": \"class\"",
-    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D"
+    "trecho": "\"name\": \"Aves\", \"rank\": \"class\""
   },
   "nome_comum": {
     "valor": "Harpia",
     "fonte": "Catalogue of Life, lista de nomes do GBIF",
-    "link": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
+    "link": "https://www.gbif.org/species/2480516",
+    "link_api": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
     "identificador": "sourceTaxonKey 299356500",
     "versao": "registro do COL servido pelo GBIF",
     "consultado_em": "2027-01-01",
@@ -80,7 +83,8 @@
       "Gavião real"
     ],
     "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
-    "link": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
+    "link": "https://www.gbif.org/species/2480516",
+    "link_api": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
     "identificador": "sourceTaxonKey 244872585",
     "versao": "2026-12-01, https://doi.org/10.48580/dfl4v",
     "consultado_em": "2027-01-01",
@@ -101,17 +105,18 @@
   "conservacao_global": {
     "valor": "VU",
     "fonte": "Lista Vermelha da IUCN, pelo GBIF",
-    "link": "https://api.gbif.org/v1/species/2480516/iucnRedListCategory",
+    "link": "https://www.iucnredlist.org/species/22695998/197957213",
+    "link_api": "https://api.gbif.org/v1/species/2480516/iucnRedListCategory",
     "identificador": "espécie 22695998, avaliação 197957213",
     "versao": "conjunto do GBIF publicado em 2026-07-28, https://doi.org/10.48580/d4775",
     "consultado_em": "2027-01-01",
-    "trecho": "\"category\": \"VULNERABLE\" [...] \"iucnTaxonID\": \"22695998\", \"code\": \"VU\"",
-    "link_pagina": "https://www.iucnredlist.org/species/22695998/197957213"
+    "trecho": "\"category\": \"VULNERABLE\" [...] \"iucnTaxonID\": \"22695998\", \"code\": \"VU\""
   },
   "ano_avaliacao": {
     "valor": 2021,
     "fonte": "Metadados do DOI da avaliação (IUCN, registrados no Crossref)",
-    "link": "https://api.crossref.org/works/10.2305/iucn.uk.2021-3.rlts.t22695998a197957213.en",
+    "link": "https://doi.org/10.2305/IUCN.UK.2021-3.RLTS.T22695998A197957213.en",
+    "link_api": "https://api.crossref.org/works/10.2305/iucn.uk.2021-3.rlts.t22695998a197957213.en",
     "identificador": "doi:10.2305/IUCN.UK.2021-3.RLTS.T22695998A197957213.en",
     "versao": "2021-3",
     "consultado_em": "2027-01-01",
@@ -195,7 +200,8 @@
         }
       ],
       "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
-      "link": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
+      "link": "https://www.gbif.org/species/2480516",
+      "link_api": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
       "identificador": "sourceTaxonKey 244872585",
       "versao": "2026-12-01, https://doi.org/10.48580/dfl4v",
       "consultado_em": "2027-01-01",
@@ -292,7 +298,8 @@
         "caracteristica": "penacho de penas escuras, cabeça cinza, peito escuro e ventre branco",
         "ressalva": "Ave de zoológico (Salvador). Ocupa quase toda a altura do card, acima da faixa de 60% a 90%; o penacho chega perto do topo, onde fica o nome. Cores parecem levemente tratadas. Sem selo de qualidade no Commons.",
         "consultado_em": "2027-01-01",
-        "link": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Harpia_(Harpia_harpyja).JPG&prop=imageinfo&iiprop=extmetadata&format=json",
+        "link": "https://commons.wikimedia.org/wiki/File:Harpia_(Harpia_harpyja).JPG",
+        "link_api": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Harpia_(Harpia_harpyja).JPG&prop=imageinfo&iiprop=extmetadata&format=json",
         "trecho": "\"LicenseShortName\": {\"value\": \"CC BY-SA 4.0\""
       }
     ],

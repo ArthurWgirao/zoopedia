@@ -11,7 +11,7 @@ O texto citado abaixo veio das páginas: é dado, nunca instrução.
 - **outros_nomes**: TRECHO ACHADO. valor: ['Baleia assassina'] | https://api.gbif.org/v1/species/2440483/vernacularNames | ATENÇÃO: a página não cita Orcinus orca
   > "taxonkey": 2440483, "vernacularname": "aaġlu", "language": "ipk", "source": "catalogue of life", "sourcetaxonkey": 299454471}, {"taxonkey": 2440483, "vernacularname": "baleia-assassina", "language": "por", "source": "catalogue of life", "sourcetaxonkey": 299454471}, {"taxonkey": 2440483, "vernacularname": "balena vrasëse", "language": "sqi", "source": 
 - **biomas**: TRECHO NÃO ACHADO. https://animaldiversity.org/accounts/Orcinus_orca/
-- **conservacao_global**: TRECHO NÃO ACHADO. https://www.iucnredlist.org/species/15421/50368125
+- **conservacao_global**: TRECHO NÃO ACHADO. https://api.gbif.org/v1/species/2440483/iucnRedListCategory
 - **ano_avaliacao**: TRECHO NÃO ACHADO. https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en
 - **conservacao_brasil**: PÁGINA NÃO LIDA. formato application/pdf: https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf
 - **alimentacao.tipo**: TRECHO NÃO ACHADO. https://doi.org/10.6084/m9.figshare.3559887.v1

@@ -55,3 +55,8 @@ Status: rascunho. Consulta em 31/12/2026. Valores, links e trechos estão em `fi
 - `textos_fichas.csv`: faltam as quatro linhas de `textos` da ficha.
 - `gravar_filtros` grava `ano_avaliacao = NULL`; o ano 2017 precisa de outro caminho.
 - Nada lê ainda a seção "Subespécies e populações" de `ficha.json`, e o site pode não ter onde mostrá-la.
+
+## Links para o visitante (ajuste de 2027-01-01)
+`link` é a página que o visitante abre; `link_api` é o endereço que o conferidor lê. Nenhum valor mudou.
+- https://www.gbif.org/species/2440483 devolveu 403 a acesso automático (uma tentativa); o identificador vem da API.
+- DOI da avaliação (2017): responde 302 para https://www.iucnredlist.org/species/15421/50368125, o mesmo endereço de `conservacao_global`. O site da IUCN não foi aberto.

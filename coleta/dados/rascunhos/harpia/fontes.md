@@ -56,3 +56,9 @@ Sem mudança (fonte reaberta, sustenta o que está no site): textos de curiosida
 - `textos_fichas.csv`: a linha de hábitos da harpia tem o texto antigo.
 - `filtros_primeiros_animais.csv`: a linha da harpia não tem `ano_avaliacao` (2021, VU, fonte: Crossref, acessada em 2027-01-01).
 - `frontend/js/dados-animais.js`: rever `cortada` da harpia.
+
+## Links para o visitante (ajuste de 2027-01-01)
+`link` é a página que o visitante abre; `link_api` é o endereço que o conferidor lê. Nenhum valor mudou.
+- Devolveram 403 a acesso automático (uma tentativa): https://www.catalogueoflife.org/data/taxon/6LF7D e https://www.gbif.org/species/2480516. A espécie dessas páginas não foi conferida por leitura; os identificadores vêm da API.
+- Página do Commons da foto: aberta (200), mesma espécie.
+- DOI da avaliação (2021): responde 302 para https://www.iucnredlist.org/species/22695998/197957213, o mesmo endereço de `conservacao_global`. O site da IUCN não foi aberto.
