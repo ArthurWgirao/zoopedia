@@ -81,3 +81,31 @@ COMMIT;
 ```
 
 Este SQL apaga os textos de populações do banco e não deve ficar em `database/migracoes/`, porque o Docker o rodaria ao criar um banco novo.
+
+## 2027-01-01 — Conservação no Brasil e importação da ficha com um comando
+
+**Contexto:** A categoria da IUCN vale para o mundo todo, e faltava a situação no Brasil. Além disso, cada ficha aprovada precisava ser passada à mão para três CSVs e para `dados-animais.js`, o que pede um desenvolvedor a cada animal.
+
+**Decisão:** A migração `007_conservacao_brasil_e_fotos.sql` cria a tabela `conservacao_brasil`, separada da IUCN, e completa `midias` com arquivo, versão da licença, corte e ponto focal. "Não consta" é uma situação própria, e não uma categoria: não entra no filtro nem na escala da IUCN. As siglas são as das Portarias MMA nº 1.704/2026 e GM/MMA nº 1.667/2026; "CR (PE)" é "criticamente em perigo (possivelmente extinta)".
+
+`importar_ficha.py` lê o `ficha.json`, valida, corta a foto, mostra o que é novo, o que mudou e o que some, e publica no banco e no site. Ele só publica a versão aprovada: o código da versão, calculado a partir do conteúdo, precisa estar no registro de aprovações. Espécie com `ficha.json` é pulada por `gravar_filtros.py`, `gravar_textos.py` e `gravar_populacoes.py`. No site, nome, bioma e foto que vêm do banco valem sobre os de `dados-animais.js`, e um animal que só está no banco também vira card. A biblioteca Pillow, gratuita, entra para cortar a foto.
+
+**Motivo:** O que é publicado passa a ser exatamente o que foi conferido, sem cópia à mão, e um animal novo não precisa de mudança no código.
+
+**Consequências:** Os animais passam do CSV para o `ficha.json` um a um, e os dois caminhos convivem até lá. Se o banco e o site estiverem diferentes, a importação para. Vídeo, tendência da população e outros países ainda não são importados. O banco já criado precisa receber a migração à mão:
+
+```bash
+docker compose exec -T banco sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/migracoes/007_conservacao_brasil_e_fotos.sql
+```
+
+Para desfazer, junto com a volta do código:
+
+```sql
+BEGIN;
+DROP TABLE conservacao_brasil;
+ALTER TABLE midias DROP COLUMN arquivo, DROP COLUMN licenca_versao,
+  DROP COLUMN cortada, DROP COLUMN posicao, DROP COLUMN posicao_ficha;
+COMMIT;
+```
+
+Este SQL apaga a conservação no Brasil e os dados de arquivo das fotos. Como o anterior, não deve ficar em `database/migracoes/`.
