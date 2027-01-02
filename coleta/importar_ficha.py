@@ -5,6 +5,7 @@ só publica depois do "sim". Para ver sem publicar, responda outra coisa.
 """
 import argparse
 import hashlib
+import json
 import re
 import shutil
 import tempfile
@@ -15,7 +16,7 @@ from PIL import Image, ImageOps
 
 from coleta import ficha_json, gerar_dados_site, gravar_especies
 from coleta.aprovar_fichas import (SQL_APROVAR, SQL_FICHA, descrever,
-                                   mostrar)
+                                   descrever_card, mostrar)
 from coleta.banco import conectar
 from coleta.fontes import garantir_fonte
 from coleta.gerar_dados_site import (PASTA_SITE, conteudo_do_site,
@@ -76,26 +77,37 @@ SQL_CONSERVACAO_BRASIL = """
 SQL_FOTO = """
     INSERT INTO midias
         (especie_id, tipo, url, pagina_url, autor, licenca, licenca_versao,
-         licenca_url, arquivo, cortada, posicao, posicao_ficha,
-         especie_confirmada, principal, fonte_id)
+         licenca_url, arquivo, cortada, redimensionada, posicao,
+         posicao_ficha, especie_confirmada, principal, fonte_id)
     VALUES
         (%(especie_id)s, 'foto', %(url)s, %(pagina_url)s, %(autor)s,
          %(licenca)s, %(licenca_versao)s, %(licenca_url)s, %(arquivo)s,
-         %(cortada)s, %(posicao)s, %(posicao_ficha)s, true, true,
-         %(fonte_id)s)
+         %(cortada)s, %(redimensionada)s, %(posicao)s, %(posicao_ficha)s,
+         true, true, %(fonte_id)s)
 """
+
+
+# Os cards de dados-animais.js são de antes de nome e bioma terem fonte.
+CARD_ESCRITO = {"nome": "card escrito à mão, sem fonte",
+                "url": "js/dados-animais.js"}
 
 
 def parar(motivo):
     raise SystemExit(f"{motivo}. Nada foi publicado.")
 
 
-def fotos_dos_cards_escritos():
-    """Nome científico -> foto de cada card de dados-animais.js."""
+def ler_cards_escritos():
+    """Nome científico -> card de dados-animais.js.
+
+    O arquivo é uma lista em JavaScript: com aspas nas chaves e sem a vírgula
+    final de cada bloco, vira JSON.
+    """
     texto = (PASTA_SITE / "js" / "dados-animais.js").read_text(
         encoding="utf-8")
-    return dict(re.findall(r'nomeCientifico: "([^"]+)".*?\burl: "([^"]+)"',
-                           texto, re.DOTALL))
+    lista = texto[texto.index("["):texto.rindex("]") + 1]
+    lista = re.sub(r"^(\s*)(\w+):", r'\1"\2":', lista, flags=re.MULTILINE)
+    lista = re.sub(r",(\s*[}\]])", r"\1", lista)
+    return {card["nomeCientifico"]: card for card in json.loads(lista)}
 
 
 def exigir_card(nome, dados):
@@ -136,6 +148,18 @@ def cortar_foto(origem, corte, destino):
         icc_profile=imagem.info.get("icc_profile"))
 
 
+def foi_reduzida(foto):
+    """Compara a foto inteira do site com o tamanho do original."""
+    largura, altura = foto["tamanho_original"]
+    with Image.open(PASTA_SITE / foto["arquivo"]) as imagem:
+        no_site = imagem.size
+    if abs(no_site[0] / no_site[1] / (largura / altura) - 1) > 0.01:
+        parar(f"{foto['arquivo']}: tem {no_site[0]} x {no_site[1]}, e o "
+              f"original, {largura} x {altura}. Com outra proporção, a foto "
+              "foi cortada, mas a ficha diz que não")
+    return no_site != (largura, altura)
+
+
 def preparar_foto(dados, pasta_temporaria):
     """Completa o nome do arquivo e devolve a foto cortada, se houver corte."""
     foto = dados["foto"]
@@ -144,6 +168,8 @@ def preparar_foto(dados, pasta_temporaria):
     if foto["corte"] is None:
         if not (PASTA_SITE / foto["arquivo"]).exists():
             parar(f"{foto['arquivo']}: não está no site")
+        # As fotos cortadas que já estão no site foram todas reduzidas.
+        foto["redimensionada"] = foto["cortada"] or foi_reduzida(foto)
         return None
 
     if dados["nome_comum"] is None:
@@ -151,6 +177,9 @@ def preparar_foto(dados, pasta_temporaria):
     foto["arquivo"] = nome_do_arquivo(dados["nome_comum"]["valor"])
     cortada = pasta_temporaria / Path(foto["arquivo"]).name
     cortar_foto(foto["origem"], foto["corte"], cortada)
+    foto["redimensionada"] = (
+        foto["corte"]["largura"] > ficha_json.LARGURA_FOTO
+        and foto["corte"]["altura"] > ficha_json.ALTURA_FOTO)
     return cortada
 
 
@@ -158,7 +187,8 @@ def conferir_dono_da_foto(conexao, nome, foto, escritos):
     """Dois animais com o mesmo arquivo trocariam a foto um do outro."""
     if foto is None:
         return
-    donos = {dono for dono, url in escritos.items() if url == foto["arquivo"]}
+    donos = {dono for dono, card in escritos.items()
+             if card["foto"]["url"] == foto["arquivo"]}
     donos |= {linha[0] for linha in conexao.execute(
         SQL_DONOS_DA_FOTO, (foto["arquivo"],))}
     if donos - {nome}:
@@ -242,8 +272,8 @@ def gravar_dados_da_especie(conexao, especie_id, dados):
         conexao.execute(SQL_FOTO, {
             **{chave: foto[chave] for chave in (
                 "url", "pagina_url", "autor", "licenca", "licenca_versao",
-                "licenca_url", "arquivo", "cortada", "posicao",
-                "posicao_ficha")},
+                "licenca_url", "arquivo", "cortada",
+                "redimensionada", "posicao", "posicao_ficha")},
             "especie_id": especie_id,
             "fonte_id": id_da_fonte(conexao, foto)})
 
@@ -281,6 +311,16 @@ def ler_valores(conexao, especie_id):
             SQL_FOTO_ORIGINAL, (especie_id,)):
         valores["foto original"] = (original, {"nome": nome, "url": url})
     return valores
+
+
+def juntar_card_escrito(antes, depois, card):
+    """Onde o banco não tem o dado, o que está no ar é o card escrito."""
+    if card is None:
+        return
+    fontes = {"nome": CARD_ESCRITO, "bioma": CARD_ESCRITO}
+    for assunto, valor, fonte in descrever_card({**card, "fontes": fontes}):
+        antes.setdefault(assunto, (valor, fonte))
+        depois.setdefault(assunto, (valor, fonte))
 
 
 def comparar(antes, depois):
@@ -399,6 +439,7 @@ def publicar(conexao, pasta, ficha, dados, cortada, escritos, remover):
         parar("A importação mudaria outra espécie")
 
     mostrar_ficha(ficha, dados, codigo, criada, depois)
+    juntar_card_escrito(antes, depois, escritos.get(nome))
     juntar_ordem(antes, depois, ficha_antes or {}, ficha_depois)
     juntar_arquivo_da_foto(antes, depois, dados["foto"], cortada)
     mudancas = comparar(antes, depois)
@@ -429,7 +470,7 @@ def importar(pasta, remover=False):
     ficha = ficha_json.ler_json(pasta / "ficha.json")
     dados = ficha_json.montar_dados(ficha, pasta)
     nome = dados["nome_cientifico"]["valor"]
-    escritos = fotos_dos_cards_escritos()
+    escritos = ler_cards_escritos()
     if nome not in escritos:
         exigir_card(nome, dados)
 
@@ -440,9 +481,16 @@ def importar(pasta, remover=False):
                             remover)
         if site is None:
             return
-        if cortada:
-            shutil.move(cortada, PASTA_SITE / dados["foto"]["arquivo"])
-        escrever_site(site)
+        try:
+            if cortada:
+                shutil.move(cortada, PASTA_SITE / dados["foto"]["arquivo"])
+            escrever_site(site)
+        except OSError as erro:
+            raise SystemExit(
+                f"{nome}: a ficha já está no banco, mas os arquivos do site "
+                f"não foram todos gravados ({erro}). Resolva a causa, rode "
+                "coleta.gerar_dados_site e importe este animal de novo, para "
+                "a foto ir para o lugar.")
 
     print(f"{nome}: publicada no banco e em "
           f"{gerar_dados_site.ARQUIVO_SITE.name}.")

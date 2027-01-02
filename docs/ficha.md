@@ -34,7 +34,7 @@ Status: rascunho, aguardando Arthur, conferido, publicado.
 
 Um arquivo por animal, em `coleta/dados/rascunhos/<animal>/ficha.json`. É dele que o `importar_ficha` tira tudo o que vai para o banco e o site. Espécie com `ficha.json` deixa de receber dados dos CSVs.
 
-Cada campo é um bloco com `valor`, `fonte`, `link`, `consultado_em` (como 2026-12-31) e `trecho`. Podem vir também `identificador`, `versao`, `observacao` e `fonte_tipo` (`api`, `artigo`, `livro` ou `site_institucional`). Sem `fonte_tipo`, vale `api`; na dieta, `artigo`; no bioma e na lista do Brasil, `site_institucional`. Campo sem dado fica `null`.
+Cada campo é um bloco com `valor`, `fonte`, `link`, `consultado_em` (como 2026-12-31) e `trecho`. O `link` é a página que o visitante abre no site; o endereço de uma API, que mostra só dados, é recusado ali e vai em `link_api`, opcional. Podem vir também `identificador`, `versao`, `observacao` e `fonte_tipo` (`api`, `artigo`, `livro` ou `site_institucional`). Sem `fonte_tipo`, vale `api`; na dieta, `artigo`; no bioma e na lista do Brasil, `site_institucional`. Campo sem dado fica `null`.
 
 | Chave | Valor |
 |---|---|
@@ -53,7 +53,7 @@ Cada campo é um bloco com `valor`, `fonte`, `link`, `consultado_em` (como 2026-
 | `foto` | Veja abaixo |
 | `video`, `tendencia_populacao` | `null`: ainda não são importados |
 
-A foto tem `candidatas`, e `recomendada` diz o `arquivo` da escolhida. A candidata escolhida precisa de `arquivo`, `fonte`, `pagina`, `url_arquivo`, `autor`, `licenca` (com a versão, como `CC BY-NC 4.0`), `licenca_url`, `cortada` e `consultado_em`. Além disso, a foto traz um destes dois:
+A foto tem `candidatas`, e `recomendada` diz o `arquivo` da escolhida. A candidata escolhida precisa de `arquivo`, `fonte`, `pagina`, `url_arquivo`, `autor`, `licenca` (com a versão, como `CC BY-NC 4.0`), `licenca_url`, `cortada` e `consultado_em`. Se `cortada` for `false`, precisa também de `largura` e `altura` do original: é por elas que o site diz se a foto foi redimensionada. Além disso, a foto traz um destes dois:
 
 ```
 "corte": {"esquerda": 0, "topo": 0, "largura": 1200, "altura": 1600}    foto nova, em pixels do original

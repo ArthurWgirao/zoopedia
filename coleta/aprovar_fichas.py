@@ -49,11 +49,12 @@ def descrever_card(card):
         yield "bioma", card["bioma"], card["fontes"]["bioma"]
     if "foto" in card:
         foto = card["foto"]
-        cortada = "cortada" if foto["cortada"] else "sem corte"
+        alteracoes = " e ".join(
+            chave for chave in ("cortada", "redimensionada") if foto[chave])
         yield ("foto",
                f"{foto['url']}, de {foto['autor']}, {foto['licenca']} "
-               f"({foto['licencaUrl']}), {cortada}, posição {foto['posicao']} "
-               f"no card e {foto['posicaoFicha']} na ficha",
+               f"({foto['licencaUrl']}), {alteracoes or 'sem alteração'}, "
+               f"posição {foto['posicao']} no card e {foto['posicaoFicha']} na ficha",
                {"nome": "página da foto", "url": foto["paginaUrl"]})
 
 

@@ -44,6 +44,7 @@ def animal_novo():
                     "https://creativecommons.org/licenses/by-nc/4.0/",
                 "paginaUrl": "https://example.org/pagina-da-foto",
                 "cortada": True,
+                "redimensionada": True,
             },
             "fontes": {"nome": FONTE, "bioma": FONTE},
         },
@@ -186,6 +187,24 @@ class Telas(unittest.TestCase):
                       "conservação)"))
         self.fechar(pagina)
         self.assertEqual(self.erros, [])
+
+    def test_credito_diz_o_que_mudou_na_foto(self):
+        casos = (((True, True), ", cortada e redimensionada"),
+                 ((False, True), ", redimensionada"),
+                 ((True, False), ", cortada"), ((False, False), ""))
+        for (cortada, redimensionada), fim in casos:
+            with self.subTest(fim=fim):
+                dados = ler_site(DADOS_DO_SITE)
+                card = animal_novo()["card"]
+                card["foto"] |= {"url": "img/animais/harpia.jpg",
+                                 "cortada": cortada,
+                                 "redimensionada": redimensionada}
+                dados["Harpia harpyja"]["card"] = card
+                self.gravar(dados)
+                ficha = self.abrir_ficha(self.abrir_site(), "Animal Teste")
+                self.assertEqual(
+                    ficha.locator(".ficha-credito-foto").inner_text(),
+                    "Foto: Autor de Teste, CC BY-NC 4.0" + fim)
 
     def test_sem_nome_bioma_ou_foto_nao_vira_card(self):
         for parte in ("nome", "bioma", "foto"):

@@ -8,6 +8,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from coleta.paises import PAISES_CONFERIDOS
 
@@ -101,6 +102,16 @@ def ler_link(onde, valor, inicio=("https://", "http://")):
     return valor
 
 
+def ler_pagina(onde, valor):
+    """O link da fonte abre para o visitante; o da API vai em link_api."""
+    partes = urlsplit(ler_link(onde, valor))
+    if partes.netloc.startswith("api.") or re.search(
+            r"/api(\.php)?(/|$)", partes.path):
+        recusar(f"{onde}: {valor} é de uma API. Use a página que o visitante "
+                "abre e deixe a API em link_api")
+    return valor
+
+
 def ler_fonte(onde, bloco, tipo="api"):
     """O tipo informado vale quando a ficha não traz fonte_tipo."""
     try:
@@ -109,7 +120,7 @@ def ler_fonte(onde, bloco, tipo="api"):
         recusar(f"{onde}: consultado_em deve ser uma data como 2026-12-31")
     return {
         "nome": ler_texto(f"{onde}, fonte", bloco.get("fonte")),
-        "url": ler_link(f"{onde}, link", bloco.get("link")),
+        "url": ler_pagina(f"{onde}, link", bloco.get("link")),
         "tipo": escolher(f"{onde}, fonte_tipo",
                          bloco.get("fonte_tipo", tipo), TIPOS_DE_FONTE),
         "acessada_em": acessada_em,
@@ -339,6 +350,14 @@ def ler_posicao(foto, chave):
     return posicao
 
 
+def ler_tamanho_original(candidata):
+    """Serve para saber se a foto inteira do site foi reduzida."""
+    tamanho = candidata.get("largura"), candidata.get("altura")
+    if any(type(lado) is not int or lado <= 0 for lado in tamanho):
+        recusar("foto: faltam largura e altura do original, em pixels")
+    return tamanho
+
+
 def ler_foto(ficha, pasta):
     """A foto nova traz corte e ainda não tem arquivo no site."""
     foto = ficha.get("foto")
@@ -371,6 +390,8 @@ def ler_foto(ficha, pasta):
         "origem": origem,
         "corte": corte,
         "cortada": cortada,
+        "tamanho_original": (None if cortada
+                             else ler_tamanho_original(candidata)),
         "url": ler_link("foto, url_arquivo", candidata.get("url_arquivo"),
                         "https://"),
         "pagina_url": ler_link("foto, pagina", candidata.get("pagina"),

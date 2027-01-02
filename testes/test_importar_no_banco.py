@@ -119,6 +119,7 @@ class Importacao(unittest.TestCase):
                          ("Animal Teste", "mamiferos", "savana"))
         self.assertEqual(card["foto"]["licenca"], "CC BY-NC 4.0")
         self.assertTrue(card["foto"]["cortada"])
+        self.assertTrue(card["foto"]["redimensionada"])
         with Image.open(self.site / card["foto"]["url"]) as foto:
             self.assertEqual(foto.size, (1200, 1600))
 

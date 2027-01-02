@@ -14,6 +14,7 @@ ALTER TABLE midias
   ADD COLUMN licenca_versao text
     CHECK (licenca_versao ~ '^[0-9]\.[0-9]$'),
   ADD COLUMN cortada boolean NOT NULL DEFAULT false,
+  ADD COLUMN redimensionada boolean NOT NULL DEFAULT false,
   ADD COLUMN posicao text NOT NULL DEFAULT '50% 50%',
   ADD COLUMN posicao_ficha text NOT NULL DEFAULT '50% 50%';
 

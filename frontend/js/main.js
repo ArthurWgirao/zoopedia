@@ -594,6 +594,11 @@ function formatarData(iso) {
   return iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR") : "";
 }
 
+function descreverAlteracoes({ cortada, redimensionada }) {
+  const alteracoes = [cortada && "cortada", redimensionada && "redimensionada"].filter(Boolean);
+  return alteracoes.length ? `, ${alteracoes.join(" e ")}` : "";
+}
+
 function mostrarCredito(seletor, tipo, midia) {
   const linha = ficha.querySelector(seletor);
   linha.hidden = !midiaValida(midia);
@@ -604,7 +609,7 @@ function mostrarCredito(seletor, tipo, midia) {
     criarLink(midia.autor, midia.paginaUrl),
     ", ",
     criarLink(midia.licenca, midia.licencaUrl),
-    midia.cortada ? ", cortada e redimensionada" : ""
+    descreverAlteracoes(midia)
   );
 }
 

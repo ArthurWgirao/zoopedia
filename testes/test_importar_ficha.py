@@ -94,6 +94,19 @@ class Validacao(ComPasta):
         self.ficha["biomas"]["link"] = "javascript:alert(1)"
         self.recusa("link")
 
+    def test_link_da_fonte_nao_e_de_api(self):
+        for link in ("https://api.gbif.org/v1/species/1",
+                     "https://api.crossref.org/works/10.1/x",
+                     "https://commons.wikimedia.org/w/api.php?action=query",
+                     "https://example.org/api/v1/x"):
+            with self.subTest(link=link):
+                self.ficha["biomas"]["link"] = link
+                self.recusa("link_api")
+        self.ficha["biomas"] |= {"link": "https://example.org/apiario",
+                                 "link_api": "https://api.gbif.org/v1/x"}
+        self.assertEqual(self.montar()["biomas"]["fonte"]["url"],
+                         "https://example.org/apiario")
+
     def test_data_invalida(self):
         self.ficha["biomas"]["consultado_em"] = "31/12/2026"
         self.recusa("data")
@@ -187,6 +200,8 @@ class Validacao(ComPasta):
         foto = self.montar()["foto"]
         self.assertEqual((foto["posicao"], foto["posicao_ficha"]),
                          ("50% 50%", "50% 50%"))
+        del self.ficha["foto"]["candidatas"][0]["largura"]
+        self.recusa("largura e altura")
         del self.ficha["foto"]["arquivo_no_site"]
         self.recusa("só um deles")
 
@@ -302,7 +317,33 @@ class Foto(ComPasta):
         self.assertEqual(dados["foto"]["arquivo"],
                          "img/animais/animal-teste.jpg")
         self.assertTrue(dados["foto"]["cortada"])
+        self.assertTrue(dados["foto"]["redimensionada"])
         self.assertEqual(list((self.site / "img/animais").iterdir()), [])
+
+    def test_corte_no_tamanho_final_nao_e_redimensionado(self):
+        criar_foto(self.pasta / "teste.jpg")
+        self.ficha["foto"]["corte"] |= {"largura": 1200, "altura": 1600}
+        self.assertFalse(self.preparar()[0]["foto"]["redimensionada"])
+
+    def usar_foto_do_site(self, original, cortada=False):
+        criar_foto(self.site / "img/animais/teste.jpg", (1200, 1600))
+        foto = self.ficha["foto"]
+        foto.pop("corte", None)
+        foto["arquivo_no_site"] = "img/animais/teste.jpg"
+        foto["candidatas"][0] |= {"largura": original[0],
+                                  "altura": original[1], "cortada": cortada}
+        foto = self.preparar()[0]["foto"]
+        return foto["cortada"], foto["redimensionada"]
+
+    def test_foto_inteira_reduzida_e_redimensionada_sem_ser_cortada(self):
+        self.assertEqual(self.usar_foto_do_site((3456, 4608)), (False, True))
+        self.assertEqual(self.usar_foto_do_site((1200, 1600)), (False, False))
+        self.assertEqual(self.usar_foto_do_site((2048, 1638), True),
+                         (True, True))
+
+    def test_foto_com_outra_proporcao_nao_pode_ser_inteira(self):
+        with self.assertRaisesRegex(SystemExit, "foi cortada"):
+            self.usar_foto_do_site((2048, 1638))
 
     def test_orientacao_da_camera_vem_antes_do_corte(self):
         girada = Image.Exif()
@@ -327,13 +368,30 @@ class Foto(ComPasta):
         with self.assertRaisesRegex(SystemExit, "não está no site"):
             self.preparar()
 
-    def test_acha_a_foto_de_cada_card_escrito(self):
+    def test_le_todos_os_cards_escritos(self):
         self.trocar(importar_ficha, "PASTA_SITE", RAIZ / "frontend")
         cards = (RAIZ / "frontend" / "js" / "dados-animais.js").read_text(
             encoding="utf-8")
-        fotos = importar_ficha.fotos_dos_cards_escritos()
-        self.assertEqual(len(fotos), cards.count("nomeCientifico:"))
-        self.assertEqual(fotos["Orcinus orca"], "img/animais/orca.jpg")
+        lidos = importar_ficha.ler_cards_escritos()
+        self.assertEqual(len(lidos), cards.count("nomeCientifico:"))
+        self.assertEqual(lidos["Orcinus orca"]["nome"], "Orca")
+        self.assertEqual(lidos["Orcinus orca"]["foto"]["url"],
+                         "img/animais/orca.jpg")
+
+    def test_falha_depois_do_banco_diz_como_recuperar(self):
+        criar_foto(self.pasta / "teste.jpg")
+        salvar_ficha(self.pasta, self.ficha)
+        self.trocar(importar_ficha, "ler_cards_escritos", dict)
+        self.trocar(importar_ficha, "conectar", mock.MagicMock())
+        self.trocar(importar_ficha, "publicar", mock.Mock(return_value={}))
+        self.trocar(importar_ficha.shutil, "move",
+                    mock.Mock(side_effect=OSError("disco cheio")))
+        escrever = mock.Mock()
+        self.trocar(importar_ficha, "escrever_site", escrever)
+        with self.assertRaisesRegex(
+                SystemExit, "já está no banco.*disco cheio.*gerar_dados_site"):
+            importar_ficha.importar(self.pasta)
+        escrever.assert_not_called()
 
 
 class Mudancas(unittest.TestCase):
@@ -353,6 +411,37 @@ class Mudancas(unittest.TestCase):
                          "MUDOU    peso", "de:   10 kg", "para: 20 kg",
                          "REMOVIDO bioma: taiga"):
             self.assertIn(esperado, tela.getvalue())
+
+    def card(self, nome, **foto):
+        return {"nome": nome, "bioma": "savana", "foto": {
+            "url": "img/animais/teste.jpg", "posicao": "50% 50%",
+            "posicaoFicha": "50% 50%", "autor": "Autor de Teste",
+            "licenca": "CC BY 4.0", "licencaUrl": "https://example.org/l",
+            "paginaUrl": "https://example.org/p", "cortada": True,
+            "redimensionada": True, **foto}}
+
+    def test_primeira_importacao_compara_com_o_card_no_ar(self):
+        novo = self.card("Animal Teste", autor="Outro Autor", cortada=False)
+        novo["fontes"] = {"nome": self.FONTE, "bioma": self.FONTE}
+        antes = {}
+        depois = {assunto: (valor, fonte) for assunto, valor, fonte
+                  in importar_ficha.descrever_card(novo)}
+        importar_ficha.juntar_card_escrito(
+            antes, depois, self.card("Nome no Ar"))
+        mudancas = importar_ficha.comparar(antes, depois)
+        self.assertEqual(mudancas, ([], ["nome comum", "bioma", "foto"], []))
+        with contextlib.redirect_stdout(io.StringIO()) as tela:
+            importar_ficha.mostrar_mudancas(antes, depois, mudancas)
+        for esperado in ("de:   Nome no Ar", "para: Animal Teste",
+                         "de Autor de Teste", "de Outro Autor",
+                         "cortada e redimensionada"):
+            self.assertIn(esperado, tela.getvalue())
+
+    def test_card_no_ar_que_a_ficha_nao_traz_continua(self):
+        antes, depois = {}, {}
+        importar_ficha.juntar_card_escrito(antes, depois, self.card("Teste"))
+        self.assertEqual(importar_ficha.comparar(antes, depois),
+                         ([], [], []))
 
     def test_troca_so_da_fonte_tambem_e_mudanca(self):
         outra = {"nome": "Outra fonte", "url": "https://example.org/"}

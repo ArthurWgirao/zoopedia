@@ -104,7 +104,8 @@ Para desfazer, junto com a volta do código:
 BEGIN;
 DROP TABLE conservacao_brasil;
 ALTER TABLE midias DROP COLUMN arquivo, DROP COLUMN licenca_versao,
-  DROP COLUMN cortada, DROP COLUMN posicao, DROP COLUMN posicao_ficha;
+  DROP COLUMN cortada, DROP COLUMN redimensionada, DROP COLUMN posicao,
+  DROP COLUMN posicao_ficha;
 COMMIT;
 ```
 

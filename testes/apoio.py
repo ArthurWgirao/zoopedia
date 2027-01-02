@@ -65,6 +65,8 @@ def ficha_de_teste():
                 "licenca_url":
                     "https://creativecommons.org/licenses/by-nc/4.0/",
                 "cortada": False,
+                "largura": 1500,
+                "altura": 1800,
                 "consultado_em": "2026-12-31",
             }],
         },
