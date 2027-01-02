@@ -21,15 +21,31 @@ const NOMES_BIOMAS = {
 const COM_EXEMPLOS = new URLSearchParams(window.location.search).has("exemplos");
 const ANIMAIS = [
   ...ANIMAIS_REAIS.map(juntarColeta),
+  ...animaisSoDoBanco().map(juntarColeta),
   ...(COM_EXEMPLOS ? ANIMAIS_EXEMPLO : []),
 ];
+
+function animaisSoDoBanco() {
+  const escritos = new Set(ANIMAIS_REAIS.map((animal) => animal.nomeCientifico));
+  return Object.entries(DADOS_COLETADOS)
+    .filter(([nomeCientifico, { card }]) =>
+      !escritos.has(nomeCientifico) && card?.nome && card.bioma && card.foto
+    )
+    .map(([nomeCientifico, { card }]) => ({ id: card.id, nomeCientifico }));
+}
 
 function juntarColeta(animal) {
   const coleta = DADOS_COLETADOS[animal.nomeCientifico];
   if (!coleta) return animal;
 
-  const { conferidaEm, textos, ...dados } = coleta;
-  return { ...animal, ...dados, ficha: { ...animal.ficha, ...textos, conferidaEm } };
+  const { conferidaEm, textos, card, ...dados } = coleta;
+  return {
+    ...animal,
+    ...dados,
+    ...card,
+    id: animal.id,
+    ficha: { ...animal.ficha, ...textos, conferidaEm },
+  };
 }
 
 const grade = document.querySelector(".grade");
@@ -341,6 +357,8 @@ const CAMPOS_POPULACAO = {
 };
 
 const ORDEM_FONTES = [
+  "nome comum",
+  "bioma",
   "curiosidade",
   "hábitos",
   "onde vive",
@@ -349,10 +367,22 @@ const ORDEM_FONTES = [
   "peso",
   "conservação",
   "ano da avaliação",
+  "conservação no Brasil",
   "subespécies e populações",
 ];
 
 const ESCALA_IUCN = ["LC", "NT", "VU", "EN", "CR"];
+
+const SITUACOES_BRASIL = {
+  "nao_consta": "Não consta na lista oficial de espécies ameaçadas",
+  "VU": "Vulnerável",
+  "EN": "Em perigo",
+  "CR": "Criticamente em perigo",
+  "CR (PE)": "Criticamente em perigo (possivelmente extinta)",
+  "EW": "Extinta na natureza",
+  "EX": "Extinta",
+  "RE": "Regionalmente extinta",
+};
 
 const ficha = document.querySelector(".ficha");
 const fichaVideo = ficha.querySelector("video");
@@ -401,6 +431,14 @@ function descreverDieta(dieta) {
   return `${nome}: cerca de ${animal}% de origem animal e ${vegetal}% vegetal`;
 }
 
+function descreverConservacaoBrasil({ situacao, lista, ano }) {
+  return [
+    SITUACOES_BRASIL[situacao],
+    criarElemento("span", "detalhe", `Lista de ${ano}: ${lista}`),
+    situacao === "nao_consta" && criarElemento("span", "detalhe", "Não é o mesmo que pouco preocupante"),
+  ];
+}
+
 function preencherDados(animal) {
   const conferida = Boolean(animal.ficha?.conferidaEm);
   const dados = conferida ? animal.ficha : {};
@@ -439,7 +477,7 @@ function preencherDados(animal) {
   const ano = status?.fonteAno?.nome ? status.ano : null;
   const conservacao = [
     nomeDaOpcao("conservacao", status?.categoria),
-    ano && criarElemento("span", "ano-avaliacao", `Avaliação de ${ano}`),
+    ano && criarElemento("span", "detalhe", `Avaliação de ${ano}`),
   ];
   if (preencherCampo("conservacao", conservacao)) fontes.push(["conservação", status.fonte]);
   if (ano) fontes.push(["ano da avaliação", status.fonteAno]);
@@ -450,12 +488,22 @@ function preencherDados(animal) {
     ...ESCALA_IUCN.map((nivel) => criarElemento("span", nivel === status?.categoria ? "atual" : ""))
   );
 
+  const brasil = conferida && temFonte(animal.conservacaoBrasil) ? animal.conservacaoBrasil : null;
+  if (preencherCampo("conservacao-brasil", brasil && descreverConservacaoBrasil(brasil))) {
+    fontes.push(["conservação no Brasil", brasil.fonte]);
+  }
+
   for (const fonte of preencherPopulacoes(conferida ? animal.populacoes : null)) {
     fontes.push(["subespécies e populações", fonte]);
   }
 
   ficha.querySelector(".ficha-em-preparo").hidden = fontes.length > 0;
   ficha.querySelector(".ficha-dados").hidden = fontes.length === 0;
+
+  if (conferida) {
+    if (animal.fontes?.nome) fontes.push(["nome comum", animal.fontes.nome]);
+    if (animal.fontes?.bioma) fontes.push(["bioma", animal.fontes.bioma]);
+  }
   mostrarFontes(fontes, dados.conferidaEm);
 }
 
