@@ -11,7 +11,7 @@ A equipe faz de cima para baixo, uma por vez. O Arthur acrescenta e muda a ordem
 
 - [ ] Fichas: na orca, preencher só a conservação no Brasil pela lista oficial de 2026 (docs/ficha.md). Vai no mesmo lote da harpia. Não refaça o resto da ficha.
 - [ ] Fichas: conferir a harpia, que já está no site. Aproveite os dados existentes, procure fonte para bioma e nome comum e complete o ano da avaliação da IUCN. Campo sem fonte fica vazio.
-- [ ] Código: criar um teste automático que confira, para cada animal do site, se a ficha abre sem erro e se a foto aparece com autor e licença. O teste só aponta problemas. O que ele achar vira tarefa nova nesta fila.
+- [ ] (código pronto e aprovado pelo revisor em 01/01/2027, b0d5fcb; falta o qa e a PR, junto com a orca e a harpia) Código: criar um teste automático que confira, para cada animal do site, se a ficha abre sem erro e se a foto aparece com autor e licença. O teste só aponta problemas. O que ele achar vira tarefa nova nesta fila.
 - [x] (feita em 30/12/2026, commit e5b0286: alce, coruja das neves, feneco e raposa do ártico) Fichas: corrigir a data de conferência dos 4 animais que ficaram com 31/12/2026. O certo é 30/12/2026. Confira no histórico quais são e se já não foi corrigida. Não mude mais nada neles.
 
 ## Depois do aquecimento
