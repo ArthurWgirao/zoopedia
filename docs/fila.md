@@ -25,3 +25,5 @@ Problemas em código antigo que o revisor encontrar entram aqui, depois das tare
 - [ ] Código: na coleta, cinco nomes do Mammal Diversity Database não têm código de país (`coleta/paises.py`), e a espécie que tiver um deles para com "país sem código". Correção: Andaman and Nicobar Islands para IN, Ascension para SH, Prince Edward Islands para ZA, Faroe para FO, e ignorar Domesticated.
 - [ ] Código: na ficha em telas de 390 px, ao rolar, o × fixo pode ficar por cima da seta de um grupo, e o toque ali fecha a ficha. Reservar espaço à direita das linhas dos grupos. (Achado do design.)
 - [ ] Código: em `coleta/gravar_filtros.py`, validar nome, link e data da fonte do ano da avaliação, com mensagem clara. Fazer antes de preencher o ano da harpia.
+- [ ] Código: as fotos dos cards carregam todas de uma vez, em 1200 x 1600 (`frontend/js/main.js`). Usar `loading="lazy"` e uma versão menor para o card, antes de o catálogo crescer.
+- [ ] Código: `coleta/gerar_dados_site.py` faz várias consultas por espécie, em laço. Trocar por consultas em conjunto, antes de o catálogo crescer.
