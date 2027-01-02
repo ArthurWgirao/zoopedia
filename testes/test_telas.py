@@ -5,14 +5,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from playwright.sync_api import Error as ErroDoNavegador
 from playwright.sync_api import sync_playwright
 
+from coleta.ficha_json import ler_licenca
 from testes.apoio import (LISTA_1704, NOME, RAIZ, copiar_site, criar_foto,
                           ler_site)
 
 FONTE = {"nome": "Fonte de teste", "url": "https://example.org/fonte"}
 DADOS_DO_SITE = RAIZ / "frontend" / "js" / "dados-coletados.js"
 TELAS = ({"width": 1280, "height": 900}, {"width": 390, "height": 844})
+FOTO_CARREGA = """async (caixa) => {
+  const foto = caixa.querySelector("img");
+  if (!foto) return false;
+  return foto.decode().then(() => foto.naturalWidth > 0, () => false);
+}"""
 
 
 def brasil(situacao):
@@ -77,9 +84,12 @@ class Telas(unittest.TestCase):
         contexto = self.navegador.new_context(
             viewport=tela, reduced_motion="reduce")
         self.addCleanup(contexto.close)
+        contexto.set_default_timeout(5000)
+        contexto.route(re.compile("^https?:"), lambda pedido: pedido.abort())
         pagina = contexto.new_page()
         pagina.on("pageerror", lambda erro: self.erros.append(str(erro)))
-        pagina.on("console", lambda aviso: self.erros.append(aviso.text)
+        pagina.on("console", lambda aviso: self.erros.append(
+            f"{aviso.text} ({aviso.location['url']})")
                   if aviso.type == "error" else None)
         pagina.goto((self.site / "index.html").as_uri())
         return pagina
@@ -93,25 +103,137 @@ class Telas(unittest.TestCase):
         pagina.keyboard.press("Escape")
         pagina.wait_for_function("!document.querySelector('.ficha').open")
 
-    def test_todas_as_fichas_abrem_e_fecham(self):
+    def conferir_credito(self, ficha):
+        credito = ficha.locator(".ficha-credito-foto")
+        if credito.is_hidden():
+            return ["o crédito da foto não aparece: falta autor, link ou "
+                    "licença aceita"]
+        links = credito.locator("a").evaluate_all(
+            "links => links.map(link => [link.textContent, link.href])")
+        if len(links) != 2:
+            return ["o crédito não tem os links do autor e da licença: "
+                    + credito.inner_text()]
+
+        problemas = []
+        (autor, pagina_da_foto), (licenca, licenca_url) = links
+        if not autor.strip():
+            problemas.append("o crédito não tem autor")
+        if not re.match(r"https://(?!creativecommons\.org/)[^/]+/.",
+                        pagina_da_foto):
+            problemas.append("o crédito não leva à página original da foto: "
+                             + pagina_da_foto)
+        try:
+            ler_licenca({"licenca": licenca, "licenca_url": licenca_url})
+        except SystemExit as recusa:
+            problemas.append(str(recusa))
+        return problemas
+
+    def conferir_ficha_aberta(self, ficha, nome):
+        problemas = []
+        if ficha.locator("#ficha-nome").inner_text() != nome:
+            problemas.append("a ficha aberta é de outro animal")
+        if not ficha.locator(".ficha-foto").evaluate(FOTO_CARREGA):
+            problemas.append("a foto não carrega na ficha")
+        problemas += self.conferir_credito(ficha)
+        if ficha.locator(".ficha-conferida").is_hidden():
+            problemas.append("a ficha não mostra as fontes")
+        if not ficha.evaluate("f => f.scrollWidth <= f.clientWidth"):
+            problemas.append("a ficha passa da largura da tela")
+        return problemas
+
+    def conferir_animal(self, pagina, id_do_card, nome):
+        """Devolve o que falta no animal e deixa a página pronta."""
+        self.erros.clear()
+        card = pagina.locator(f'.card[data-id="{id_do_card}"]')
+        ficha = pagina.locator(".ficha")
+        problemas = []
+        travou = True
+        try:
+            if not card.locator(".card-foto").evaluate(FOTO_CARREGA):
+                problemas.append("a foto não carrega no card")
+            card.locator(".card-abrir").click()
+            if ficha.evaluate("f => f.open"):
+                problemas += self.conferir_ficha_aberta(ficha, nome)
+                self.fechar(pagina)
+                travou = False
+            else:
+                problemas.append("a ficha não abre")
+        except ErroDoNavegador as erro:
+            problemas.append(f"o navegador parou: {erro.message}")
+        problemas += [f"erro no console: {erro}" for erro in self.erros]
+        if travou:
+            pagina.reload()
+        return problemas
+
+    def listar_animais(self, pagina):
+        return pagina.locator(".card").evaluate_all("""cards => cards.map(
+            card => [card.dataset.id, card.querySelector(".nome").textContent,
+                     card.querySelector(".nome-cientifico").textContent])""")
+
+    def test_cada_animal_abre_com_foto_e_credito(self):
         for tela in TELAS:
-            with self.subTest(largura=tela["width"]):
-                pagina = self.abrir_site(tela)
-                nomes = pagina.locator(".card .nome").all_inner_texts()
-                self.assertEqual(len(nomes), self.total)
-                for nome in nomes:
-                    ficha = self.abrir_ficha(pagina, nome)
-                    self.assertTrue(ficha.locator(".ficha-foto img")
-                                    .evaluate("img => img.decode().then("
-                                              "() => img.naturalWidth > 0)"))
-                    self.assertIn("CC", ficha.locator(
-                        ".ficha-credito-foto").inner_text())
-                    self.assertTrue(ficha.locator(
-                        ".ficha-conferida").is_visible())
-                    self.assertTrue(ficha.evaluate(
-                        "f => f.scrollWidth <= f.clientWidth"), nome)
-                    self.fechar(pagina)
-        self.assertEqual(self.erros, [])
+            largura = tela["width"]
+            pagina = self.abrir_site(tela)
+            animais = self.listar_animais(pagina)
+            with self.subTest(animal="página inicial", largura=largura):
+                self.assertEqual(self.erros, [])
+                self.assertEqual(
+                    set(ler_site(DADOS_DO_SITE))
+                    - {cientifico for _, _, cientifico in animais}, set(),
+                    "fichas publicadas sem card")
+            for id_do_card, nome, cientifico in animais:
+                with self.subTest(animal=nome or cientifico, largura=largura):
+                    problemas = self.conferir_animal(pagina, id_do_card, nome)
+                    if problemas:
+                        self.fail("; ".join(problemas))
+
+    def test_a_conferencia_acusa_cada_problema(self):
+        """Um animal fictício por defeito, todos na mesma página."""
+        by = "https://creativecommons.org/licenses/"
+        defeitos = {
+            "sem autor": ({"autor": ""}, "falta autor"),
+            "autor em branco": ({"autor": " "}, "não tem autor"),
+            "licença ND": ({"licenca": "CC BY-ND 4.0",
+                            "licencaUrl": by + "by-nd/4.0/"},
+                           "licença aceita"),
+            "domínio público": ({"licenca": "Public domain"},
+                                "licença aceita"),
+            "licença sem versão": ({"licenca": "CC BY-NC"},
+                                   "falta a versão"),
+            "link de outra licença": ({"licencaUrl": by + "by-nc-nd/4.0/"},
+                                      "não é o da licença"),
+            "página trocada": ({"paginaUrl": by + "by-nc/4.0/"},
+                               "página original"),
+            "foto que não existe": ({"url": "img/animais/falta.jpg"},
+                                    "a foto não carrega no card"),
+            "erro ao abrir": ({}, "a ficha não abre; erro no console"),
+            "nenhum": ({}, ""),
+        }
+        criar_foto(self.site / "img" / "animais" / "animal-teste.jpg",
+                   (1200, 1600))
+        dados = {}
+        for defeito, (troca, _) in defeitos.items():
+            animal = animal_novo()
+            animal["card"] |= {"id": 2000 + len(dados), "nome": defeito}
+            animal["card"]["foto"] |= troca
+            if defeito == "erro ao abrir":
+                animal["populacoes"] = {"grupos": 1}
+            dados[f"{NOME} {defeito}"] = animal
+        self.gravar(dados)
+
+        pagina = self.abrir_site()
+        for id_do_card, nome, _ in self.listar_animais(pagina):
+            if nome not in defeitos:
+                continue
+            with self.subTest(defeito=nome):
+                problemas = "; ".join(
+                    self.conferir_animal(pagina, id_do_card, nome))
+                esperado = defeitos.pop(nome)[1]
+                if esperado:
+                    self.assertIn(esperado, problemas)
+                else:
+                    self.assertEqual(problemas, "")
+        self.assertEqual(defeitos, {})
 
     def test_sem_o_campo_o_bloco_do_brasil_nao_aparece(self):
         dados = ler_site(DADOS_DO_SITE)
