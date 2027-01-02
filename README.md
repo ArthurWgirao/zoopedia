@@ -36,6 +36,7 @@ Encontrou um erro? [Abra uma issue](https://github.com/ArthurWgirao/zoopedia/iss
 |---|---|
 | Nomes e classificação | [Catalogue of Life](https://www.catalogueoflife.org/) e [GBIF](https://www.gbif.org/) |
 | Conservação | [Lista Vermelha da IUCN](https://www.iucnredlist.org/), pelo GBIF; ano da avaliação da orca pelo [Crossref](https://www.crossref.org/) |
+| Conservação no Brasil | Listas oficiais de espécies ameaçadas: [Portaria MMA nº 1.704/2026](https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf) e [Portaria GM/MMA nº 1.667/2026](https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/9-portaria-gm_mma-no-1-667-de-27-de-abril-de-2026.pdf) |
 | Alimentação | [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.3559887.v1); baleia azul pela [NOAA](https://www.fisheries.noaa.gov/species/blue-whale) |
 | Onde vivem os mamíferos | [Mammal Diversity Database](https://doi.org/10.5281/zenodo.21654811) |
 | Onde vivem as aves | Catalogue of Life e Catálogo Taxonômico da Fauna do Brasil, pelo GBIF |
@@ -79,6 +80,24 @@ python -m coleta.gerar_dados_site    # leva as fichas publicadas para o site
 
 O `aprovar_fichas` mostra cada dado com a sua fonte e só publica depois que você digita "sim". Aprove todas as fichas que quer manter antes de rodar o `gerar_dados_site`: ele refaz o arquivo do site só com as publicadas no seu banco.
 
+Os scripts `gravar_filtros`, `gravar_textos` e `gravar_populacoes` pulam os animais que já têm `ficha.json`, porque os dados deles vêm desse arquivo. Depois do `gerar_dados_site`, importe cada um, com a foto e o card:
+
+```bash
+python -m coleta.importar_ficha coleta/dados/rascunhos/<animal>
+```
+
+O comando mostra o que é novo, o que mudou e o que sai, e só publica a versão aprovada, depois do "sim". O formato do arquivo está em [docs/ficha.md](docs/ficha.md).
+
+**Testes**
+
+```bash
+pip install -r requirements-testes.txt
+playwright install chromium
+python -m unittest discover -s testes -t .
+```
+
+Os testes que gravam dados só rodam em um banco separado, chamado `zoopedia_ensaio`. Nos outros, eles são pulados.
+
 </details>
 
 ## Como é feito
@@ -94,6 +113,7 @@ frontend/    o site
 coleta/      scripts que buscam, conferem e publicam os dados
 database/    estrutura do banco
 docs/        decisões do projeto e imagens
+testes/      testes automáticos
 ```
 
 ## Próximos passos
