@@ -180,14 +180,17 @@ class Telas(unittest.TestCase):
     def test_cada_animal_abre_com_foto_e_credito(self):
         for tela in TELAS:
             largura = tela["width"]
+            self.erros.clear()
             pagina = self.abrir_site(tela)
             animais = self.listar_animais(pagina)
+            com_card = {cientifico for _, _, cientifico in animais}
             with self.subTest(animal="página inicial", largura=largura):
-                self.assertEqual(self.erros, [])
-                self.assertEqual(
-                    set(ler_site(DADOS_DO_SITE))
-                    - {cientifico for _, _, cientifico in animais}, set(),
-                    "fichas publicadas sem card")
+                problemas = self.erros + [
+                    f"ficha publicada sem card: {cientifico}"
+                    for cientifico in ler_site(DADOS_DO_SITE)
+                    if cientifico not in com_card]
+                if problemas:
+                    self.fail("; ".join(problemas))
             for id_do_card, nome, cientifico in animais:
                 with self.subTest(animal=nome or cientifico, largura=largura):
                     problemas = self.conferir_animal(pagina, id_do_card, nome)
@@ -212,19 +215,26 @@ class Telas(unittest.TestCase):
             "página trocada": ({"paginaUrl": by + "by-nc/4.0/"},
                                "página original"),
             "foto que não existe": ({"url": "img/animais/falta.jpg"},
-                                    "a foto não carrega no card"),
+                                    "a foto não carrega no card; "
+                                    "a foto não carrega na ficha"),
             "erro ao abrir": ({}, "a ficha não abre; erro no console"),
+            "sem fontes": ({}, "não mostra as fontes"),
+            "texto largo": ({}, "passa da largura da tela"),
             "nenhum": ({}, ""),
+        }
+        fora_da_foto = {
+            "erro ao abrir": {"populacoes": {"grupos": 1}},
+            "sem fontes": {"conferidaEm": None},
+            "texto largo": {"textos": {
+                "peso": {"texto": "x" * 500, "fonte": FONTE}}},
         }
         criar_foto(self.site / "img" / "animais" / "animal-teste.jpg",
                    (1200, 1600))
         dados = {}
         for defeito, (troca, _) in defeitos.items():
-            animal = animal_novo()
+            animal = animal_novo() | fora_da_foto.get(defeito, {})
             animal["card"] |= {"id": 2000 + len(dados), "nome": defeito}
             animal["card"]["foto"] |= troca
-            if defeito == "erro ao abrir":
-                animal["populacoes"] = {"grupos": 1}
             dados[f"{NOME} {defeito}"] = animal
         self.gravar(dados)
 
@@ -241,6 +251,8 @@ class Telas(unittest.TestCase):
                 else:
                     self.assertEqual(problemas, "")
         self.assertEqual(defeitos, {})
+        self.assertIn("a ficha aberta é de outro animal",
+                      self.conferir_animal(pagina, id_do_card, "Outro nome"))
 
     def test_sem_o_campo_o_bloco_do_brasil_nao_aparece(self):
         dados = ler_site(DADOS_DO_SITE)
