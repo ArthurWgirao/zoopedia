@@ -312,3 +312,16 @@ Só estes campos mudaram.
 A validação por outras fontes é a de 31/12: confirmada, com "polvos" só na fonte principal.
 
 VEREDITO: BLOQUEADO
+
+---
+
+## Fechamento do ajuste de formato, 01/01/2027
+
+O `conferencia.md` foi gerado, e a pendência acima está resolvida.
+
+| Campo | O que o script achou | Resultado |
+|---|---|---|
+| `textos.alimentacao` | TRECHO ACHADO na [ADW](https://animaldiversity.org/accounts/Orcinus_orca/). O texto em volta é sobre a dieta de *Orcinus orca* e traz todas as presas da frase | **APROVADO** |
+| `foto.arquivo_no_site`, `posicao_card`, `posicao_ficha` | Campos de formato, conferidos acima | **APROVADO** |
+
+VEREDITO: APROVADO

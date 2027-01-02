@@ -1,35 +1,18 @@
-# Verificação da ficha da harpia (Harpia harpyja), 1ª conferência, 01/01/2027
+# Verificação da ficha da harpia (Harpia harpyja), 01/01/2027
 
 Ficha: `/home/arthu/zoopedia/coleta/dados/rascunhos/harpia/ficha.json`.
 
-**Resultado:** um campo reprovado (continentes) e uma divergência para o Arthur (território, dentro de hábitos). O resto está aprovado.
+## 2ª conferência
 
-## Para o pesquisador corrigir
+**Resultado:** os apontamentos da 1ª conferência estão resolvidos. Não há campo reprovado nem divergência em aberto.
 
-### 1. onde_vive.continentes: REPROVADO
+Conferi só o que mudou: continentes e hábitos. As linhas deles na tabela estão atualizadas. O `conferencia.md` achou os trechos dos quatro links (principal e apoio de cada campo).
 
-- **A ficha diz:** América Central e América do Sul.
-- **A fonte do campo** ([COL pelo GBIF](https://api.gbif.org/v1/species/2480516/distributions?limit=500)) diz "Middle America" e "South America". Não diz "América Central". "Middle America" costuma incluir o México, e o projeto conta o México como América do Norte (`/home/arthu/zoopedia/coleta/paises.py`).
-- **[Peregrine Fund](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle):** "Historically, they lived from southern Mexico through Central and South America to northern Argentina."
-- **[ADW](https://animaldiversity.org/accounts/Harpia_harpyja/):** vive "from southern Mexico to eastern Bolivia, southern Brazil, and northern Argentina".
-- **Presença atual no México:** a [Universidade Veracruzana](https://www.uv.mx/prensa/?p=155025) (14/05/2025) relata o registro fotográfico confirmado na Selva Lacandona, em Chiapas. A [Mongabay](https://es.mongabay.com/2025/05/aguila-harpia-reaparece-la-majestuosa-ave-rapaz-que-se-creia-extinta-en-mexico/) data as fotos de junho de 2023.
-- **O que resolver:** rever os continentes com uma fonte que trate do México, inclusive a presença.
-- **Para o dev:** a tabela `REGIOES_COL`, em `/home/arthu/zoopedia/coleta/gravar_filtros.py`, traduz "Middle America" só como América Central. Isso pode afetar outras espécies.
-
-## Para o Arthur
-
-### A. Território de "cerca de 30 km²" (textos.habitos): DIVERGENTE
-
-- **[ADW](https://animaldiversity.org/accounts/Harpia_harpyja/), a principal:** "Harpy eagles require territories of about 30 square km for adequate hunting."
-- **[Miranda et al., 2021](https://www.nature.com/articles/s41598-021-92372-z):** "A rough approximation between these (4 km, or 50 km2) was used as the breeding territory size". O artigo cita Aguiar-Silva, 2016 (INPA).
-- Vi só no resumo de uma busca, sem abrir a página: a ficha da [BirdLife](https://datazone.birdlife.org/species/factsheet/harpy-eagle-harpia-harpyja) traria de 10 a 79 km² por casal, conforme o país. A página deu erro 429.
-- **Recomendação:** publicar o texto sem a frase do território.
-
-### B. Ressalva no mesmo texto: "Forma casais para a vida toda"
-
-- A [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/) afirma: "mate for life".
-- O [Peregrine Fund](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle) diz que os cientistas acreditam que o casal pode ficar junto a vida toda, e o [San Diego Zoo](https://animals.sandiegozoo.org/animals/harpy-eagle) diz "may mate for life".
-- **Recomendação:** já que o texto vai ser revisto, pedir que a frase tenha a mesma cautela dessas duas fontes.
+| Apontamento da 1ª conferência | Situação |
+|---|---|
+| 1. Continentes sem o México (REPROVADO) | Resolvido: entrou a América do Norte, com a ADW como fonte e a Universidad Veracruzana como apoio |
+| A. Território de "cerca de 30 km²" (DIVERGENTE) | Resolvido: a frase saiu do texto, e o Arthur não precisa decidir |
+| B. "Forma casais para a vida toda" (ressalva) | Resolvido: agora é "Pode formar casais", como diz o Peregrine Fund |
 
 ## Campo a campo
 
@@ -50,9 +33,9 @@ Ficha: `/home/arthu/zoopedia/coleta/dados/rascunhos/harpia/ficha.json`.
 | Alimentação: carnívoro, 100% animal | [EltonTraits](https://doi.org/10.6084/m9.figshare.3559887.v1): SpecID 4847, endotérmicos 80 e ectotérmicos 20 | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): carnívora | Confirmado | APROVADO |
 | Principais alimentos | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): preguiças e primatas; também lagartos, aves, pequenos roedores e, às vezes, pequenos veados | [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle): bugios, preguiças, iguanas, papagaios; [San Diego](https://sdzwildlifeexplorers.org/animals/harpy-eagle): macacos, preguiças, filhotes de veado, iguanas | Confirmado; "pequenos roedores" só a principal (as outras citam porcos-espinhos) | APROVADO |
 | Texto de alimentação | Mesmo trecho da [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/); não acrescenta presa | Como acima | Confirmado | APROVADO |
-| Continentes | [COL](https://api.gbif.org/v1/species/2480516/distributions?limit=500): "Middle America", "South America" | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/), [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle): desde o sul do México | Falta o México | **REPROVADO** (1) |
+| **Continentes (2ª)**: Américas do Norte, Central e do Sul | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): "found from southern Mexico to the eastern part of Bolivia, southern Brazil, and northern Argentina" | [Universidad Veracruzana](https://www.uv.mx/prensa/general/alumno-uv-documento-presencia-de-aguila-arpia-tras-20-anos-sin-registro/): presença documentada na Selva Lacandona; [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle): historicamente do sul do México ao norte da Argentina | Confirmado | **APROVADO** |
 | País BR | [Catálogo da Fauna do Brasil](https://api.gbif.org/v1/species/2480516/distributions?limit=500): BR, nativa | [ICMBio, PAN Aves da Amazônia](https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-aves-da-amazonia/2-ciclo/pan-aves-da-amazonia-portaria-aprovacao.pdf) cita a espécie | Confirmado | APROVADO |
-| Hábitos | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): o texto é próprio e fiel a ela | ver abaixo | Território divergente | **PARA O ARTHUR** (A e B) |
+| **Hábitos (2ª)** | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): o texto é próprio e não diz mais que ela | ver abaixo | Confirmado | **APROVADO** |
 | Tamanho: cerca de 1 m, asas até 2 m | [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle): "3 to 3.5 ft (1 m)", "Up to 6.5 ft (2 m)" | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): 89 a 102 cm e 2 m; [San Diego](https://animals.sandiegozoo.org/animals/harpy-eagle): 89 a 105 cm de altura e até 2 m | Confirmado | APROVADO |
 | Peso: 7,3 e 5,9 kg | [Miranda](https://www.nature.com/articles/s41598-021-92372-z): médias de 5,9 (macho) e 7,3 kg (fêmea), citando Vargas González et al., 2020 | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): médias de 5 a 8 e 7 a 9 kg; [San Diego](https://animals.sandiegozoo.org/animals/harpy-eagle): 3,8 a 5,4 e 6,3 a 9 kg; [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle): 4 a 9 kg | Confirmado; no macho, San Diego fica 9% abaixo no limite de cima | APROVADO |
 | Curiosidade | [Miranda](https://www.nature.com/articles/s41598-021-92372-z): ciclo de 30 a 36 meses, dois ovos, um filhote | [ADW](https://animaldiversity.org/accounts/Harpia_harpyja/): dois ovos, um filhote, a cada 2 a 3 anos; [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle) e [San Diego](https://animals.sandiegozoo.org/animals/harpy-eagle): um ou dois ovos, em geral um filhote | Confirmado; duas fontes dizem que às vezes é um ovo só | APROVADO |
@@ -64,12 +47,11 @@ Ficha: `/home/arthu/zoopedia/coleta/dados/rascunhos/harpia/ficha.json`.
 
 | Frase | Outra fonte | Resultado |
 |---|---|---|
-| Casais para a vida toda | Peregrine e San Diego dizem "pode" | Com ressalva (B) |
+| Pode formar casais que duram a vida toda | [Peregrine](https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle): "may stay with the same companion for life"; [San Diego](https://animals.sandiegozoo.org/animals/harpy-eagle): "may mate for life"; a ADW afirma sem ressalva | Confirmado |
 | Caça sozinha | Não achei em Peregrine, San Diego nem em duas buscas | Só a principal |
 | Caça de dia | Peregrine: ativa de dia | Confirmado |
 | Localiza as presas pela visão | Peregrine fala em disco facial que ajuda a ouvir; não nega a visão | Só a principal |
 | Manobra na mata fechada | Peregrine: asas curtas e cauda longa para a vegetação densa | Confirmado |
-| Território de cerca de 30 km² | Miranda: 50 km² | Divergente (A) |
 
 ## Foto
 
@@ -86,6 +68,7 @@ Ficha: `/home/arthu/zoopedia/coleta/dados/rascunhos/harpia/ficha.json`.
 - O `trecho` da conservação no Brasil é cópia fiel dos itens 60 a 63 do Anexo I. Não achei a harpia em nenhum outro ponto das 21 páginas.
 - A portaria e o ano estão em `fonte`, não na frase. O site precisa mostrar a fonte junto.
 - O site marca a foto como `cortada: true` (`/home/arthu/zoopedia/frontend/js/dados-animais.js`). A imagem não foi cortada, como a ficha diz.
+- **Para o dev:** a tabela `REGIOES_COL`, em `/home/arthu/zoopedia/coleta/gravar_filtros.py`, traduz "Middle America" só como América Central. A ficha agora usa outra fonte, mas a tabela pode afetar a coleta desta e de outras espécies.
 - EltonTraits: a página do figshare deu 403. A [API do figshare](https://api.figshare.com/v2/articles/3559887/versions/1) confirma o arquivo `BirdFuncDat.txt`, e li a linha da espécie na cópia local, `/home/arthu/zoopedia/coleta/dados/brutos/eltontraits_aves.txt`.
 
-VEREDITO: DEVOLVIDO
+VEREDITO: APROVADO
