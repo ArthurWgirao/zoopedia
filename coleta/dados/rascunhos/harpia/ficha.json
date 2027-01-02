@@ -160,6 +160,10 @@
     "continentes": {
       "valor": [
         {
+          "continente": "america-do-norte",
+          "presenca": "atual"
+        },
+        {
           "continente": "america-central",
           "presenca": "atual"
         },
@@ -168,16 +172,20 @@
           "presenca": "atual"
         }
       ],
-      "fonte": "Catalogue of Life (2026-06-19), pelo GBIF",
-      "link": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
-      "identificador": "sourceTaxonKey 299356500",
-      "versao": "2026-06-19, https://doi.org/10.48580/dgyy9",
+      "fonte": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+      "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+      "identificador": "Harpia_harpyja",
+      "versao": "última atualização 2011-02-13",
       "consultado_em": "2027-01-01",
-      "trecho": "\"locality\": \"Middle America\", \"source\": \"Catalogue of Life\"",
+      "trecho": "are distributed throughout Central to South America. They are found from southern Mexico to the eastern part of Bolivia, southern Brazil, and northern Argentina.",
       "apoio": {
-        "link": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
-        "trecho": "\"locality\": \"South America\", \"source\": \"Catalogue of Life\""
-      }
+        "fonte": "Universidad Veracruzana, 14/05/2025",
+        "link": "https://www.uv.mx/prensa/general/alumno-uv-documento-presencia-de-aguila-arpia-tras-20-anos-sin-registro/",
+        "consultado_em": "2027-01-01",
+        "trecho": "logró documentar la presencia del águila arpía (Harpia harpyja) en la Selva Lacandona"
+      },
+      "fonte_tipo": "site_institucional",
+      "observacao": "O México conta como América do Norte no projeto (coleta/paises.py)."
     },
     "paises": {
       "valor": [
@@ -197,7 +205,7 @@
   },
   "textos": {
     "habitos": {
-      "valor": "Forma casais para a vida toda, mas caça sozinha e durante o dia. Localiza as presas nas árvores pela visão e manobra com agilidade na mata fechada. Defende um território de cerca de 30 km².",
+      "valor": "Pode formar casais que duram a vida toda. Caça sozinha e durante o dia, localiza as presas nas árvores pela visão e manobra com agilidade na mata fechada.",
       "fonte": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
       "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
       "identificador": "Harpia_harpyja",
@@ -205,9 +213,11 @@
       "consultado_em": "2027-01-01",
       "trecho": "Harpy eagles are most often found in pairs as they form monogamous pairs that mate for life. [...] They are solitary hunters which use their keen sense of sight to locate arboreal prey in thick rainforests. [...] They are incredibly skilled in flight and are adept at maneuvering through their dense, forest habitat. They are diurnal and hunt during the day.",
       "fonte_tipo": "site_institucional",
-      "apoio_territorio": {
-        "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
-        "trecho": "Harpy eagles require territories of about 30 square km for adequate hunting. They are very territorial and will drive out any competing individuals."
+      "apoio_casal": {
+        "fonte": "The Peregrine Fund: Harpy Eagle",
+        "link": "https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle",
+        "consultado_em": "2027-01-01",
+        "trecho": "Scientists believe that Harpy Eagles may stay with the same companion for life."
       }
     },
     "tamanho": {
