@@ -103,38 +103,44 @@ class Telas(unittest.TestCase):
         pagina.keyboard.press("Escape")
         pagina.wait_for_function("!document.querySelector('.ficha').open")
 
-    def conferir_credito(self, ficha):
+    def ler_credito(self, ficha, id_do_card):
+        """Sem crédito na tela, usa os dados, para dizer o que falta."""
         credito = ficha.locator(".ficha-credito-foto")
-        if credito.is_hidden():
-            return ["o crédito da foto não aparece: falta autor, link ou "
-                    "licença aceita"]
-        links = credito.locator("a").evaluate_all(
-            "links => links.map(link => [link.textContent, link.href])")
-        if len(links) != 2:
-            return ["o crédito não tem os links do autor e da licença: "
-                    + credito.inner_text()]
+        if credito.is_visible():
+            return [], credito.locator("a").evaluate_all(
+                "links => links.map(link => [link.textContent, link.href])")
+        foto = ficha.page.evaluate(
+            "id => ANIMAIS.find((animal) => animal.id === id).foto ?? {}",
+            int(id_do_card))
+        return ["o crédito da foto não aparece"], [
+            [foto.get("autor") or "", foto.get("paginaUrl") or ""],
+            [foto.get("licenca") or "", foto.get("licencaUrl") or ""]]
 
-        problemas = []
+    def conferir_credito(self, ficha, id_do_card):
+        problemas, links = self.ler_credito(ficha, id_do_card)
+        if len(links) != 2:
+            return ["o crédito não tem os links do autor e da licença"]
+
         (autor, pagina_da_foto), (licenca, licenca_url) = links
         if not autor.strip():
-            problemas.append("o crédito não tem autor")
+            problemas.append("a foto não tem autor")
         if not re.match(r"https://(?!creativecommons\.org/)[^/]+/.",
                         pagina_da_foto):
-            problemas.append("o crédito não leva à página original da foto: "
-                             + pagina_da_foto)
+            problemas.append("não há link para a página original da foto: "
+                             f"{pagina_da_foto or 'vazio'}")
         try:
             ler_licenca({"licenca": licenca, "licenca_url": licenca_url})
         except SystemExit as recusa:
-            problemas.append(str(recusa))
+            problemas.append(str(recusa).removesuffix(". Nada foi gravado."))
         return problemas
 
-    def conferir_ficha_aberta(self, ficha, nome):
+    def conferir_ficha_aberta(self, ficha, id_do_card, nome):
         problemas = []
         if ficha.locator("#ficha-nome").inner_text() != nome:
             problemas.append("a ficha aberta é de outro animal")
         if not ficha.locator(".ficha-foto").evaluate(FOTO_CARREGA):
             problemas.append("a foto não carrega na ficha")
-        problemas += self.conferir_credito(ficha)
+        problemas += self.conferir_credito(ficha, id_do_card)
         if ficha.locator(".ficha-conferida").is_hidden():
             problemas.append("a ficha não mostra as fontes")
         if not ficha.evaluate("f => f.scrollWidth <= f.clientWidth"):
@@ -153,7 +159,8 @@ class Telas(unittest.TestCase):
                 problemas.append("a foto não carrega no card")
             card.locator(".card-abrir").click()
             if ficha.evaluate("f => f.open"):
-                problemas += self.conferir_ficha_aberta(ficha, nome)
+                problemas += self.conferir_ficha_aberta(
+                    ficha, id_do_card, nome)
                 self.fechar(pagina)
                 travou = False
             else:
@@ -191,13 +198,13 @@ class Telas(unittest.TestCase):
         """Um animal fictício por defeito, todos na mesma página."""
         by = "https://creativecommons.org/licenses/"
         defeitos = {
-            "sem autor": ({"autor": ""}, "falta autor"),
+            "sem autor": ({"autor": ""}, "não tem autor"),
             "autor em branco": ({"autor": " "}, "não tem autor"),
             "licença ND": ({"licenca": "CC BY-ND 4.0",
                             "licencaUrl": by + "by-nd/4.0/"},
-                           "licença aceita"),
+                           "CC BY-ND 4.0 não é aceita"),
             "domínio público": ({"licenca": "Public domain"},
-                                "licença aceita"),
+                                "Public domain não é aceita"),
             "licença sem versão": ({"licenca": "CC BY-NC"},
                                    "falta a versão"),
             "link de outra licença": ({"licencaUrl": by + "by-nc-nd/4.0/"},
