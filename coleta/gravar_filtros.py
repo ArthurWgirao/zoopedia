@@ -8,8 +8,9 @@ import httpx
 from coleta import bases_baixadas, gbif
 from coleta.banco import conectar
 from coleta.fontes import garantir_fonte
+from coleta.ficha_json import especies_com_ficha
 from coleta.paises import (AMERICA_CENTRAL, AMERICA_DO_NORTE,
-                           codigos_dos_paises)
+                           PAISES_CONFERIDOS, codigos_dos_paises)
 
 ARQUIVO_LISTA = (Path(__file__).parent / "dados"
                  / "filtros_primeiros_animais.csv")
@@ -27,10 +28,6 @@ NOAA_BALEIA_AZUL = {
     "acessada_em": date(2026, 12, 27),
 }
 FILTRADORES = {"Balaenoptera musculus": NOAA_BALEIA_AZUL}
-
-# A lista completa do MDD tem países onde a espécie já não vive (tigre no
-# Laos, lobo nos Emirados). Até conferir com a IUCN, só o Brasil é gravado.
-PAISES_CONFERIDOS = {"BR"}
 
 CONTINENTES_MDD = {
     "Africa": "africa",
@@ -376,11 +373,15 @@ def main():
     with open(ARQUIVO_LISTA, encoding="utf-8", newline="") as arquivo:
         lista = list(csv.DictReader(arquivo))
 
+    com_ficha = especies_com_ficha()
     bases = carregar_bases()
     falhas = []
 
     for animal in lista:
         nome = animal["nome_cientifico"]
+        if nome in com_ficha:
+            print(f"[pulada] {nome}: os dados vêm do ficha.json")
+            continue
         with conectar() as conexao:
             especie = conexao.execute(SQL_ESPECIE, (nome,)).fetchone()
 
