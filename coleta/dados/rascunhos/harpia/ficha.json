@@ -77,7 +77,7 @@
   },
   "outros_nomes": {
     "valor": [
-      "Gavião-real"
+      "Gavião real"
     ],
     "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
     "link": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
@@ -247,6 +247,16 @@
       "trecho": "Harpy eagles have a 30–36-month-long breeding cycle, lay two eggs but fledge only a single eaglet",
       "fonte_tipo": "artigo",
       "link_doi": "https://doi.org/10.1038/s41598-021-92372-z"
+    },
+    "alimentacao": {
+      "valor": "Alimenta-se principalmente de preguiças e macacos. Também caça lagartos, aves, pequenos roedores e, às vezes, pequenos veados.",
+      "fonte": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+      "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+      "identificador": "Harpia_harpyja",
+      "versao": "última atualização 2011-02-13",
+      "consultado_em": "2027-01-01",
+      "trecho": "Harpy eagles' main food sources are sloths and primates, but have also been known to prey upon lizards, birds, small rodents, and sometimes small deer.",
+      "fonte_tipo": "site_institucional"
     }
   },
   "subespecies_e_populacoes": null,
@@ -275,7 +285,10 @@
         "link": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Harpia_(Harpia_harpyja).JPG&prop=imageinfo&iiprop=extmetadata&format=json",
         "trecho": "\"LicenseShortName\": {\"value\": \"CC BY-SA 4.0\""
       }
-    ]
+    ],
+    "arquivo_no_site": "img/animais/harpia.jpg",
+    "posicao_card": "50% 50%",
+    "posicao_ficha": "50% 38%"
   },
   "video": null
 }

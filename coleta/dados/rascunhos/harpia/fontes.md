@@ -7,9 +7,9 @@ Novo:
 - Ano da avaliação da IUCN: 2021 (estava vazio). Metadados do DOI da avaliação 197957213, a mesma que o conjunto da IUCN no GBIF aponta para a categoria VU.
 - Fonte para o bioma (floresta tropical, mesmo valor): Animal Diversity Web.
 - Fonte para o nome comum (Harpia, mesmo valor): Catalogue of Life, pelo GBIF.
-- Outro nome: Gavião-real (Catálogo Taxonômico da Fauna do Brasil).
+- Outro nome: Gavião real (Catálogo Taxonômico da Fauna do Brasil, que escreve "gavião-real"; sem hífen no site).
 - Conservação no Brasil: não consta na lista oficial (Portaria MMA 1.704/2026).
-- Principais alimentos (Animal Diversity Web).
+- Principais alimentos e texto de alimentação (Animal Diversity Web).
 - Autoria, classificação e identificadores do COL e do GBIF.
 
 Corrigir no site:

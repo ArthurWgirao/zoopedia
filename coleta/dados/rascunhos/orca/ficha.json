@@ -216,6 +216,16 @@
       "consultado_em": "2026-12-31",
       "trecho": "postreproductively aged females lead groups during collective movement in salmon foraging grounds. Second, leadership by postreproductively aged females is especially prominent in difficult years when salmon abundance is low.",
       "fonte_tipo": "artigo"
+    },
+    "alimentacao": {
+      "valor": "Entre as presas estão focas e leões marinhos, outras baleias e golfinhos, peixes e tubarões, lulas e polvos, tartarugas marinhas, aves marinhas e lontras.",
+      "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
+      "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
+      "identificador": "Orcinus_orca",
+      "versao": "última atualização 2009-01-18",
+      "consultado_em": "2026-12-31",
+      "trecho": "They eat a wide variety of large prey including: seals , sea lions , smaller whales and dolphins , fish , sharks , squid , octopi , sea turtles , sea birds, sea otters , river otters",
+      "fonte_tipo": "site_institucional"
     }
   },
   "subespecies_e_populacoes": {
@@ -595,7 +605,10 @@
         "consultado_em": "2026-12-31",
         "corte_sugerido": "1200 x 1600, esquerda 240, topo 300 (sugestão do verificador; não conferi o resultado)"
       }
-    ]
+    ],
+    "arquivo_no_site": "img/animais/orca.jpg",
+    "posicao_card": "50% 50%",
+    "posicao_ficha": "50% 57%"
   },
   "video": null
 }
