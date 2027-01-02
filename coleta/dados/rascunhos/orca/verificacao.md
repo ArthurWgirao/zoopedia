@@ -292,3 +292,23 @@ Este resultado substitui o item B de "Para o Arthur" (campo vazio), da terceira 
 **Observação (não devolve):** a portaria e o ano estão em `fonte`, não no texto do valor. O site precisa mostrar a fonte junto da frase, para o leitor saber de que lista e de que ano se trata.
 
 VEREDITO: APROVADO
+
+---
+
+## Conferência de textos.alimentacao e do formato da foto, 01/01/2027
+
+Só estes campos mudaram.
+
+**Pendência:** a pasta da orca não tem mais o `conferencia.md`, e o que havia antes não trazia `textos.alimentacao`. É preciso rodar o script de conferência nesta ficha. Abri o link eu mesmo, e não achei erro.
+
+| Campo | O que conferi | Resultado |
+|---|---|---|
+| `textos.alimentacao.valor` | Igual à frase aprovada em 31/12 e à que está em `/home/arthu/zoopedia/frontend/js/dados-coletados.js` | Conteúdo confere |
+| `textos.alimentacao.trecho` | A [ADW](https://animaldiversity.org/accounts/Orcinus_orca/), reaberta em duas partes, diz "seals, sea lions, smaller whales and dolphins, fish, sharks, squid, octopi, sea turtles, sea birds, sea otters, river otters, and other animals". O trecho tem as mesmas palavras; só há um espaço a mais antes de algumas vírgulas | Conteúdo confere; falta o script |
+| Fonte, link, versão, data e tipo | Iguais aos de `principais_alimentos`, já aprovado | Confere |
+| `foto.arquivo_no_site` | `/home/arthu/zoopedia/frontend/img/animais/orca.jpg` existe, é em pé (3:4) e mostra o enquadramento aprovado da 337304074 | Confere |
+| `foto.posicao_card` e `posicao_ficha` | "50% 50%" e "50% 57%", iguais aos de `/home/arthu/zoopedia/frontend/js/dados-animais.js` | Confere |
+
+A validação por outras fontes é a de 31/12: confirmada, com "polvos" só na fonte principal.
+
+VEREDITO: BLOQUEADO
