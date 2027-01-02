@@ -105,7 +105,15 @@
     "trecho": "The IUCN Red List of Threatened Species 2017: e.T15421A50368125 (Reeves, Pitman & Ford)"
   },
   "tendencia_populacao": null,
-  "conservacao_brasil": null,
+  "conservacao_brasil": {
+    "valor": "não consta na lista oficial de espécies ameaçadas do Brasil",
+    "fonte": "Portaria MMA nº 1.704, de 16 de junho de 2026 (lista oficial de espécies da fauna ameaçadas de extinção)",
+    "link": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf",
+    "identificador": "Portaria MMA nº 1.704/2026, Anexos I e II",
+    "versao": "DOU de 17/06/2026, edição 111-B, seção 1 - Extra B",
+    "consultado_em": "2027-01-01",
+    "trecho": "LISTA NACIONAL OFICIAL DAS ESPÉCIES DA FAUNA AMEAÇADAS DE EXTINÇÃO [...] Delphinidae Sotalia fluviatilis EN 574 Mamíferos Mammalia Artiodactyla Delphinidae Sotalia guianensis EN 575 Mamíferos Mammalia Artiodactyla Delphinidae Tursiops gephyreus CR 576"
+  },
   "alimentacao": {
     "tipo": {
       "valor": "carnivoro",
