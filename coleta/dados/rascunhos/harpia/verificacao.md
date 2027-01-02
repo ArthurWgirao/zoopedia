@@ -71,4 +71,18 @@ Conferi só o que mudou: continentes e hábitos. As linhas deles na tabela estã
 - **Para o dev:** a tabela `REGIOES_COL`, em `/home/arthu/zoopedia/coleta/gravar_filtros.py`, traduz "Middle America" só como América Central. A ficha agora usa outra fonte, mas a tabela pode afetar a coleta desta e de outras espécies.
 - EltonTraits: a página do figshare deu 403. A [API do figshare](https://api.figshare.com/v2/articles/3559887/versions/1) confirma o arquivo `BirdFuncDat.txt`, e li a linha da espécie na cópia local, `/home/arthu/zoopedia/coleta/dados/brutos/eltontraits_aves.txt`.
 
+## Conferência dos links, 01/01/2027
+
+Mudaram só links: `link` passou a ser a página para o visitante, e `link_api`, o endereço da conferência do trecho. Comparei os identificadores dos dois.
+
+| Campos | `link` e `link_api` | Resultado |
+|---|---|---|
+| Nome científico, autoria, classificação e os dois apoios, grupo | [COL, táxon 6LF7D](https://www.catalogueoflife.org/data/taxon/6LF7D); a API devolve o mesmo 6LF7D | APROVADO |
+| gbif_id, nome comum, outros nomes, países | [GBIF 2480516](https://www.gbif.org/species/2480516); as APIs são do mesmo táxon | APROVADO |
+| Conservação global | [IUCN 22695998/197957213](https://www.iucnredlist.org/species/22695998/197957213); a API do GBIF dá o táxon 22695998, e a avaliação é a mesma do DOI | APROVADO |
+| Ano da avaliação | [DOI](https://doi.org/10.2305/IUCN.UK.2021-3.RLTS.T22695998A197957213.en), o mesmo do Crossref; redireciona para a avaliação 22695998/197957213 | APROVADO |
+| Foto | [Página do Commons](https://commons.wikimedia.org/wiki/File:Harpia_(Harpia_harpyja).JPG), aberta: mesmo arquivo, Jamile Cesar, CC BY-SA 4.0 | APROVADO |
+
+As páginas do GBIF, do COL e da IUCN não foram abertas; valem os identificadores.
+
 VEREDITO: APROVADO

@@ -325,3 +325,20 @@ O `conferencia.md` foi gerado, e a pendência acima está resolvida.
 | `foto.arquivo_no_site`, `posicao_card`, `posicao_ficha` | Campos de formato, conferidos acima | **APROVADO** |
 
 VEREDITO: APROVADO
+
+---
+
+## Conferência dos links, 01/01/2027
+
+Mudaram só links: `link` passou a ser a página para o visitante, e `link_api`, o endereço da conferência do trecho. Comparei os identificadores dos dois.
+
+| Campo | `link` e `link_api` | Resultado |
+|---|---|---|
+| Ano da avaliação | [DOI](https://doi.org/10.2305/IUCN.UK.2017-3.RLTS.T15421A50368125.en), o mesmo do Crossref; redireciona para a avaliação 15421/50368125, a mesma da conservação global | APROVADO |
+| Nome comum e outros nomes | [GBIF 2440483](https://www.gbif.org/species/2440483); a API é do mesmo táxon | APROVADO |
+
+As páginas do GBIF e da IUCN não foram abertas; valem os identificadores.
+
+**Observação (não devolve):** o `link_api` do nome comum não traz o limite de resultados, e "orca" não aparece na primeira página da resposta. Por isso o script marca TRECHO NÃO ACHADO. Com [limit=200](https://api.gbif.org/v1/species/2440483/vernacularNames?limit=200), o registro aparece: "orca", sourceTaxonKey 244859046, Catálogo Taxonômico da Fauna do Brasil.
+
+VEREDITO: APROVADO

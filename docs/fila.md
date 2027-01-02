@@ -27,3 +27,5 @@ Problemas em código antigo que o revisor encontrar entram aqui, depois das tare
 - [ ] Código: em `coleta/gravar_filtros.py`, validar nome, link e data da fonte do ano da avaliação, com mensagem clara. Fazer antes de preencher o ano da harpia.
 - [ ] Código: as fotos dos cards carregam todas de uma vez, em 1200 x 1600 (`frontend/js/main.js`). Usar `loading="lazy"` e uma versão menor para o card, antes de o catálogo crescer.
 - [ ] Código: `coleta/gerar_dados_site.py` faz várias consultas por espécie, em laço. Trocar por consultas em conjunto, antes de o catálogo crescer.
+- [ ] Fichas: 11 cards (todos menos a orca) dizem que a foto foi cortada, mas o revisor viu que o arquivo é o quadro inteiro, só reduzido. Conferir na auditoria e corrigir o aviso onde for o caso.
+- [ ] Código: em `coleta/importar_ficha.py`, avisar quando a ficha republicada deixar de trazer nome ou bioma e o site voltar ao texto escrito no card; e não presumir redução em foto só cortada.
