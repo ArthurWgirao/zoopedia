@@ -2,8 +2,10 @@
 from pathlib import Path
 
 from coleta.banco import conectar
+from coleta.ficha_json import especies_com_ficha
 from coleta.fontes import garantir_fonte
-from coleta.gravar_textos import SQL_FICHA, SQL_REABRIR, ler_textos
+from coleta.gravar_textos import (SQL_FICHA, SQL_REABRIR, ler_textos,
+                                  pular_com_ficha)
 
 ARQUIVO_POPULACOES = Path(__file__).parent / "dados" / "populacoes.csv"
 
@@ -56,7 +58,8 @@ def gravar_populacao(conexao, linha):
 
 
 def main():
-    linhas = ler_textos(ARQUIVO_POPULACOES)
+    com_ficha = especies_com_ficha()
+    linhas = pular_com_ficha(ler_textos(ARQUIVO_POPULACOES), com_ficha)
     no_arquivo = {chave(linha) for linha in linhas}
 
     gravados = 0
@@ -70,7 +73,7 @@ def main():
                 print(f"{linha['nome_cientifico']}: ficha voltou de "
                       f"{status} para rascunho")
         sobras = [item for item in conexao.execute(SQL_TODOS)
-                  if item not in no_arquivo]
+                  if item not in no_arquivo and item[0] not in com_ficha]
 
     print(f"{gravados} texto(s) de populações gravado(s), "
           f"{len(linhas) - gravados} sem mudança")

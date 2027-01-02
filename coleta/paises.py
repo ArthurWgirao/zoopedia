@@ -2,6 +2,10 @@ from coleta.cliente_http import cliente
 
 URL_PAISES = "https://api.gbif.org/v1/enumeration/country"
 
+# A lista completa do MDD tem países onde a espécie já não vive (tigre no
+# Laos, lobo nos Emirados). Até conferir com a IUCN, só o Brasil é gravado.
+PAISES_CONFERIDOS = {"BR"}
+
 # Nomes que o MDD escreve de um jeito e o GBIF de outro.
 # Açores, Madeira, Canárias e Galápagos entram no país a que pertencem.
 OUTROS_NOMES = {

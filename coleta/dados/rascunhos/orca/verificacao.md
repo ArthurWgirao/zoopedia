@@ -265,3 +265,80 @@ Linha 50 de `/home/arthu/zoopedia/coleta/dados/textos_fichas.csv`, a única de `
 **Resultado:** APROVADO, CONFIRMADO, com a ressalva de "polvos" acima. O veredito vale só para esta frase.
 
 VEREDITO: APROVADO
+
+---
+
+## Conferência do campo conservacao_brasil, 01/01/2027
+
+Só este campo mudou. Os demais não foram conferidos de novo.
+
+**Valor na ficha:** "não consta na lista oficial de espécies ameaçadas do Brasil".
+
+| Campo | Fonte principal e o que diz | Outra fonte | Validação | Resultado |
+|---|---|---|---|---|
+| Conservação no Brasil | [Portaria MMA 1.704/2026](https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf): nem o Anexo I (ameaçadas, itens 1 a 790) nem o Anexo II (extintas, 1 a 9) trazem a orca | É a própria fonte oficial. Outras páginas só a repetem | Confirmado na fonte oficial | **APROVADO** |
+
+**O que conferi**
+- Baixei o PDF do link da ficha e li as 21 páginas. Não usei o trecho nem a nota do pesquisador como prova.
+- Não há *Orcinus orca*, nem os nomes *Orca gladiator*, *Delphinus orca*, *Orcinus ater* ou *Orcinus rectipinnus*.
+- Os únicos Delphinidae da lista são os itens 573 a 575: *Sotalia fluviatilis* (EN), *Sotalia guianensis* (EN) e *Tursiops gephyreus* (CR).
+- O `trecho` é cópia fiel (título do Anexo I e itens 573 a 575).
+- Número, data e publicação conferem: 16/06/2026; DOU de 17/06/2026, edição 111-B, seção 1 - Extra B.
+- É a portaria que `/home/arthu/zoopedia/docs/ficha.md` indica para mamíferos. A frase é a que o guia manda usar e não atribui categoria.
+- Fiz uma busca por retificação ou alteração posterior da 1.704 e não achei nenhuma.
+
+Este resultado substitui o item B de "Para o Arthur" (campo vazio), da terceira conferência.
+
+**Observação (não devolve):** a portaria e o ano estão em `fonte`, não no texto do valor. O site precisa mostrar a fonte junto da frase, para o leitor saber de que lista e de que ano se trata.
+
+VEREDITO: APROVADO
+
+---
+
+## Conferência de textos.alimentacao e do formato da foto, 01/01/2027
+
+Só estes campos mudaram.
+
+**Pendência:** a pasta da orca não tem mais o `conferencia.md`, e o que havia antes não trazia `textos.alimentacao`. É preciso rodar o script de conferência nesta ficha. Abri o link eu mesmo, e não achei erro.
+
+| Campo | O que conferi | Resultado |
+|---|---|---|
+| `textos.alimentacao.valor` | Igual à frase aprovada em 31/12 e à que está em `/home/arthu/zoopedia/frontend/js/dados-coletados.js` | Conteúdo confere |
+| `textos.alimentacao.trecho` | A [ADW](https://animaldiversity.org/accounts/Orcinus_orca/), reaberta em duas partes, diz "seals, sea lions, smaller whales and dolphins, fish, sharks, squid, octopi, sea turtles, sea birds, sea otters, river otters, and other animals". O trecho tem as mesmas palavras; só há um espaço a mais antes de algumas vírgulas | Conteúdo confere; falta o script |
+| Fonte, link, versão, data e tipo | Iguais aos de `principais_alimentos`, já aprovado | Confere |
+| `foto.arquivo_no_site` | `/home/arthu/zoopedia/frontend/img/animais/orca.jpg` existe, é em pé (3:4) e mostra o enquadramento aprovado da 337304074 | Confere |
+| `foto.posicao_card` e `posicao_ficha` | "50% 50%" e "50% 57%", iguais aos de `/home/arthu/zoopedia/frontend/js/dados-animais.js` | Confere |
+
+A validação por outras fontes é a de 31/12: confirmada, com "polvos" só na fonte principal.
+
+VEREDITO: BLOQUEADO
+
+---
+
+## Fechamento do ajuste de formato, 01/01/2027
+
+O `conferencia.md` foi gerado, e a pendência acima está resolvida.
+
+| Campo | O que o script achou | Resultado |
+|---|---|---|
+| `textos.alimentacao` | TRECHO ACHADO na [ADW](https://animaldiversity.org/accounts/Orcinus_orca/). O texto em volta é sobre a dieta de *Orcinus orca* e traz todas as presas da frase | **APROVADO** |
+| `foto.arquivo_no_site`, `posicao_card`, `posicao_ficha` | Campos de formato, conferidos acima | **APROVADO** |
+
+VEREDITO: APROVADO
+
+---
+
+## Conferência dos links, 01/01/2027
+
+Mudaram só links: `link` passou a ser a página para o visitante, e `link_api`, o endereço da conferência do trecho. Comparei os identificadores dos dois.
+
+| Campo | `link` e `link_api` | Resultado |
+|---|---|---|
+| Ano da avaliação | [DOI](https://doi.org/10.2305/IUCN.UK.2017-3.RLTS.T15421A50368125.en), o mesmo do Crossref; redireciona para a avaliação 15421/50368125, a mesma da conservação global | APROVADO |
+| Nome comum e outros nomes | [GBIF 2440483](https://www.gbif.org/species/2440483); a API é do mesmo táxon | APROVADO |
+
+As páginas do GBIF e da IUCN não foram abertas; valem os identificadores.
+
+**Observação (não devolve):** o `link_api` do nome comum não traz o limite de resultados, e "orca" não aparece na primeira página da resposta. Por isso o script marca TRECHO NÃO ACHADO. Com [limit=200](https://api.gbif.org/v1/species/2440483/vernacularNames?limit=200), o registro aparece: "orca", sourceTaxonKey 244859046, Catálogo Taxonômico da Fauna do Brasil.
+
+VEREDITO: APROVADO

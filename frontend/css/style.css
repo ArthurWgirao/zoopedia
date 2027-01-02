@@ -898,11 +898,11 @@ summary:focus-visible {
 }
 
 .dieta,
-.ano-avaliacao {
+.detalhe {
   display: block;
 }
 
-.ano-avaliacao {
+.detalhe {
   font-size: 14px;
   font-weight: 400;
   color: var(--suave);

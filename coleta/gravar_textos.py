@@ -4,6 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from coleta.banco import conectar
+from coleta.ficha_json import especies_com_ficha
 from coleta.fontes import garantir_fonte
 
 ARQUIVO_TEXTOS = Path(__file__).parent / "dados" / "textos_fichas.csv"
@@ -57,6 +58,15 @@ def ler_textos(caminho):
     return linhas
 
 
+def pular_com_ficha(linhas, com_ficha):
+    """Sem isto, um texto antigo do CSV tiraria do site a ficha importada."""
+    for nome in sorted({linha["nome_cientifico"] for linha in linhas}
+                       & com_ficha):
+        print(f"[pulada] {nome}: os dados vêm do ficha.json")
+    return [linha for linha in linhas
+            if linha["nome_cientifico"] not in com_ficha]
+
+
 def gravar_texto(conexao, linha):
     """Devolve o status anterior da ficha, ou None se nada mudou."""
     nome, campo = linha["nome_cientifico"], linha["campo"]
@@ -79,7 +89,8 @@ def gravar_texto(conexao, linha):
 
 
 def main():
-    linhas = ler_textos(ARQUIVO_TEXTOS)
+    com_ficha = especies_com_ficha()
+    linhas = pular_com_ficha(ler_textos(ARQUIVO_TEXTOS), com_ficha)
     no_arquivo = {(linha["nome_cientifico"], linha["campo"])
                   for linha in linhas}
 
@@ -94,7 +105,7 @@ def main():
                 print(f"{linha['nome_cientifico']}: ficha voltou de "
                       f"{status} para rascunho")
         sobras = [par for par in conexao.execute(SQL_TODOS)
-                  if par not in no_arquivo]
+                  if par not in no_arquivo and par[0] not in com_ficha]
 
     print(f"{gravados} texto(s) gravado(s), "
           f"{len(linhas) - gravados} sem mudança")

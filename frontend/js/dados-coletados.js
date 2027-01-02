@@ -314,13 +314,17 @@ const DADOS_COLETADOS = {
     }
   },
   "Harpia harpyja": {
-    "conferidaEm": "2026-12-27",
+    "conferidaEm": "2027-01-01",
     "conservacao": {
       "categoria": "VU",
-      "ano": null,
+      "ano": 2021,
       "fonte": {
-        "nome": "The IUCN Red List of Threatened Species (2026-07-28), pelo GBIF",
-        "url": "https://doi.org/10.48580/d4775"
+        "nome": "Lista Vermelha da IUCN, pelo GBIF",
+        "url": "https://www.iucnredlist.org/species/22695998/197957213"
+      },
+      "fonteAno": {
+        "nome": "Metadados do DOI da avaliação (IUCN, registrados no Crossref)",
+        "url": "https://doi.org/10.2305/IUCN.UK.2021-3.RLTS.T22695998A197957213.en"
       }
     },
     "tipoAlimentacao": {
@@ -338,8 +342,18 @@ const DADOS_COLETADOS = {
         "pais": null,
         "presenca": "atual",
         "fonte": {
-          "nome": "Catalogue of Life (2026-06-19), pelo GBIF",
-          "url": "https://doi.org/10.48580/dgyy9"
+          "nome": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+          "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
+        }
+      },
+      {
+        "continente": "america-do-norte",
+        "regiao": null,
+        "pais": null,
+        "presenca": "atual",
+        "fonte": {
+          "nome": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+          "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
         }
       },
       {
@@ -348,8 +362,8 @@ const DADOS_COLETADOS = {
         "pais": null,
         "presenca": "atual",
         "fonte": {
-          "nome": "Catalogue of Life (2026-06-19), pelo GBIF",
-          "url": "https://doi.org/10.48580/dgyy9"
+          "nome": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+          "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
         }
       },
       {
@@ -358,23 +372,30 @@ const DADOS_COLETADOS = {
         "pais": "BR",
         "presenca": "atual",
         "fonte": {
-          "nome": "Catálogo Taxonômico da Fauna do Brasil (2026-12-01), pelo GBIF",
-          "url": "https://doi.org/10.48580/dfl4v"
+          "nome": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
+          "url": "https://www.gbif.org/species/2480516"
         }
       }
     ],
     "textos": {
+      "alimentacao": {
+        "texto": "Alimenta-se principalmente de preguiças e macacos. Também caça lagartos, aves, pequenos roedores e, às vezes, pequenos veados.",
+        "fonte": {
+          "nome": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+          "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
+        }
+      },
       "curiosidade": {
         "texto": "A harpia põe dois ovos, mas cria um só filhote, e cada ciclo de reprodução leva de 30 a 36 meses.",
         "fonte": {
           "nome": "Miranda et al., 2021 (Scientific Reports)",
-          "url": "https://doi.org/10.1038/s41598-021-92372-z"
+          "url": "https://www.nature.com/articles/s41598-021-92372-z"
         }
       },
       "habitos": {
-        "texto": "Forma casais para a vida toda, mas caça sozinha e durante o dia. Localiza as presas nas árvores pela visão e manobra com agilidade na mata fechada. Defende um território de cerca de 30 km².",
+        "texto": "Pode formar casais que duram a vida toda. Caça sozinha e durante o dia, localiza as presas nas árvores pela visão e manobra com agilidade na mata fechada.",
         "fonte": {
-          "nome": "Animal Diversity Web: Harpia harpyja",
+          "nome": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
           "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
         }
       },
@@ -382,7 +403,7 @@ const DADOS_COLETADOS = {
         "texto": "As fêmeas são maiores: pesam em média 7,3 kg, contra 5,9 kg dos machos.",
         "fonte": {
           "nome": "Miranda et al., 2021 (Scientific Reports)",
-          "url": "https://doi.org/10.1038/s41598-021-92372-z"
+          "url": "https://www.nature.com/articles/s41598-021-92372-z"
         }
       },
       "tamanho": {
@@ -390,6 +411,42 @@ const DADOS_COLETADOS = {
         "fonte": {
           "nome": "The Peregrine Fund: Harpy Eagle",
           "url": "https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle"
+        }
+      }
+    },
+    "conservacaoBrasil": {
+      "situacao": "nao_consta",
+      "lista": "Portaria MMA nº 1.704/2026",
+      "ano": 2026,
+      "fonte": {
+        "nome": "Portaria MMA nº 1.704, de 16 de junho de 2026 (lista oficial de espécies da fauna ameaçadas de extinção)",
+        "url": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+      }
+    },
+    "card": {
+      "id": 1006,
+      "grupo": "aves",
+      "nome": "Harpia",
+      "bioma": "floresta-tropical",
+      "foto": {
+        "url": "img/animais/harpia.jpg",
+        "posicao": "50% 50%",
+        "posicaoFicha": "50% 38%",
+        "autor": "Jamile Cesar",
+        "licenca": "CC BY-SA 4.0",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "paginaUrl": "https://commons.wikimedia.org/wiki/File:Harpia_(Harpia_harpyja).JPG",
+        "cortada": false,
+        "redimensionada": true
+      },
+      "fontes": {
+        "nome": {
+          "nome": "Catalogue of Life, lista de nomes do GBIF",
+          "url": "https://www.gbif.org/species/2480516"
+        },
+        "bioma": {
+          "nome": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+          "url": "https://animaldiversity.org/accounts/Harpia_harpyja/"
         }
       }
     }
@@ -456,17 +513,17 @@ const DADOS_COLETADOS = {
     }
   },
   "Orcinus orca": {
-    "conferidaEm": "2026-12-31",
+    "conferidaEm": "2027-01-01",
     "conservacao": {
       "categoria": "DD",
       "ano": 2017,
       "fonte": {
-        "nome": "The IUCN Red List of Threatened Species (2026-07-28), pelo GBIF",
-        "url": "https://doi.org/10.48580/d4775"
+        "nome": "Lista Vermelha da IUCN, pelo GBIF",
+        "url": "https://www.iucnredlist.org/species/15421/50368125"
       },
       "fonteAno": {
-        "nome": "IUCN: metadados do DOI da avaliação de Orcinus orca, pelo Crossref",
-        "url": "https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en"
+        "nome": "Metadados do DOI da avaliação (IUCN, registrados no Crossref)",
+        "url": "https://doi.org/10.2305/IUCN.UK.2017-3.RLTS.T15421A50368125.en"
       }
     },
     "tipoAlimentacao": {
@@ -779,6 +836,42 @@ const DADOS_COLETADOS = {
           }
         }
       ]
+    },
+    "conservacaoBrasil": {
+      "situacao": "nao_consta",
+      "lista": "Portaria MMA nº 1.704/2026",
+      "ano": 2026,
+      "fonte": {
+        "nome": "Portaria MMA nº 1.704, de 16 de junho de 2026 (lista oficial de espécies da fauna ameaçadas de extinção)",
+        "url": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf"
+      }
+    },
+    "card": {
+      "id": 1017,
+      "grupo": "mamiferos",
+      "nome": "Orca",
+      "bioma": "oceano-aberto",
+      "foto": {
+        "url": "img/animais/orca.jpg",
+        "posicao": "50% 50%",
+        "posicaoFicha": "50% 57%",
+        "autor": "Jack Rogers",
+        "licenca": "CC BY-NC 4.0",
+        "licencaUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "paginaUrl": "https://www.inaturalist.org/observations/337304074",
+        "cortada": true,
+        "redimensionada": true
+      },
+      "fontes": {
+        "nome": {
+          "nome": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
+          "url": "https://www.gbif.org/species/2440483"
+        },
+        "bioma": {
+          "nome": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
+          "url": "https://animaldiversity.org/accounts/Orcinus_orca/"
+        }
+      }
     }
   },
   "Panthera onca": {

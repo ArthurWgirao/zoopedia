@@ -56,7 +56,8 @@
   "nome_comum": {
     "valor": "Orca",
     "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
-    "link": "https://api.gbif.org/v1/species/2440483/vernacularNames",
+    "link": "https://www.gbif.org/species/2440483",
+    "link_api": "https://api.gbif.org/v1/species/2440483/vernacularNames",
     "identificador": "sourceTaxonKey 244859046",
     "versao": "2026-12-01, https://doi.org/10.48580/dfl4v",
     "consultado_em": "2026-12-31",
@@ -67,7 +68,8 @@
       "Baleia assassina"
     ],
     "fonte": "Catalogue of Life, lista de nomes do GBIF",
-    "link": "https://api.gbif.org/v1/species/2440483/vernacularNames",
+    "link": "https://www.gbif.org/species/2440483",
+    "link_api": "https://api.gbif.org/v1/species/2440483/vernacularNames",
     "identificador": "sourceTaxonKey 299454471",
     "versao": "registro do COL servido pelo GBIF",
     "consultado_em": "2026-12-31",
@@ -98,14 +100,23 @@
   "ano_avaliacao": {
     "valor": 2017,
     "fonte": "Metadados do DOI da avaliação (IUCN, registrados no Crossref)",
-    "link": "https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en",
+    "link": "https://doi.org/10.2305/IUCN.UK.2017-3.RLTS.T15421A50368125.en",
+    "link_api": "https://api.crossref.org/works/10.2305/iucn.uk.2017-3.rlts.t15421a50368125.en",
     "identificador": "doi:10.2305/IUCN.UK.2017-3.RLTS.T15421A50368125.en",
     "versao": "2017-3",
     "consultado_em": "2026-12-31",
     "trecho": "The IUCN Red List of Threatened Species 2017: e.T15421A50368125 (Reeves, Pitman & Ford)"
   },
   "tendencia_populacao": null,
-  "conservacao_brasil": null,
+  "conservacao_brasil": {
+    "valor": "não consta na lista oficial de espécies ameaçadas do Brasil",
+    "fonte": "Portaria MMA nº 1.704, de 16 de junho de 2026 (lista oficial de espécies da fauna ameaçadas de extinção)",
+    "link": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf",
+    "identificador": "Portaria MMA nº 1.704/2026, Anexos I e II",
+    "versao": "DOU de 17/06/2026, edição 111-B, seção 1 - Extra B",
+    "consultado_em": "2027-01-01",
+    "trecho": "LISTA NACIONAL OFICIAL DAS ESPÉCIES DA FAUNA AMEAÇADAS DE EXTINÇÃO [...] Delphinidae Sotalia fluviatilis EN 574 Mamíferos Mammalia Artiodactyla Delphinidae Sotalia guianensis EN 575 Mamíferos Mammalia Artiodactyla Delphinidae Tursiops gephyreus CR 576"
+  },
   "alimentacao": {
     "tipo": {
       "valor": "carnivoro",
@@ -208,6 +219,16 @@
       "consultado_em": "2026-12-31",
       "trecho": "postreproductively aged females lead groups during collective movement in salmon foraging grounds. Second, leadership by postreproductively aged females is especially prominent in difficult years when salmon abundance is low.",
       "fonte_tipo": "artigo"
+    },
+    "alimentacao": {
+      "valor": "Entre as presas estão focas e leões marinhos, outras baleias e golfinhos, peixes e tubarões, lulas e polvos, tartarugas marinhas, aves marinhas e lontras.",
+      "fonte": "Animal Diversity Web: Orcinus orca (Burnett, 2009)",
+      "link": "https://animaldiversity.org/accounts/Orcinus_orca/",
+      "identificador": "Orcinus_orca",
+      "versao": "última atualização 2009-01-18",
+      "consultado_em": "2026-12-31",
+      "trecho": "They eat a wide variety of large prey including: seals , sea lions , smaller whales and dolphins , fish , sharks , squid , octopi , sea turtles , sea birds, sea otters , river otters",
+      "fonte_tipo": "site_institucional"
     }
   },
   "subespecies_e_populacoes": {
@@ -587,7 +608,10 @@
         "consultado_em": "2026-12-31",
         "corte_sugerido": "1200 x 1600, esquerda 240, topo 300 (sugestão do verificador; não conferi o resultado)"
       }
-    ]
+    ],
+    "arquivo_no_site": "img/animais/orca.jpg",
+    "posicao_card": "50% 50%",
+    "posicao_ficha": "50% 57%"
   },
   "video": null
 }

@@ -42,7 +42,24 @@ def descrever_populacoes(populacoes):
                        parte[chave]["fonte"])
 
 
+def descrever_card(card):
+    if "nome" in card:
+        yield "nome comum", card["nome"], card["fontes"]["nome"]
+    if "bioma" in card:
+        yield "bioma", card["bioma"], card["fontes"]["bioma"]
+    if "foto" in card:
+        foto = card["foto"]
+        alteracoes = " e ".join(
+            chave for chave in ("cortada", "redimensionada") if foto[chave])
+        yield ("foto",
+               f"{foto['url']}, de {foto['autor']}, {foto['licenca']} "
+               f"({foto['licencaUrl']}), {alteracoes or 'sem alteração'}, "
+               f"posição {foto['posicao']} no card e {foto['posicaoFicha']} na ficha",
+               {"nome": "página da foto", "url": foto["paginaUrl"]})
+
+
 def descrever(ficha):
+    """Cada assunto aparece uma só vez, para dar para comparar versões."""
     conservacao = ficha["conservacao"]
     dieta = ficha["tipoAlimentacao"]
 
@@ -61,12 +78,24 @@ def descrever(ficha):
         lugar = ", ".join(
             local[parte] for parte in ("continente", "regiao", "pais")
             if local[parte])
-        incerta = " (incerta)" if local["presenca"] == "incerta" else ""
-        yield "onde vive", lugar + incerta, local["fonte"]
+        yield f"onde vive, {lugar}", local["presenca"], local["fonte"]
     for campo, conteudo in ficha["textos"].items():
         yield campo, conteudo["texto"], conteudo["fonte"]
     if "populacoes" in ficha:
         yield from descrever_populacoes(ficha["populacoes"])
+    if "conservacaoBrasil" in ficha:
+        brasil = ficha["conservacaoBrasil"]
+        yield ("conservação no Brasil",
+               f"{brasil['situacao']} ({brasil['lista']}, lista de "
+               f"{brasil['ano']})", brasil["fonte"])
+    if "card" in ficha:
+        yield from descrever_card(ficha["card"])
+
+
+def mostrar(itens):
+    for assunto, valor, fonte in itens:
+        print(f"  {assunto}: {valor}")
+        print(f"    fonte: {fonte['nome']}, {fonte['url']}")
 
 
 def main():
@@ -88,10 +117,7 @@ def main():
             linha = conexao.execute(SQL_FICHA, travada).fetchone()
 
             print(f"\n{nome}")
-            for assunto, valor, fonte in descrever(
-                    montar_ficha(conexao, linha)):
-                print(f"  {assunto}: {valor}")
-                print(f"    fonte: {fonte['nome']}, {fonte['url']}")
+            mostrar(descrever(montar_ficha(conexao, linha)))
 
         resposta = input(f"\nPublicar {len(ids)} ficha(s)? Digite sim: ")
         if resposta.strip().lower() != "sim":
