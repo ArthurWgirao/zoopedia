@@ -265,3 +265,30 @@ Linha 50 de `/home/arthu/zoopedia/coleta/dados/textos_fichas.csv`, a única de `
 **Resultado:** APROVADO, CONFIRMADO, com a ressalva de "polvos" acima. O veredito vale só para esta frase.
 
 VEREDITO: APROVADO
+
+---
+
+## Conferência do campo conservacao_brasil, 01/01/2027
+
+Só este campo mudou. Os demais não foram conferidos de novo.
+
+**Valor na ficha:** "não consta na lista oficial de espécies ameaçadas do Brasil".
+
+| Campo | Fonte principal e o que diz | Outra fonte | Validação | Resultado |
+|---|---|---|---|---|
+| Conservação no Brasil | [Portaria MMA 1.704/2026](https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf): nem o Anexo I (ameaçadas, itens 1 a 790) nem o Anexo II (extintas, 1 a 9) trazem a orca | É a própria fonte oficial. Outras páginas só a repetem | Confirmado na fonte oficial | **APROVADO** |
+
+**O que conferi**
+- Baixei o PDF do link da ficha e li as 21 páginas. Não usei o trecho nem a nota do pesquisador como prova.
+- Não há *Orcinus orca*, nem os nomes *Orca gladiator*, *Delphinus orca*, *Orcinus ater* ou *Orcinus rectipinnus*.
+- Os únicos Delphinidae da lista são os itens 573 a 575: *Sotalia fluviatilis* (EN), *Sotalia guianensis* (EN) e *Tursiops gephyreus* (CR).
+- O `trecho` é cópia fiel (título do Anexo I e itens 573 a 575).
+- Número, data e publicação conferem: 16/06/2026; DOU de 17/06/2026, edição 111-B, seção 1 - Extra B.
+- É a portaria que `/home/arthu/zoopedia/docs/ficha.md` indica para mamíferos. A frase é a que o guia manda usar e não atribui categoria.
+- Fiz uma busca por retificação ou alteração posterior da 1.704 e não achei nenhuma.
+
+Este resultado substitui o item B de "Para o Arthur" (campo vazio), da terceira conferência.
+
+**Observação (não devolve):** a portaria e o ano estão em `fonte`, não no texto do valor. O site precisa mostrar a fonte junto da frase, para o leitor saber de que lista e de que ano se trata.
+
+VEREDITO: APROVADO
