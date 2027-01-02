@@ -1,0 +1,281 @@
+{
+  "animal": "harpia",
+  "status": "rascunho",
+  "nome_cientifico": {
+    "valor": "Harpia harpyja",
+    "fonte": "Catalogue of Life",
+    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "identificador": "taxon 6LF7D",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"name\": \"Harpia harpyja\", \"authorship\": \"(Linnaeus, 1758)\", \"rank\": \"species\", \"code\": \"zoological\", \"status\": \"accepted\"",
+    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D"
+  },
+  "autoria": {
+    "valor": "(Linnaeus, 1758)",
+    "fonte": "Catalogue of Life",
+    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "identificador": "taxon 6LF7D",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"name\": \"Harpia harpyja\", \"authorship\": \"(Linnaeus, 1758)\"",
+    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D"
+  },
+  "classificacao": {
+    "valor": {
+      "reino": "Animalia",
+      "filo": "Chordata",
+      "classe": "Aves",
+      "ordem": "Accipitriformes",
+      "familia": "Accipitridae",
+      "genero": "Harpia"
+    },
+    "fonte": "Catalogue of Life",
+    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "identificador": "taxon 6LF7D",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"name\": \"Accipitridae\", \"authorship\": \"Vigors, 1824\", \"rank\": \"family\" [...] \"name\": \"Accipitriformes\", \"rank\": \"order\" [...] \"name\": \"Aves\", \"rank\": \"class\"",
+    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D",
+    "apoio_filo_reino": {
+      "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+      "trecho": "\"name\": \"Chordata\", \"rank\": \"phylum\" [...] \"name\": \"Animalia\", \"rank\": \"kingdom\""
+    },
+    "apoio_genero": {
+      "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+      "trecho": "\"name\": \"Harpia\", \"authorship\": \"Vieillot, 1816\", \"rank\": \"genus\""
+    }
+  },
+  "gbif_id": {
+    "valor": 2480516,
+    "fonte": "GBIF Backbone Taxonomy",
+    "link": "https://api.gbif.org/v1/species/match?name=Harpia%20harpyja&strict=true",
+    "identificador": "taxonKey 2480516",
+    "versao": "API v1",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"status\": \"ACCEPTED\", \"confidence\"",
+    "link_pagina": "https://www.gbif.org/species/2480516"
+  },
+  "grupo": {
+    "valor": "aves",
+    "fonte": "Catalogue of Life",
+    "link": "https://api.checklistbank.org/dataset/3LR/match/nameusage?q=Harpia%20harpyja",
+    "identificador": "taxon 6LF7D",
+    "versao": "COL26 Base, https://doi.org/10.48580/dgzzv",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"name\": \"Aves\", \"rank\": \"class\"",
+    "link_pagina": "https://www.catalogueoflife.org/data/taxon/6LF7D"
+  },
+  "nome_comum": {
+    "valor": "Harpia",
+    "fonte": "Catalogue of Life, lista de nomes do GBIF",
+    "link": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
+    "identificador": "sourceTaxonKey 299356500",
+    "versao": "registro do COL servido pelo GBIF",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"vernacularName\": \"harpia\", \"language\": \"por\", \"source\": \"Catalogue of Life\""
+  },
+  "outros_nomes": {
+    "valor": [
+      "Gavião-real"
+    ],
+    "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
+    "link": "https://api.gbif.org/v1/species/2480516/vernacularNames?limit=100",
+    "identificador": "sourceTaxonKey 244872585",
+    "versao": "2026-12-01, https://doi.org/10.48580/dfl4v",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"vernacularName\": \"gavião-real\", \"language\": \"por\", \"source\": \"Catálogo Taxonômico da Fauna do Brasil\""
+  },
+  "biomas": {
+    "valor": [
+      "floresta-tropical"
+    ],
+    "fonte": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+    "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+    "identificador": "Harpia_harpyja",
+    "versao": "última atualização 2011-02-13",
+    "consultado_em": "2027-01-01",
+    "trecho": "Harpy eagles live in the canopies of tropical lowland rainforests.",
+    "habitat_original": "tropical; terrestrial; rainforest (ADW; não são códigos da IUCN)"
+  },
+  "conservacao_global": {
+    "valor": "VU",
+    "fonte": "Lista Vermelha da IUCN, pelo GBIF",
+    "link": "https://api.gbif.org/v1/species/2480516/iucnRedListCategory",
+    "identificador": "espécie 22695998, avaliação 197957213",
+    "versao": "conjunto do GBIF publicado em 2026-07-28, https://doi.org/10.48580/d4775",
+    "consultado_em": "2027-01-01",
+    "trecho": "\"category\": \"VULNERABLE\" [...] \"iucnTaxonID\": \"22695998\", \"code\": \"VU\"",
+    "link_pagina": "https://www.iucnredlist.org/species/22695998/197957213"
+  },
+  "ano_avaliacao": {
+    "valor": 2021,
+    "fonte": "Metadados do DOI da avaliação (IUCN, registrados no Crossref)",
+    "link": "https://api.crossref.org/works/10.2305/iucn.uk.2021-3.rlts.t22695998a197957213.en",
+    "identificador": "doi:10.2305/IUCN.UK.2021-3.RLTS.T22695998A197957213.en",
+    "versao": "2021-3",
+    "consultado_em": "2027-01-01",
+    "trecho": "The IUCN Red List of Threatened Species 2021: e.T22695998A197957213"
+  },
+  "tendencia_populacao": null,
+  "conservacao_brasil": {
+    "valor": "não consta na lista oficial de espécies ameaçadas do Brasil",
+    "fonte": "Portaria MMA nº 1.704, de 16 de junho de 2026 (lista oficial de espécies da fauna ameaçadas de extinção)",
+    "link": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/saiba-mais/documentos-e-downloads/10-portaria-mma-no-1-704-de-16-de-junho-de-2026.pdf",
+    "identificador": "Portaria MMA nº 1.704/2026, Anexos I e II",
+    "versao": "DOU de 17/06/2026, edição 111-B, seção 1 - Extra B",
+    "consultado_em": "2027-01-01",
+    "trecho": "60 Aves Aves Accipitriformes Accipitridae Amadonastur lacernulatus VU 61 Aves Aves Accipitriformes Accipitridae Circus cinereus VU 62 Aves Aves Accipitriformes Accipitridae Leptodon forbesi EN 63 Aves Aves Accipitriformes Accipitridae Urubitinga coronata EN"
+  },
+  "alimentacao": {
+    "tipo": {
+      "valor": "carnivoro",
+      "fonte": "EltonTraits 1.0 (Wilman et al., 2014)",
+      "link": "https://doi.org/10.6084/m9.figshare.3559887.v1",
+      "identificador": "SpecID 4847",
+      "versao": "1.0 (arquivo baixado em 2026-12-27)",
+      "consultado_em": "2027-01-01",
+      "trecho": "Harpia harpyja\tHarpy Eagle\t0\t80\t20\t0\t0\t0\t0\t0\t0\t0\tVertFishScav",
+      "percentual_animal": 100
+    },
+    "principais_alimentos": {
+      "valor": [
+        "preguiças",
+        "macacos",
+        "lagartos",
+        "aves",
+        "pequenos roedores",
+        "às vezes pequenos veados"
+      ],
+      "fonte": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+      "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+      "identificador": "Harpia_harpyja",
+      "versao": "última atualização 2011-02-13",
+      "consultado_em": "2027-01-01",
+      "trecho": "Harpy eagles' main food sources are sloths and primates, but have also been known to prey upon lizards, birds, small rodents, and sometimes small deer.",
+      "observacao": "A fonte dá preguiças e primatas como principais; os demais são presas ocasionais."
+    }
+  },
+  "onde_vive": {
+    "continentes": {
+      "valor": [
+        {
+          "continente": "america-central",
+          "presenca": "atual"
+        },
+        {
+          "continente": "america-do-sul",
+          "presenca": "atual"
+        }
+      ],
+      "fonte": "Catalogue of Life (2026-06-19), pelo GBIF",
+      "link": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
+      "identificador": "sourceTaxonKey 299356500",
+      "versao": "2026-06-19, https://doi.org/10.48580/dgyy9",
+      "consultado_em": "2027-01-01",
+      "trecho": "\"locality\": \"Middle America\", \"source\": \"Catalogue of Life\"",
+      "apoio": {
+        "link": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
+        "trecho": "\"locality\": \"South America\", \"source\": \"Catalogue of Life\""
+      }
+    },
+    "paises": {
+      "valor": [
+        {
+          "codigo": "BR",
+          "presenca": "atual"
+        }
+      ],
+      "fonte": "Catálogo Taxonômico da Fauna do Brasil, pelo GBIF",
+      "link": "https://api.gbif.org/v1/species/2480516/distributions?limit=500",
+      "identificador": "sourceTaxonKey 244872585",
+      "versao": "2026-12-01, https://doi.org/10.48580/dfl4v",
+      "consultado_em": "2027-01-01",
+      "trecho": "\"country\": \"BR\", \"establishmentMeans\": \"NATIVE\", \"source\": \"Catálogo Taxonômico da Fauna do Brasil\"",
+      "observacao": "Só o Brasil é gravado, como em gravar_filtros."
+    }
+  },
+  "textos": {
+    "habitos": {
+      "valor": "Forma casais para a vida toda, mas caça sozinha e durante o dia. Localiza as presas nas árvores pela visão e manobra com agilidade na mata fechada. Defende um território de cerca de 30 km².",
+      "fonte": "Animal Diversity Web: Harpia harpyja (Shaner, 2011)",
+      "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+      "identificador": "Harpia_harpyja",
+      "versao": "última atualização 2011-02-13",
+      "consultado_em": "2027-01-01",
+      "trecho": "Harpy eagles are most often found in pairs as they form monogamous pairs that mate for life. [...] They are solitary hunters which use their keen sense of sight to locate arboreal prey in thick rainforests. [...] They are incredibly skilled in flight and are adept at maneuvering through their dense, forest habitat. They are diurnal and hunt during the day.",
+      "fonte_tipo": "site_institucional",
+      "apoio_territorio": {
+        "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+        "trecho": "Harpy eagles require territories of about 30 square km for adequate hunting. They are very territorial and will drive out any competing individuals."
+      }
+    },
+    "tamanho": {
+      "valor": "Mede cerca de 1 m de comprimento e até 2 m de uma ponta da asa à outra.",
+      "fonte": "The Peregrine Fund: Harpy Eagle",
+      "link": "https://peregrinefund.org/explore-raptors-species/eagles/harpy-eagle",
+      "identificador": "explore-raptors-species/eagles/harpy-eagle",
+      "versao": "página sem data",
+      "consultado_em": "2027-01-01",
+      "trecho": "Body length: 3 to 3.5 ft (1 m) Wingspan: Up to 6.5 ft (2 m)",
+      "fonte_tipo": "site_institucional",
+      "observacao": "A página não separa macho e fêmea."
+    },
+    "peso": {
+      "valor": "As fêmeas são maiores: pesam em média 7,3 kg, contra 5,9 kg dos machos.",
+      "fonte": "Miranda et al., 2021 (Scientific Reports)",
+      "link": "https://www.nature.com/articles/s41598-021-92372-z",
+      "identificador": "doi:10.1038/s41598-021-92372-z",
+      "versao": "artigo publicado em 2021",
+      "consultado_em": "2027-01-01",
+      "trecho": "males and females averaging 5.9 and 7.3 kg, respectively",
+      "fonte_tipo": "artigo",
+      "link_doi": "https://doi.org/10.1038/s41598-021-92372-z",
+      "observacao": "Médias que o artigo cita de outra referência; o trecho não diz 'adulto'.",
+      "apoio_femeas_maiores": {
+        "link": "https://animaldiversity.org/accounts/Harpia_harpyja/",
+        "trecho": "Females are normally larger with an average weight of 7 to 9 kg, while the males weigh an average of 5 to 8 kg."
+      }
+    },
+    "curiosidade": {
+      "valor": "A harpia põe dois ovos, mas cria um só filhote, e cada ciclo de reprodução leva de 30 a 36 meses.",
+      "fonte": "Miranda et al., 2021 (Scientific Reports)",
+      "link": "https://www.nature.com/articles/s41598-021-92372-z",
+      "identificador": "doi:10.1038/s41598-021-92372-z",
+      "versao": "artigo publicado em 2021",
+      "consultado_em": "2027-01-01",
+      "trecho": "Harpy eagles have a 30–36-month-long breeding cycle, lay two eggs but fledge only a single eaglet",
+      "fonte_tipo": "artigo",
+      "link_doi": "https://doi.org/10.1038/s41598-021-92372-z"
+    }
+  },
+  "subespecies_e_populacoes": null,
+  "foto": {
+    "recomendada": "harpia.jpg",
+    "motivo": "Foto atual do site: retrato frontal nítido, olhos e bico bem visíveis, fundo desfocado, licença e autor confirmados no Commons.",
+    "candidatas": [
+      {
+        "arquivo": "harpia.jpg",
+        "fonte": "Wikimedia Commons",
+        "id": "pageid 48785500",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Harpia_(Harpia_harpyja).JPG",
+        "url_arquivo": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Harpia_%28Harpia_harpyja%29.JPG",
+        "autor": "Jamile Cesar",
+        "credito": "Jamile Cesar, obra própria",
+        "licenca": "CC BY-SA 4.0",
+        "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "largura": 3456,
+        "altura": 4608,
+        "cortada": false,
+        "corte_sugerido": "nenhum: o original já é 3:4; a cópia do site é o quadro inteiro reduzido para 1200 x 1600",
+        "especie": "nome científico no título, na descrição e na categoria 'Harpia harpyja in zoos' do Commons",
+        "caracteristica": "penacho de penas escuras, cabeça cinza, peito escuro e ventre branco",
+        "ressalva": "Ave de zoológico (Salvador). Ocupa quase toda a altura do card, acima da faixa de 60% a 90%; o penacho chega perto do topo, onde fica o nome. Cores parecem levemente tratadas. Sem selo de qualidade no Commons.",
+        "consultado_em": "2027-01-01",
+        "link": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Harpia_(Harpia_harpyja).JPG&prop=imageinfo&iiprop=extmetadata&format=json",
+        "trecho": "\"LicenseShortName\": {\"value\": \"CC BY-SA 4.0\""
+      }
+    ]
+  },
+  "video": null
+}
