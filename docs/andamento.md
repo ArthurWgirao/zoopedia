@@ -16,6 +16,12 @@
 - Etapa: pesquisador na baleia azul.
 - Com o Docker ligado: voltar a `fichas-orca-harpia`, fechar aquele lote primeiro e só então publicar este.
 
+## Como o processo se saiu no aquecimento (para o relatório)
+- Devoluções, todas resolvidas: harpia 1 (faltava o México, território e "casais para a vida toda" sem apoio); importação 1 (3 apontamentos); teste das fichas 1 (2 apontamentos).
+- Travas: leituras de `aprovacoes.md` e comandos que só citavam palavras proibidas foram barrados, e ninguém contornou. O SQL de desfazer a migração 007 não foi testado por causa da trava.
+- Docker desligado segurou o lote até o Arthur abri-lo.
+- Qa e design rodaram juntos e usaram a mesma porta; o qa refez o teste. A ajustar: cada agente escolher uma porta livre.
+
 ## Última entrega
 - Orca publicada no banco local (PR 2) e equipe atualizada (PR 3), em 31/12/2026.
 - Pendência: o banco `zoopedia_teste` ainda existe, para o Arthur apagar.
